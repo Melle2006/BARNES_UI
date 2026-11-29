@@ -138,7 +138,11 @@ def lobe_polygon(R, Y, z0, apex, sign):
     return out
 
 
-def rolling(t, angle_deg, offsets):
+def rolling(t, angle_deg, offsets, w_override=None, gap=None):
+    """w_override: strap (outer lane) width as printed; gap: bearing clearance (default GAP;
+    0.5 for the print version)."""
+    g = GAP if gap is None else gap
+
     def flexure(cs, spec, z0, Fl, name):
         j = joint_of(name)
         tj = t * F.GRADE[j]
@@ -146,6 +150,10 @@ def rolling(t, angle_deg, offsets):
         hs = Fl / 2 * math.tan(beta)
         d = tj / math.cos(beta)
         inner, outer, w, hh = lanes(cs, hs + d / 2)
+        if w_override is not None:
+            outer = (outer[1] - w_override, outer[1])
+            if outer[0] < inner[1]:
+                raise ValueError(f"{name}: a {w_override:.2f} mm strap lane overlaps the bearing lane")
         zm = z0 + Fl / 2
         R = (offsets[j] - LEVER_MARGIN) / math.sin(math.radians(TARGET_FLEX_DEG[j]) / 2)
         R = min(R, hh)
@@ -153,8 +161,8 @@ def rolling(t, angle_deg, offsets):
             raise ValueError(f"{name}: rolling radius {R:.2f} mm is too small for "
                              f"a {offsets[j]:.2f} mm tendon offset")
         Y = min(R, hh)
-        prox = lobe_polygon(R, Y, z0, zm - GAP / 2, +1)
-        dist = lobe_polygon(R, Y, z0 + Fl, zm + GAP / 2, -1)
+        prox = lobe_polygon(R, Y, z0, zm - g / 2, +1)
+        dist = lobe_polygon(R, Y, z0 + Fl, zm + g / 2, -1)
         lp = F.yz_prism(prox, *inner)
         ld = F.yz_prism(dist, *inner)
         z1 = z0 + Fl
@@ -163,8 +171,9 @@ def rolling(t, angle_deg, offsets):
         xa = F.yz_prism(strip_a, *outer).fuse(F.yz_prism(strip_b, *outer)).clean()
         solids = F.mirrored([lp, ld, xa])
         ls = Fl / math.cos(beta)
-        return solids, dict(t=tj, w=w, angle=angle_deg, strip_len=ls, roll_r=R,
-                            k_over_E=4 * (w * tj ** 3 / 12) / ls,
+        ws = outer[1] - outer[0]
+        return solids, dict(t=tj, w=ws, angle=angle_deg, strip_len=ls, roll_r=R,
+                            k_over_E=4 * (ws * tj ** 3 / 12) / ls,
                             bearing_gap=solid_gap(lp, ld), bearing="rolling",
                             pivot_y=0.0, bearing_w_total=2 * w)
     return flexure

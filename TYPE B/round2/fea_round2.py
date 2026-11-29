@@ -77,7 +77,7 @@ import build_round2 as R2  # noqa: E402
 from barnes_ui.core.fea.contact import _C3D10_FACES  # noqa: E402
 from barnes_ui.core.fea import meshing as M  # noqa: E402
 from barnes_ui.core.fea.meshing import MeshSettings, generate_mesh  # noqa: E402
-from barnes_ui.core.material.models import provisional_tpu  # noqa: E402
+from barnes_ui.core.material.models import provisional_tpu  # noqa: E402,F401  (fallback via R1)
 
 JOINT = "PIP"
 E_MPA = R1.E_MPA
@@ -405,7 +405,7 @@ def run(name, angle, offset="as-built", workdir=None, elements_through=2, thread
     if guided:
         pose_u = bearing_pose(info, c, F, theta)
         guided_u0 = pose_u
-    (work / "job.inp").write_text(deck(mesh, provisional_tpu(E_MPA), prox, dist, ref_xyz,
+    (work / "job.inp").write_text(deck(mesh, R1.MATERIAL, prox, dist, ref_xyz,
                                        theta, direction, contact, h, pose_only, guided_u0,
                                        pose_u if guided else None))
     stopped = solve_watched(work, env, direction)
@@ -421,7 +421,7 @@ def run(name, angle, offset="as-built", workdir=None, elements_through=2, thread
     u0 = np.array(pose_u[-1]) if pose_u else np.zeros(3)
     pose_moment = [m for (t, m) in mom if t <= 1.0 + 1e-9]
     res = dict(variant=name, offset=offset, joint=JOINT, angle=angle, family=v["family"],
-               params=v["params"], E_mpa=E_MPA, T_max=T_MAX, side_push=SIDE_PUSH,
+               params=v["params"], E_mpa=E_MPA, material=R1.MATERIAL_PROVENANCE, T_max=T_MAX, side_push=SIDE_PUSH,
                tendon_offset_mm=d, tendon_dir_yz=list(direction),
                tendon_entry_yz=list(p_entry), tendon_exit_yz=list(q_exit),
                element_size=h, elements=int(mesh.element_count), nodes=int(mesh.node_count),

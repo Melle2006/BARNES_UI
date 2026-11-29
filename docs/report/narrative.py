@@ -81,6 +81,7 @@ def story(c):
             f"{L('scripts/build_print_report.py')}", "sub"), c["Spacer"](1, 6 * mm)]
 
     s += measured_material_section(c)
+    s += calibrated_resolve_section(c)
 
     # ---------------------------------------------------------------- summary
     s += [P("1. What to print, in one page", "h1")]
@@ -1356,8 +1357,9 @@ def pinned_b5_section(c):
         body.append([name, pin, f"{r['rom_deg']:.1f}", r["limited_by"], f"{r['strain_at_rom_pct']:.1f} %",
                      f"{r['M30_Nmm'] * KM:.2f} / {r['M60_Nmm'] * KM:.2f}", cap, ft])
     s += [T(head + body, widths=[26 * mm, 24 * mm, 14 * mm, 22 * mm, 16 * mm, 26 * mm, 26 * mm, W - 154 * mm])]
-    s += [P("PIP, deep tendon (3.4 mm palmar), at the measured E = 21.0 MPa (runs at 12 MPa, moments and capacities "
-            "×1.75). Pinned rows: FEA with the distal collar turning about the "
+    s += [P("SUPERSEDED for the printed H and K modules by section 0.1 (calibrated material, measured strips); kept "
+            "for the design comparison. PIP, deep tendon (3.4 mm palmar), at the measured E = 21.0 MPa (runs at 12 MPa, "
+            "moments and capacities ×1.75). Pinned rows: FEA with the distal collar turning about the "
             "fixed pin (fea_typeb.py --pinned --pin-dy). Fingertip force = (47 N × lever − B5 moment − pin friction) "
             "÷ 44.8 mm, the lever being 3.4 mm less the pin's palmar offset, the pin friction 0.3 × 47 N × 1 mm = "
             f"{hand['pin_friction_torque_at_servo_limit_Nmm']} N·mm. Free rows: round-2 capacities on the 3.4 mm lever. "
@@ -1436,7 +1438,8 @@ def inset_section(c, rows):
                      f"{r['strain_at_rom_pct']:.1f} %", f"{r['M30_Nmm'] * KM:.2f} / {r['M60_Nmm'] * KM:.2f}",
                      f"{margin(r['variant'], r['pin_dy_mm']):.2f}", f"{f0:.2f} / {ft60}"])
     s += [T(head + body, widths=[26 * mm, 24 * mm, 14 * mm, 22 * mm, 16 * mm, 28 * mm, 20 * mm, W - 150 * mm])]
-    s += [P("At the measured 21.0 MPa (runs at 12 MPa, moments ×1.75). Return margin = B5 moment at 20° ÷ the distal "
+    s += [P("SUPERSEDED for the printed K module by section 0.1 (calibrated material, measured strips). "
+            "At the measured 21.0 MPa (runs at 12 MPa, moments ×1.75). Return margin = B5 moment at 20° ÷ the distal "
             "finger's weight moment (0.80 N·mm, round 1); at least 1 to hold "
             "the finger straight. Thickness in the strips' bending direction; all inset strips are 0.9 mm wide. Fingertip "
             "force as in the table above (lever 3.4 mm less the pin offset).", "cap")]
@@ -1582,3 +1585,55 @@ def measured_material_section(c):
         "in the numbers (typically 10–20 %); compression is one fast run.",
     ])
     return s
+
+
+def calibrated_resolve_section(c):
+    """Section 0.1: the printed designs re-solved at the calibrated material and measured strips."""
+    P, B, T, W, mm = c["P"], c["bullets"], c["table"], c["W"], c["mm"]
+    REPO = c["REPO"]
+    jp = REPO / "results/rig_tests/calibrated_resolve.json"
+    if not jp.exists():
+        return []
+    rows = json.loads(jp.read_text())
+    mat = json.loads((REPO / "TYPE B/analysis/results/PIP_calibrated/A.json").read_text())["material"]
+    s = [P("0.1 The printed designs re-solved: calibrated material, measured strips", "h2")]
+    s += [P(f"The values in this section replace the rescaled ones for the printed modules (A, B, C, H, K). The FEA "
+            f"material is now the calibrated fit, not provisional_tpu(12) × 21/12: a Neo-Hookean model fitted with "
+            f"fit_uniaxial to the edge-printed tension strips E1-1 and E2-1 (C10 = {mat['C10_MPa']:.3f} MPa, "
+            f"µ0 = {mat['mu0_MPa']:.3f} MPa, E0 = {mat['E0_MPa']:.2f} MPa, {mat['fit_points']} points; "
+            f"tested at {mat['test_temperature_C']:g} °C, {mat['copies']}). Its calibration covers 0–"
+            f"{100 * mat['calibration_strain_range'][1]:.1f} % strain; strains beyond that are extrapolated and are "
+            "flagged below. Each module was rebuilt at the strip thickness and width measured on the print (H's two "
+            "values swapped back to 1.37 × 2.10 mm), and re-solved directly (no rescaling).")]
+    head = [["Module", "Copy", "t × w design → as printed (mm)", "Pull to 30° rescaled → calibrated (N)",
+             "Rig (N)", "Rig ÷ rescaled → ÷ calibrated", "Range (°)", "Strain at 60°", "Calibration"]]
+    body = []
+    for r in rows:
+        body.append([r["module"], r["copy"], f"{r['design_t_x_w']} → {r['measured_t_x_w']}",
+                     f"{r['T30_rescaled_N']:.2f} → <b>{r['T30_calibrated_N']:.2f}</b> ({r['change_T30_vs_rescaled_pct']:+.0f} %)",
+                     f"{r['T30_rig_N']:.2f}", f"{r['rig_over_rescaled']:.2f} → <b>{r['rig_over_calibrated']:.2f}</b>",
+                     f"{r['range_calibrated_deg']:.0f} ({r['range_limit']})",
+                     "–" if r["strain60_calibrated_pct"] is None else f"{r['strain60_calibrated_pct']:.1f} %",
+                     r["flag_peak_in_range"]])
+    s += [T(head + body, widths=[24 * mm, 12 * mm, 30 * mm, 30 * mm, 12 * mm, 22 * mm, 22 * mm, 14 * mm, W - 166 * mm])]
+    s += [P("Pull to 30° = FEA moment ÷ tendon lever about the joint's centre (A, H, K deep: 3.40, 2.75, 2.60 mm; B as "
+            "built 1.93 mm; C 2.35 mm). Rescaled = design geometry at provisional 12 MPa × 21/12, now SUPERSEDED; for C "
+            "there was no flexion FEA, only the hand estimate. Rig = step 1 of the rig workbook (version 1). Calibration: "
+            "the peak strain over the usable range against the tested 14.5 %. Full table: "
+            "results/rig_tests/calibrated_resolve.md.", "cap")]
+    mat_only = [r["change_T30_material_only_pct"] for r in rows if r["change_T30_material_only_pct"] is not None]
+    s += B([
+        f"<b>The material change is small; the geometry change is not.</b> With the same measured strips, the calibrated "
+        f"fit moves the pull by {min(mat_only):+.1f} to {max(mat_only):+.1f} % against a 21 MPa Neo-Hookean (its E0 is "
+        f"{mat['E0_MPa']:.2f} MPa). The large changes from the rescaled values come from the strips as printed.",
+        "<b>A and B now match the rig</b> (rig ÷ calibrated near 1); B's low readings were its thinner print.",
+        "<b>H and K still read high on the rig</b>: the extra is hinge friction (plate rub, pin), which the frictionless "
+        "pinned FEA does not include.",
+        "<b>C</b> had only a hand estimate before; the FEA now gives its strap stiffness, but the rig's reading for C is "
+        "still mostly friction in the bearing and tendon path.",
+        "<b>Extrapolation:</b> results flagged 'EXTRAPOLATED' strain the TPU past the tested 14.5 %; they rest on the "
+        "Neo-Hookean shape beyond the data. A strip test to 25-30 % would bring them inside the calibration.",
+        "Not re-solved yet, so still rescaled: the round-2 tendon-load capacities (sections 5-5.5) and the Type A springs.",
+    ])
+    return s
+

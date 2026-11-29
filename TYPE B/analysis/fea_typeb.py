@@ -28,11 +28,13 @@ Three linear load cases follow on the same mesh, to measure what a flexure
 should resist: twist about the finger axis, sideways bending, and axial
 compression from the tendon.
 
-Material: the repo's provisional Neo-Hookean TPU (E = 12 MPa, nu = 0.4995).
-Under displacement control the strains and the joint's motion do not depend on
-E at all for a Neo-Hookean solid at these strains (both scale out), so every
-geometric conclusion here holds whatever the real modulus turns out to be.
-Moments and stresses scale linearly with E and are quoted at 12 MPa.
+Material: by default the CALIBRATED SUNLU TPU 90A (Neo-Hookean fitted with
+fit_uniaxial to the edge-printed tension strips E1-1 and E2-1, 0-14.5 % strain,
+29 deg C, one copy per specimen; src/barnes_ui/core/material/calibrated.py). Every
+result stores that provenance under "material" and a "calibration" block that flags
+any peak strain beyond the tested 14.5 % (extrapolated, up to the 20 % limit, or
+beyond it). The old placeholder, provisional_tpu(E), is used only when asked for
+explicitly: BARNES_MATERIAL=provisional (with BARNES_E_MPA, default 12).
 """
 
 from __future__ import annotations
@@ -61,7 +63,8 @@ import build_finger_type_b as B  # noqa: E402
 import build_flexure_families as FF  # noqa: E402
 from barnes_ui.core.fea.meshing import MeshSettings, generate_mesh  # noqa: E402
 from barnes_ui.core.fea import deck as repo_deck  # noqa: E402
-from barnes_ui.core.material.models import provisional_tpu  # noqa: E402
+from barnes_ui.core.material.models import provisional_tpu  # noqa: E402  (explicit fallback only)
+from barnes_ui.core.material.calibrated import calibrated_tpu, calibration_flag  # noqa: E402
 import barnes_ui.core.cad.export as _repo_export  # noqa: E402
 
 
@@ -74,9 +77,20 @@ def _write_brep(shape, path):
 
 _repo_export.write_brep = _write_brep
 
-#: Modulus for the runs. 12 MPa was the provisional value; BARNES_E_MPA overrides it (the measured
-#: SUNLU value is 21.0 MPa, results/material_tests). Results scale exactly with E.
-E_MPA = float(os.environ.get("BARNES_E_MPA", "12.0"))
+#: Material for the runs: the calibrated TPU unless BARNES_MATERIAL=provisional (see the docstring).
+MATERIAL_MODE = os.environ.get("BARNES_MATERIAL", "calibrated")
+if MATERIAL_MODE == "provisional":
+    E_MPA = float(os.environ.get("BARNES_E_MPA", "12.0"))
+    MATERIAL = provisional_tpu(E_MPA)
+    MATERIAL_PROVENANCE = dict(model="provisional_tpu (placeholder Neo-Hookean, NOT calibrated)",
+                               E0_MPa=E_MPA, poisson_ratio=MATERIAL.poisson_ratio,
+                               calibration_strain_range=None, provenance_tag=MATERIAL.provenance.name)
+elif MATERIAL_MODE == "calibrated":
+    MATERIAL, MATERIAL_PROVENANCE = calibrated_tpu()
+    E_MPA = MATERIAL.initial_youngs_modulus         # used for the contact penalty (round 2)
+else:
+    raise ValueError(f"BARNES_MATERIAL must be 'calibrated' or 'provisional', not {MATERIAL_MODE!r}")
+STRAIN_LIMIT = 0.20
 TARGET_DEG = {"MCP": 90.0, "PIP": 100.0, "DIP": 80.0}
 # Every PIP joint meets the collar hard stop near 76 deg (85 deg with relieved
 # collars), so later runs may stop short of the anatomical target to save time.
@@ -106,6 +120,24 @@ def all_variants():
             out[name] = dict(family=fam["folder"], params=dict(params), flexure=fx,
                              spec=lambda j: BASE_SPEC[j],
                              min_feature=lambda j, t=t: t * FF.GRADE[j])
+    out.update(measured_round2_variants())
+    return out
+
+
+#: Round-2 modules as printed (rig workbook version 1): design C = B4 rolling contact, deep
+#: tendon, print version (0.5 mm bearing gap), strap measured 0.93 mm thick x 1.87 mm wide.
+MEASURED_R2 = {"M_C_t093_w187": dict(base="B4", t_strip=0.93, w=1.87, angle=60, gap=0.5, offset="deep")}
+
+
+def measured_round2_variants():
+    sys.path.insert(0, str(TYPEB / "round2"))
+    import build_round2 as R2
+    deep = {j: v[0] for j, v in R2.deepest_offsets().items()}
+    out = {}
+    for name, p in MEASURED_R2.items():
+        fx = R2.rolling(p["t_strip"], p["angle"], deep, w_override=p["w"], gap=p["gap"])
+        out[name] = dict(family="measured_print", params=dict(p, t=min(p["t_strip"], p["w"])), flexure=fx,
+                         spec=lambda j: BASE_SPEC[j], min_feature=lambda j, t=min(p["t_strip"], p["w"]): t)
     return out
 
 
@@ -395,6 +427,28 @@ def collision_angle(joint, c, F, ures, target, ref_xyz):
 # ---------------------------------------------------------------------------
 # ONE RUN
 # ---------------------------------------------------------------------------
+def calibration_block(frames, collision):
+    """Where the run leaves the material's tested strain range."""
+    rng = MATERIAL.calibration_strain_range
+    vmax = rng[1] if rng else None
+    if not frames:
+        return dict(valid_max_strain=vmax, flag="no frames")
+    lim20 = next((f["angle"] for f in frames if f["strain_max"] >= STRAIN_LIMIT), None)
+    col = (collision or {}).get("angle")
+    usable = min(a for a in (lim20, col, frames[-1]["angle"]) if a is not None)
+    upto = [f for f in frames if f["angle"] <= usable + 1e-6] or frames[:1]
+    peak = max(f["strain_max"] for f in upto)
+    out = dict(valid_max_strain=vmax, usable_range_deg=usable, peak_strain_in_usable_range=peak,
+               angle_calibration_exceeded=None if vmax is None else
+               next((f["angle"] for f in frames if f["strain_max"] > vmax), None))
+    for a in (30.0, 60.0):
+        fs = [f for f in frames if f["angle"] <= a]
+        if fs:
+            out[f"strain_at_{int(a)}deg"] = fs[-1]["strain_max"]
+    out["flag"] = ("uncalibrated material" if vmax is None else calibration_flag(peak, vmax, STRAIN_LIMIT))
+    return out
+
+
 def run_joint(name, joint, workdir, elements_through=2, keep=False, ccx="ccx", threads=1, pinned=False, pin_dy=0.0):
     variants = all_variants()
     v = variants[name]
@@ -412,7 +466,7 @@ def run_joint(name, joint, workdir, elements_through=2, keep=False, ccx="ccx", t
     # pin_dy moves the pin across the finger (Y), towards where the free B5's rotation pole
     # drifts (round-1 FEA: about -0.0125 mm per degree), so the pin fights the strips less
     ref_xyz = (0.0, pin_dy, c + F / 2) if pinned else (0.0, 0.0, c + F)
-    material = provisional_tpu(E_MPA)
+    material = MATERIAL
     target = TARGET_DEG[joint]
 
     def mesh_sets(shape, h):
@@ -514,6 +568,8 @@ def run_joint(name, joint, workdir, elements_through=2, keep=False, ccx="ccx", t
                                centre_y=float(ctr[0]), centre_z=float(ctr[1])))
     res["frames"] = frames
     res["collision"] = collision_angle(joint, c, F, ures, target, ref_xyz)
+    res["material"] = MATERIAL_PROVENANCE
+    res["calibration"] = calibration_block(frames, res["collision"])
 
     # ---- off-axis
     off = parse_dat(work / "offaxis.dat") if (work / "offaxis.dat").exists() else {}
