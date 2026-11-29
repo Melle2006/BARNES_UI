@@ -1,0 +1,14 @@
+# Rig test media (Type B)
+
+Photos and videos taken during the rig tests in `../rig_tests_typeB_version_1.xlsx`.
+
+- `setup/`: the rig and test setups in general.
+- `<copy>/` (e.g. `H2-P/`, `B2-P/`): media for one module copy, named after its workbook tab.
+- `material_tests/`: tension and compression strip tests.
+
+File names: `<copy or test>_<what it shows>_<date>.<ext>`.
+
+| File | What it shows | Workbook step |
+|---|---|---|
+| `setup/test5_fingertip_load_setup_2026-11-29.jpg` | Test 5 setup: the automated four-bar rig with its protractor clamped at the table edge, the tendon run over the edge to the hanging fingertip weight; Arduino and 12 V supply under the table, laptop logging; digital scale used to weigh the load | Test 5 (fingertip load) |
+| `setup/test5_fingertip_load_setup_2026-11-29.mp4` | Test 5 setup, video (9 s) | Test 5 (fingertip load) |
