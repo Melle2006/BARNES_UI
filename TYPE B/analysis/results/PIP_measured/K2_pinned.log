@@ -1,0 +1,85 @@
+{
+ "variant": "M_K2_t173_w100",
+ "joint": "PIP",
+ "family": "measured_print",
+ "params": {
+  "t": 1.0,
+  "t_strip": 1.73,
+  "w": 1.0,
+  "base": "B5i",
+  "angle": 45,
+  "collar_half": 4.6
+ },
+ "pinned": true,
+ "pin_dy": -0.8,
+ "pin_xyz": [
+  0.0,
+  -0.8,
+  4.575
+ ],
+ "target_deg": 100.0,
+ "element_size": 0.5,
+ "elements": 13170,
+ "nodes": 24780,
+ "info": {
+  "t": 1.73,
+  "w": 1.0,
+  "angle": 45,
+  "strip_len": 8.172061112207574,
+  "k_over_E": 0.21119588350709678,
+  "collar_half": 4.6
+ },
+ "completed_fraction": 1.0,
+ "converged_full": true,
+ "moment_scale": 1.0,
+ "model": "whole flex zone",
+ "collision": {
+  "angle": 75.984375,
+  "first_contact": "collar edges"
+ },
+ "k_torsion": 33.24285084530772,
+ "k_lateral": 166.64408716444578,
+ "k_axial": 16.37961,
+ "wall_s": 812.8
+}
+{'angle': 3.0, 'strain_max': 0.015348615162217971, 'strain_p99': 0.012856700551753827, 'strain_min': -0.00828279834701695, 'vm_max': 0.32295335711618944, 'vm_p99': 0.2702907705282398, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 6.0, 'strain_max': 0.0308903199998245, 'strain_p99': 0.02548249445713551, 'strain_min': -0.016424996179999485, 'vm_max': 0.6502810025005924, 'vm_p99': 0.5356934401198671, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 9.0, 'strain_max': 0.04639363409729236, 'strain_p99': 0.03763950550943016, 'strain_min': -0.02430769013245171, 'vm_max': 0.9772587846729086, 'vm_p99': 0.7910308934002771, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 12.0, 'strain_max': 0.061658748260745355, 'strain_p99': 0.049341355688731124, 'strain_min': -0.0318436160115555, 'vm_max': 1.2997915851229092, 'vm_p99': 1.039084789346763, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 15.0, 'strain_max': 0.07651188173194345, 'strain_p99': 0.060528676704760864, 'strain_min': -0.03897035591409048, 'vm_max': 1.6142933237187753, 'vm_p99': 1.2754346471063804, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 18.0, 'strain_max': 0.09080133771979426, 'strain_p99': 0.07124209443967718, 'strain_min': -0.045645478906990555, 'vm_max': 1.9175908889943454, 'vm_p99': 1.501263358460964, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 21.0, 'strain_max': 0.10439390066049192, 'strain_p99': 0.08147564449873555, 'strain_min': -0.05184156687306607, 'vm_max': 2.2068586755643693, 'vm_p99': 1.7150101371733883, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 24.0, 'strain_max': 0.1171721818842213, 'strain_p99': 0.09074812006487835, 'strain_min': -0.05754235995998769, 'vm_max': 2.479560936664774, 'vm_p99': 1.9128703905871278, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 27.0, 'strain_max': 0.12903372555658432, 'strain_p99': 0.09945034024154567, 'strain_min': -0.06273896560572789, 'vm_max': 2.733425459239313, 'vm_p99': 2.0972156421414945, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 30.0, 'strain_max': 0.13988783198554522, 'strain_p99': 0.10740611236718339, 'strain_min': -0.06742701129765671, 'vm_max': 2.9664708817954732, 'vm_p99': 2.2639285889612752, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 33.0, 'strain_max': 0.14966039346093507, 'strain_p99': 0.11439304065372366, 'strain_min': -0.07160434932175708, 'vm_max': 3.176914710174785, 'vm_p99': 2.412152044141883, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 36.0, 'strain_max': 0.15828747866581705, 'strain_p99': 0.12051937664459512, 'strain_min': -0.07527861180952256, 'vm_max': 3.3633124726137176, 'vm_p99': 2.542983692328189, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 39.0, 'strain_max': 0.16572112839973463, 'strain_p99': 0.1260522614466412, 'strain_min': -0.08312790823017702, 'vm_max': 3.5244824545442723, 'vm_p99': 2.6607826862218995, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 42.0, 'strain_max': 0.1719296664066261, 'strain_p99': 0.1308128864120405, 'strain_min': -0.09083597161396817, 'vm_max': 3.659599894111753, 'vm_p99': 2.7622707674467115, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 45.0, 'strain_max': 0.17689651719243527, 'strain_p99': 0.13452459216887672, 'strain_min': -0.09831493188906348, 'vm_max': 3.768168378878354, 'vm_p99': 2.847651626093452, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 48.0, 'strain_max': 0.18062476571239094, 'strain_p99': 0.13734722576435424, 'strain_min': -0.10547809101625616, 'vm_max': 3.8501511925783687, 'vm_p99': 2.915319315722885, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 51.0, 'strain_max': 0.18313707928868372, 'strain_p99': 0.14020963139734377, 'strain_min': -0.11224123529864005, 'vm_max': 3.905893009415118, 'vm_p99': 2.9642691014155895, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 54.0, 'strain_max': 0.18447514019835864, 'strain_p99': 0.14245497522786998, 'strain_min': -0.11852573640815878, 'vm_max': 3.9362209748544035, 'vm_p99': 3.0134573238368123, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 56.99999999999999, 'strain_max': 0.1847004560517702, 'strain_p99': 0.14407853454430775, 'strain_min': -0.1242614082661112, 'vm_max': 3.9423978073647454, 'vm_p99': 3.044900585073152, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 60.0, 'strain_max': 0.18389337337830436, 'strain_p99': 0.14530438285358438, 'strain_min': -0.13122094188886213, 'vm_max': 3.926091929383904, 'vm_p99': 3.072944977946853, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 63.0, 'strain_max': 0.18215043373692463, 'strain_p99': 0.14669923731074438, 'strain_min': -0.1389586869088567, 'vm_max': 3.8893468880282263, 'vm_p99': 3.1046003642093085, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 66.0, 'strain_max': 0.17958095856359524, 'strain_p99': 0.14805226355098067, 'strain_min': -0.1464766111589677, 'vm_max': 3.834495334002497, 'vm_p99': 3.129678293087318, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 69.0, 'strain_max': 0.1763030229425766, 'strain_p99': 0.152291298648596, 'strain_min': -0.15572871303137759, 'vm_max': 3.7640663376415007, 'vm_p99': 3.2640884599883146, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 72.0, 'strain_max': 0.17243790125968772, 'strain_p99': 0.16011375207530198, 'strain_min': -0.1687374007250917, 'vm_max': 3.6806879306107376, 'vm_p99': 3.517401861655511, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 75.0, 'strain_max': 0.1725035167746738, 'strain_p99': 0.16973781709524502, 'strain_min': -0.1823376759572516, 'vm_max': 3.868693304092657, 'vm_p99': 3.7967492037758084, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 78.0, 'strain_max': 0.18394220400660277, 'strain_p99': 0.18034657391332923, 'strain_min': -0.19683245861992238, 'vm_max': 4.189969617697555, 'vm_p99': 4.09155531381219, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 81.0, 'strain_max': 0.19681444023574146, 'strain_p99': 0.19188432963063926, 'strain_min': -0.2122191647451942, 'vm_max': 4.535236602286734, 'vm_p99': 4.405001171619867, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 84.0, 'strain_max': 0.21272473672798853, 'strain_p99': 0.20450653248756961, 'strain_min': -0.23176325729136105, 'vm_max': 4.964770678575782, 'vm_p99': 4.738773883184566, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 85.5, 'strain_max': 0.22539066030264476, 'strain_p99': 0.21265995466249255, 'strain_min': -0.25392700678383917, 'vm_max': 5.440664659149459, 'vm_p99': 5.020194546767069, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 86.25, 'strain_max': 0.23604019395811826, 'strain_p99': 0.2204852617288938, 'strain_min': -0.27385241493800994, 'vm_max': 5.89882448303082, 'vm_p99': 5.296154912058109, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 87.0, 'strain_max': 0.24512853225607256, 'strain_p99': 0.22721661939405172, 'strain_min': -0.29268262075230844, 'vm_max': 6.332942602948411, 'vm_p99': 5.538503415326248, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 87.875, 'strain_max': 0.25350111294674416, 'strain_p99': 0.23428612504893692, 'strain_min': -0.3094810523571633, 'vm_max': 6.725517790888372, 'vm_p99': 5.725514341876173, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 88.3672, 'strain_max': 0.2575686896274818, 'strain_p99': 0.23705481421404317, 'strain_min': -0.3174066139015961, 'vm_max': 6.912641742457365, 'vm_p99': 5.8392328732253675, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 89.3362, 'strain_max': 0.26469792821325333, 'strain_p99': 0.24231526649115942, 'strain_min': -0.3308651160201138, 'vm_max': 7.2334392026211844, 'vm_p99': 6.037310695824815, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 90.18159999999999, 'strain_max': 0.2706134582021311, 'strain_p99': 0.24652349364500192, 'strain_min': -0.34090013289896615, 'vm_max': 7.475380689625913, 'vm_p99': 6.189117525082599, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 91.2328, 'strain_max': 0.2774031132425492, 'strain_p99': 0.25079538163985576, 'strain_min': -0.35176109097624153, 'vm_max': 7.74016680976334, 'vm_p99': 6.360204547982682, 'self_contact_pairs': 1, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 92.8377, 'strain_max': 0.28666395243324283, 'strain_p99': 0.25808209318595127, 'strain_min': -0.36579238385316204, 'vm_max': 8.087393465432914, 'vm_p99': 6.596641281027003, 'self_contact_pairs': 1, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 95.11840000000001, 'strain_max': 0.2982870798006023, 'strain_p99': 0.26766040085968695, 'strain_min': -0.3832181121529986, 'vm_max': 8.495684162885059, 'vm_p99': 6.863440650092861, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 97.3991, 'strain_max': 0.30873372483511075, 'strain_p99': 0.27599849460959075, 'strain_min': -0.3975469969449935, 'vm_max': 8.83200186590424, 'vm_p99': 7.108170313921117, 'self_contact_pairs': 0, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 99.6798, 'strain_max': 0.3183966857739229, 'strain_p99': 0.2849135024613817, 'strain_min': -0.4092043541585493, 'vm_max': 9.114349318477212, 'vm_p99': 7.3276585415448166, 'self_contact_pairs': 1, 'centre_y': -0.8, 'centre_z': 4.575}
+{'angle': 100.0, 'strain_max': 0.31970555466741635, 'strain_p99': 0.2864078181596926, 'strain_min': -0.4106645399590413, 'vm_max': 9.150378135534455, 'vm_p99': 7.366510979048664, 'self_contact_pairs': 1, 'centre_y': -0.8, 'centre_z': 4.575}

@@ -1,0 +1,9 @@
+module,copy,design_t_x_w,measured_t_x_w,lever_mm,T30_design_N,T30_measured_geom_N,T30_rig_N,rig_over_design,rig_over_measured_geom,T60_measured_geom_N,range_design_deg,range_measured_geom_deg,range_limit,strain60_design,strain60_measured_geom
+A (B5 t2.0 deep),A1-P,2.00 x 1.95,1.97 x 1.97,3.4,2.3,2.23,2.348,1.02,1.05,4.5,62.3,58.4,20 % strain,20.3,20.9
+A (B5 t2.0 deep),A2-P,2.00 x 1.95,1.97 x 1.97,3.4,2.3,2.23,2.113,0.92,0.95,4.5,62.3,58.4,20 % strain,20.3,20.9
+B1 (B5 t1.5 as built),B1-P,1.50 x 1.95,1.33 x 2.23,1.93,1.67,1.33,1.493,0.89,1.12,2.7,77.9,77.9,collar contact,14.7,12.9
+B2 (B5 t1.5 as built),B2-P,1.50 x 1.95,1.40 x 1.77,1.93,1.67,1.22,1.277,0.76,1.04,2.49,77.9,78.0,collar contact,14.7,14.0
+"H (pinned, plates outside)",H1-P,1.50 x 1.95,1.37 x 2.10 (swapped),2.75,1.0,0.79,1.127,1.13,1.42,2.38,74.1,74.1,collar contact,12.2,10.9
+"H (pinned, plates outside)",H2-P,1.50 x 1.95,1.37 x 2.10 (swapped),2.75,1.0,0.79,1.409,1.41,1.78,2.38,74.1,74.1,collar contact,12.2,10.9
+"K2 (pinned, inset)",K2-P,1.75 x 0.90,1.73 x 1.00,2.6,0.86,0.93,1.39,1.61,1.49,1.85,76.0,76.0,collar contact,18.0,18.4
+G (B3 t1.5 w3.0 as built),G-P,1.50 x 3.00,1.83 x 3.43 (re-measure),1.93,1.39,2.95,1.409,1.01,0.48,5.84,76.6,76.7,collar contact,13.5,15.8
