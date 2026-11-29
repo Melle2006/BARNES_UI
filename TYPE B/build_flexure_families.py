@@ -170,7 +170,10 @@ def hourglass(throat, notch_frac, w_web=3.0):
 # ---------------------------------------------------------------------------
 # B5: cross-axis flexural pivot
 # ---------------------------------------------------------------------------
-def crossed_strips(t, angle_deg):
+def crossed_strips(t, angle_deg, w_override=None):
+    """w_override: build with this strip width instead of all the room there is (used to model a
+    print measured wider or narrower than designed; the gap between the two lanes takes the
+    difference)."""
     def flexure(cs, spec, z0, F, name):
         j = joint_of(name)
         tj = t * GRADE[j]
@@ -179,6 +182,10 @@ def crossed_strips(t, angle_deg):
         d = tj / math.cos(beta)              # strip thickness measured along y
         x_in, x_out = side_band(cs, hs + d / 2)
         w = (x_out - x_in - LANE_GAP) / 2
+        if w_override is not None:
+            w = w_override
+            if 2 * w > x_out - x_in - 0.02:
+                raise ValueError(f"{name}: two {w:.2f} mm lanes do not fit in {x_out - x_in:.2f} mm")
         if w < MIN_LEAF_W:
             raise ValueError(f"{name}: {angle_deg} deg strips {tj:.2f} mm thick leave "
                              f"{w:.2f} mm lanes, below {MIN_LEAF_W}")
@@ -201,7 +208,7 @@ def crossed_strips(t, angle_deg):
 INSET_COLLAR_HALF = 4.6
 
 
-def crossed_strips_inset(t, angle_deg, collar_half=INSET_COLLAR_HALF):
+def crossed_strips_inset(t, angle_deg, collar_half=INSET_COLLAR_HALF, w_override=None):
     def flexure(cs, spec, z0, F, name):
         j = joint_of(name)
         tj = t * GRADE[j]
@@ -211,6 +218,10 @@ def crossed_strips_inset(t, angle_deg, collar_half=INSET_COLLAR_HALF):
         x_in = corridor_half()
         x_out = min(side_band(cs, hs + d / 2)[1], collar_half - EDGE)
         w = (x_out - x_in - LANE_GAP) / 2
+        if w_override is not None:
+            w = w_override
+            if 2 * w > x_out - x_in - 0.02:
+                raise ValueError(f"{name}: two {w:.2f} mm lanes do not fit in {x_out - x_in:.2f} mm")
         if w < MIN_LEAF_W:
             raise ValueError(f"{name}: inset strips leave {w:.2f} mm lanes, below {MIN_LEAF_W}")
         z1 = z0 + F
@@ -344,3 +355,29 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+# ---------------------------------------------------------------------------
+# As printed: the PIP modules tested on the rig, at their measured strip thickness and width
+# (results/rig_tests/rig_tests_typeB_version_1.xlsx, H's t and w swapped back, see
+# results/rig_tests/geometry_crosscheck_v1.md). "t" in params is the smallest section dimension
+# (it sets the mesh size); t_strip and w are the measured values.
+# ---------------------------------------------------------------------------
+MEASURED = {
+    "M_A_t197_w197": ("B5", 1.97, 1.97, dict(angle=45)),
+    "M_B1_t133_w223": ("B5", 1.33, 2.23, dict(angle=45)),
+    "M_B2_t140_w177": ("B5", 1.40, 1.77, dict(angle=45)),
+    "M_H_t137_w210": ("B5", 1.37, 2.10, dict(angle=45)),
+    "M_K2_t173_w100": ("B5i", 1.73, 1.00, dict(angle=45, collar_half=INSET_COLLAR_HALF)),
+    "M_G_t183_w343": ("B3", 1.83, 3.43, dict()),
+}
+fam = FAMILIES.setdefault("MEAS", dict(folder="measured_print", variants={}))
+for _n, (_f, _t, _w, _p) in MEASURED.items():
+    if _f == "B5":
+        _fx = crossed_strips(_t, _p["angle"], w_override=_w)
+    elif _f == "B5i":
+        _fx = crossed_strips_inset(_t, _p["angle"], collar_half=_p["collar_half"], w_override=_w)
+    else:
+        _fx = leaves(_t, _w, 1)
+    fam["variants"][_n] = (dict(t=min(_t, _w), t_strip=_t, w=_w, base=_f, **_p), _fx)
+
