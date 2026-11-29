@@ -1,0 +1,103 @@
+{
+ "variant": "M_A_t197_w197",
+ "joint": "PIP",
+ "family": "measured_print",
+ "params": {
+  "t": 1.97,
+  "t_strip": 1.97,
+  "w": 1.97,
+  "base": "B5",
+  "angle": 45
+ },
+ "pinned": false,
+ "pin_dy": null,
+ "pin_xyz": null,
+ "target_deg": 100.0,
+ "element_size": 0.985,
+ "elements": 6047,
+ "nodes": 11489,
+ "info": {
+  "t": 1.97,
+  "w": 1.97,
+  "angle": 45,
+  "strip_len": 8.172061112207574,
+  "k_over_E": 0.614344598553439
+ },
+ "completed_fraction": 1.0,
+ "converged_full": true,
+ "moment_scale": 1.0,
+ "model": "whole flex zone",
+ "collision": {
+  "angle": 77.97701578125,
+  "first_contact": "collar edges"
+ },
+ "material": {
+  "material": "SUNLU TPU 90A, 1.75 mm, printed on edge (as the joint strips)",
+  "source_file": "results/material_tests/ansys/uniaxial_tension_edge.csv",
+  "source_specimens": [
+   "E1-1: tension strip 1.0 mm, printed on edge",
+   "E2-1: tension strip 2.0 mm, printed on edge"
+  ],
+  "copies": "one copy per specimen (E1-1, E2-1), each tested once",
+  "test_temperature_C": 29.0,
+  "test_method": "hanging weights; gauge length by calipers (docs/12, Part 1, tests A/B)",
+  "model": "Neo-Hookean, fitted by HyperelasticModel.fit_uniaxial (least squares, engineering stress)",
+  "poisson_ratio": 0.4995,
+  "status": "provisional: one copy per specimen; specimen-to-specimen spread +/- 2.9 MPa on E",
+  "C10_MPa": 3.498157485284956,
+  "mu0_MPa": 6.996314970569912,
+  "E0_MPa": 20.98194859673917,
+  "fit_points": 27,
+  "calibration_strain_range": [
+   0.0,
+   0.145
+  ],
+  "fit_notes": [
+   "Fitted to 27 points over engineering strain 0.0000 to 0.1450. RMS residual 0.12411 MPa (4.64% of the stress range).",
+   "Valid only over the fitted strain range. Extrapolation beyond it is flagged on any result that relies on it."
+  ],
+  "provenance_tag": "ANALYTICAL_ESTIMATE"
+ },
+ "calibration": {
+  "valid_max_strain": 0.145,
+  "usable_range_deg": 58.435,
+  "peak_strain_in_usable_range": 0.20220843386396714,
+  "angle_calibration_exceeded": 47.6094,
+  "strain_at_30deg": 0.07789310953958628,
+  "strain_at_60deg": 0.20220843386396714,
+  "flag": "beyond the 20 % limit (extrapolated)"
+ },
+ "k_torsion": 155.07933514018669,
+ "k_lateral": 741.5494804324777,
+ "k_axial": 38.806509999999996,
+ "wall_s": 207.5
+}
+{'angle': 3.5000000000000004, 'strain_max': 0.010277091858907239, 'strain_p99': 0.009160538683379512, 'strain_min': -0.010365270238463453, 'vm_max': 0.217534821352358, 'vm_p99': 0.1989789799440147, 'self_contact_pairs': 0, 'centre_y': -0.046823581155819076, 'centre_z': 4.580498447040797}
+{'angle': 8.0, 'strain_max': 0.023837079986132714, 'strain_p99': 0.021168476629601488, 'strain_min': -0.023349783450305694, 'vm_max': 0.5046325216643462, 'vm_p99': 0.4522457902479836, 'self_contact_pairs': 0, 'centre_y': -0.10293508112639442, 'centre_z': 4.580484632106236}
+{'angle': 12.5, 'strain_max': 0.03778144342116385, 'strain_p99': 0.03348840596393479, 'strain_min': -0.035942305735179425, 'vm_max': 0.8000086540191332, 'vm_p99': 0.7100198894983656, 'self_contact_pairs': 0, 'centre_y': -0.15906103729561785, 'centre_z': 4.580500491754851}
+{'angle': 15.125, 'strain_max': 0.04609034083631269, 'strain_p99': 0.04077352858990333, 'strain_min': -0.043104051945464295, 'vm_max': 0.9761117558098832, 'vm_p99': 0.8645111023538259, 'self_contact_pairs': 0, 'centre_y': -0.19181164945719176, 'centre_z': 4.580523720234839}
+{'angle': 19.1328, 'strain_max': 0.05902063417722103, 'strain_p99': 0.052059243762786554, 'strain_min': -0.053773825875782055, 'vm_max': 1.2503452209921693, 'vm_p99': 1.1039996316277843, 'self_contact_pairs': 0, 'centre_y': -0.24183485028802756, 'centre_z': 4.580579465761275}
+{'angle': 24.8281, 'strain_max': 0.07789310953958628, 'strain_p99': 0.06841038914793343, 'strain_min': -0.06837888743020437, 'vm_max': 1.6511125691599589, 'vm_p99': 1.4530926539884887, 'self_contact_pairs': 0, 'centre_y': -0.3129752251652406, 'centre_z': 4.580699341755391}
+{'angle': 30.523400000000002, 'strain_max': 0.09733431550666682, 'strain_p99': 0.08538767797533954, 'strain_min': -0.08232119454123132, 'vm_max': 2.064758769149239, 'vm_p99': 1.8177565465160446, 'self_contact_pairs': 0, 'centre_y': -0.384198935029871, 'centre_z': 4.580868708412664}
+{'angle': 36.2187, 'strain_max': 0.1173252788614143, 'strain_p99': 0.10295510775535369, 'strain_min': -0.09559315475401176, 'vm_max': 2.5007134830849775, 'vm_p99': 2.189360793529622, 'self_contact_pairs': 0, 'centre_y': -0.4555284011108245, 'centre_z': 4.581083322708896}
+{'angle': 41.9141, 'strain_max': 0.1380069701540645, 'strain_p99': 0.12077063071055857, 'strain_min': -0.1081893382265714, 'vm_max': 2.9530314741844523, 'vm_p99': 2.570790877153117, 'self_contact_pairs': 0, 'centre_y': -0.5269890293062685, 'centre_z': 4.581342104164176}
+{'angle': 47.6094, 'strain_max': 0.15953859552416327, 'strain_p99': 0.13942085082216327, 'strain_min': -0.12080768902390471, 'vm_max': 3.42135300796527, 'vm_p99': 2.9620418679795053, 'self_contact_pairs': 0, 'centre_y': -0.5986039102369572, 'centre_z': 4.581644237106468}
+{'angle': 49.2705, 'strain_max': 0.16594259038141068, 'strain_p99': 0.1449569722105936, 'strain_min': -0.12534049901006394, 'vm_max': 3.5609497735362177, 'vm_p99': 3.0779603103281583, 'self_contact_pairs': 0, 'centre_y': -0.6195241577670345, 'centre_z': 4.58174126719806}
+{'angle': 52.5409, 'strain_max': 0.1787048018472035, 'strain_p99': 0.15597034621520994, 'strain_min': -0.13432719735059817, 'vm_max': 3.839750368233284, 'vm_p99': 3.308579084891815, 'self_contact_pairs': 0, 'centre_y': -0.6607608414745603, 'centre_z': 4.581939957956235}
+{'angle': 55.3941, 'strain_max': 0.19000242210034646, 'strain_p99': 0.16531928717351274, 'strain_min': -0.14223546619970084, 'vm_max': 4.08725899975836, 'vm_p99': 3.514445187691745, 'self_contact_pairs': 0, 'centre_y': -0.6967932551194975, 'centre_z': 4.582123871076282}
+{'angle': 58.435, 'strain_max': 0.20220843386396714, 'strain_p99': 0.17569723431873593, 'strain_min': -0.1507329729131235, 'vm_max': 4.355434051808911, 'vm_p99': 3.733146452245483, 'self_contact_pairs': 0, 'centre_y': -0.7352588441789193, 'centre_z': 4.582330124447969}
+{'angle': 62.0461, 'strain_max': 0.21692007787334688, 'strain_p99': 0.18854999919046853, 'strain_min': -0.16091596290566812, 'vm_max': 4.67972368589912, 'vm_p99': 3.9979583217732397, 'self_contact_pairs': 0, 'centre_y': -0.7810265487401422, 'centre_z': 4.58258929119808}
+{'angle': 64.2336, 'strain_max': 0.22594521206854346, 'strain_p99': 0.1961320095704785, 'strain_min': -0.1671321207166896, 'vm_max': 4.879257264769973, 'vm_p99': 4.160373783508454, 'self_contact_pairs': 0, 'centre_y': -0.8088028945523976, 'centre_z': 4.582751802398981}
+{'angle': 66.69460000000001, 'strain_max': 0.23619829261140413, 'strain_p99': 0.2046997004397348, 'strain_min': -0.1741687482496589, 'vm_max': 5.106478808431672, 'vm_p99': 4.350041896657792, 'self_contact_pairs': 0, 'centre_y': -0.8401017953411595, 'centre_z': 4.582941592721703}
+{'angle': 70.4519, 'strain_max': 0.252051617947475, 'strain_p99': 0.21789720100988383, 'strain_min': -0.18499796285726877, 'vm_max': 5.459036859725257, 'vm_p99': 4.64725508446871, 'self_contact_pairs': 0, 'centre_y': -0.8879945670517462, 'centre_z': 4.583243009896828}
+{'angle': 72.6394, 'strain_max': 0.2613901288787295, 'strain_p99': 0.22565145431132685, 'strain_min': -0.19134888157600793, 'vm_max': 5.667420680751585, 'vm_p99': 4.817335217628134, 'self_contact_pairs': 0, 'centre_y': -0.9159412675326671, 'centre_z': 4.583425178736738}
+{'angle': 75.1003, 'strain_max': 0.27198922173171414, 'strain_p99': 0.2344359377674846, 'strain_min': -0.19853522402319024, 'vm_max': 5.904590574317965, 'vm_p99': 5.010483386767514, 'self_contact_pairs': 0, 'centre_y': -0.9474413893476393, 'centre_z': 4.583634457522127}
+{'angle': 78.8576, 'strain_max': 0.28835810087231417, 'strain_p99': 0.24797041629211558, 'strain_min': -0.2095892542496085, 'vm_max': 6.272252630005906, 'vm_p99': 5.3090699192082145, 'self_contact_pairs': 0, 'centre_y': -0.9956667120759997, 'centre_z': 4.583965640447916}
+{'angle': 81.0451, 'strain_max': 0.29798864444166373, 'strain_p99': 0.2559164940451782, 'strain_min': -0.2160691165736116, 'vm_max': 6.489402889768441, 'vm_p99': 5.484934602348392, 'self_contact_pairs': 0, 'centre_y': -1.023820441124075, 'centre_z': 4.584164103688263}
+{'angle': 83.5061, 'strain_max': 0.3089079615995445, 'strain_p99': 0.2647945267951864, 'strain_min': -0.22339628910453302, 'vm_max': 6.736398225114343, 'vm_p99': 5.684132315921275, 'self_contact_pairs': 0, 'centre_y': -1.055566074724652, 'centre_z': 4.584393042026255}
+{'angle': 87.2634, 'strain_max': 0.32574798799095284, 'strain_p99': 0.27838341909870057, 'strain_min': -0.23465717724752455, 'vm_max': 7.118999587684213, 'vm_p99': 5.993650477739742, 'self_contact_pairs': 0, 'centre_y': -1.1041916616856293, 'centre_z': 4.584751593585091}
+{'angle': 89.4509, 'strain_max': 0.3356429733907471, 'strain_p99': 0.286589844306345, 'strain_min': -0.24125414151224855, 'vm_max': 7.344805244369043, 'vm_p99': 6.182591924972579, 'self_contact_pairs': 0, 'centre_y': -1.1325935184664286, 'centre_z': 4.58496645879813}
+{'angle': 91.9118, 'strain_max': 0.3468518207021123, 'strain_p99': 0.2958411572772122, 'strain_min': -0.24870808978260672, 'vm_max': 7.601507338513263, 'vm_p99': 6.397466623877104, 'self_contact_pairs': 0, 'centre_y': -1.1646332278735452, 'centre_z': 4.585213259447158}
+{'angle': 95.6692, 'strain_max': 0.36411661364714787, 'strain_p99': 0.31031593360649773, 'strain_min': -0.2601563675459153, 'vm_max': 7.9988671431713385, 'vm_p99': 6.730307593016047, 'self_contact_pairs': 0, 'centre_y': -1.2137387715219534, 'centre_z': 4.585600258479657}
+{'angle': 97.85669999999999, 'strain_max': 0.3742492939990314, 'strain_p99': 0.3186449837494938, 'strain_min': -0.2668558071350047, 'vm_max': 8.233216461889901, 'vm_p99': 6.926059527006792, 'self_contact_pairs': 0, 'centre_y': -1.2424384448701147, 'centre_z': 4.585831631338706}
+{'angle': 100.0, 'strain_max': 0.38423407014958966, 'strain_p99': 0.32684579626142385, 'strain_min': -0.2734419211748964, 'vm_max': 8.464969659290391, 'vm_p99': 7.109758663343865, 'self_contact_pairs': 0, 'centre_y': -1.2706427934330637, 'centre_z': 4.586062937477994}

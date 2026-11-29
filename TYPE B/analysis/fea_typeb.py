@@ -427,25 +427,49 @@ def collision_angle(joint, c, F, ures, target, ref_xyz):
 # ---------------------------------------------------------------------------
 # ONE RUN
 # ---------------------------------------------------------------------------
+def _crossing(frames, level):
+    """Angle where the peak strain first reaches level, interpolated between frames."""
+    prev = None
+    for f in frames:
+        if f["strain_max"] >= level:
+            if prev is None or f["strain_max"] == prev["strain_max"]:
+                return f["angle"]
+            k = (level - prev["strain_max"]) / (f["strain_max"] - prev["strain_max"])
+            return prev["angle"] + k * (f["angle"] - prev["angle"])
+        prev = f
+    return None
+
+
+def _strain_at(frames, a):
+    for p, q in zip(frames, frames[1:]):
+        if p["angle"] <= a <= q["angle"]:
+            k = (a - p["angle"]) / (q["angle"] - p["angle"])
+            return p["strain_max"] + k * (q["strain_max"] - p["strain_max"])
+    return None
+
+
 def calibration_block(frames, collision):
-    """Where the run leaves the material's tested strain range."""
+    """Where the run leaves the material's tested strain range (crossings interpolated)."""
     rng = MATERIAL.calibration_strain_range
     vmax = rng[1] if rng else None
     if not frames:
         return dict(valid_max_strain=vmax, flag="no frames")
-    lim20 = next((f["angle"] for f in frames if f["strain_max"] >= STRAIN_LIMIT), None)
+    lim20 = _crossing(frames, STRAIN_LIMIT)
     col = (collision or {}).get("angle")
     usable = min(a for a in (lim20, col, frames[-1]["angle"]) if a is not None)
-    upto = [f for f in frames if f["angle"] <= usable + 1e-6] or frames[:1]
-    peak = max(f["strain_max"] for f in upto)
-    out = dict(valid_max_strain=vmax, usable_range_deg=usable, peak_strain_in_usable_range=peak,
-               angle_calibration_exceeded=None if vmax is None else
-               next((f["angle"] for f in frames if f["strain_max"] > vmax), None))
+    peak = _strain_at(frames, usable)
+    if peak is None:
+        peak = max(f["strain_max"] for f in frames if f["angle"] <= usable + 1e-6) if frames[0]["angle"] <= usable else frames[0]["strain_max"]
+    peak = max([peak] + [f["strain_max"] for f in frames if f["angle"] <= usable])
+    out = dict(valid_max_strain=vmax, usable_range_deg=usable,
+               usable_range_limit="20 % strain" if usable == lim20 else ("collar contact" if usable == col else "end of run"),
+               peak_strain_in_usable_range=peak,
+               angle_calibration_exceeded=None if vmax is None else _crossing(frames, vmax))
     for a in (30.0, 60.0):
-        fs = [f for f in frames if f["angle"] <= a]
-        if fs:
-            out[f"strain_at_{int(a)}deg"] = fs[-1]["strain_max"]
+        out[f"strain_at_{int(a)}deg"] = _strain_at(frames, a)
     out["flag"] = ("uncalibrated material" if vmax is None else calibration_flag(peak, vmax, STRAIN_LIMIT))
+    out["flag_at_30deg"] = None if vmax is None or out["strain_at_30deg"] is None else calibration_flag(out["strain_at_30deg"], vmax, STRAIN_LIMIT)
+    out["flag_at_60deg"] = None if vmax is None or out["strain_at_60deg"] is None else calibration_flag(out["strain_at_60deg"], vmax, STRAIN_LIMIT)
     return out
 
 

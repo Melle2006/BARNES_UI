@@ -1629,8 +1629,11 @@ def calibrated_resolve_section(c):
         "<b>A and B now match the rig</b> (rig ÷ calibrated near 1); B's low readings were its thinner print.",
         "<b>H and K still read high on the rig</b>: the extra is hinge friction (plate rub, pin), which the frictionless "
         "pinned FEA does not include.",
-        "<b>C</b> had only a hand estimate before; the FEA now gives its strap stiffness, but the rig's reading for C is "
-        "still mostly friction in the bearing and tendon path.",
+        "<b>C</b> had only a hand estimate (0.35 N) before; the FEA gives about 1.13 N, close to the rig's 1.03 N. "
+        "But its 0.93 mm strap reaches the 20 % strain limit at about 27°, before 30°, so C as printed cannot reach a "
+        "useful PIP range inside the limit (FEA with free flexion: no lobe contact modelled).",
+        "<b>A</b> reaches 20 % strain at about 58°, so its usable range is strain-limited; past about 48° it is already "
+        "beyond the tested 14.5 %.",
         "<b>Extrapolation:</b> results flagged 'EXTRAPOLATED' strain the TPU past the tested 14.5 %; they rest on the "
         "Neo-Hookean shape beyond the data. A strip test to 25-30 % would bring them inside the calibration.",
         "Not re-solved yet, so still rescaled: the round-2 tendon-load capacities (sections 5-5.5) and the Type A springs.",

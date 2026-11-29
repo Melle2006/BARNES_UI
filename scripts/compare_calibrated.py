@@ -49,24 +49,37 @@ def at(seq, a, key):
     return None
 
 
+def crossing(fr, level):
+    prev = None
+    for f in fr:
+        if f["strain_max"] >= level:
+            if prev is None or f["strain_max"] == prev["strain_max"]:
+                return f["angle"]
+            k = (level - prev["strain_max"]) / (f["strain_max"] - prev["strain_max"])
+            return prev["angle"] + k * (f["angle"] - prev["angle"])
+        prev = f
+    return None
+
+
 def summary(d, scale=1.0):
+    """Moments, usable range and strains; the 20 % and 14.5 % crossings are interpolated."""
     cur = [dict(angle=c["angle"], moment=c["moment"] * scale) for c in d["curve"]]
     fr = d["frames"]
-    lim = next((f["angle"] for f in fr if f["strain_max"] >= 0.20), None)
+    lim = crossing(fr, 0.20)
     col = (d.get("collision") or {}).get("angle")
     rng = min(x for x in (lim, col, cur[-1]["angle"]) if x is not None)
+    peak = max([at(fr, rng, "strain_max") or 0.0] + [f["strain_max"] for f in fr if f["angle"] <= rng])
     return dict(M30=at(cur, 30, "moment"), M60=at(cur, 60, "moment"), range=rng,
                 limit="20 % strain" if rng == lim else "collar contact",
                 s30=at(fr, 30, "strain_max"), s60=at(fr, 60, "strain_max"),
-                peak=max(f["strain_max"] for f in fr if f["angle"] <= rng + 1e-6),
-                exceed=next((f["angle"] for f in fr if f["strain_max"] > VALID), None),
+                peak=peak, exceed=crossing(fr, VALID),
                 contact=max((f.get("self_contact_pairs", 0) for f in fr if f["angle"] <= rng + 1e-6), default=0))
 
 
 def flag(s):
     if s is None:
         return ""
-    return "within calibration" if s <= VALID else ("EXTRAPOLATED 14.5-20 %" if s <= 0.20 else "BEYOND 20 % (extrapolated)")
+    return "within calibration" if s <= VALID else ("EXTRAPOLATED 14.5-20 %" if s <= 0.20 + 1e-9 else "BEYOND 20 % (extrapolated)")
 
 
 def pct(new, old):
