@@ -82,6 +82,7 @@ def story(c):
 
     s += measured_material_section(c)
     s += calibrated_resolve_section(c)
+    s += rig_steps_section(c)
 
     # ---------------------------------------------------------------- summary
     s += [P("1. What to print, in one page", "h1")]
@@ -1629,9 +1630,7 @@ def calibrated_resolve_section(c):
         "<b>A and B now match the rig</b> (rig ÷ calibrated near 1); B's low readings were its thinner print.",
         "<b>H and K still read high on the rig</b>: the extra is hinge friction (plate rub, pin), which the frictionless "
         "pinned FEA does not include.",
-        "<b>C</b> had only a hand estimate (0.35 N) before; the FEA gives about 1.13 N, close to the rig's 1.03 N. "
-        "But its 0.93 mm strap reaches the 20 % strain limit at about 27°, before 30°, so C as printed cannot reach a "
-        "useful PIP range inside the limit (FEA with free flexion: no lobe contact modelled).",
+        c_rolling_bullet(REPO),
         "<b>A</b> reaches 20 % strain at about 58°, so its usable range is strain-limited; past about 48° it is already "
         "beyond the tested 14.5 %.",
         "<b>Extrapolation:</b> results flagged 'EXTRAPOLATED' strain the TPU past the tested 14.5 %; they rest on the "
@@ -1640,3 +1639,94 @@ def calibrated_resolve_section(c):
     ])
     return s
 
+
+
+def c_rolling_bullet(REPO):
+    """C: the free-flexion FEA against the rolling-contact FEA and the rig."""
+    base = ("<b>C</b> had only a hand estimate (0.35 N) before; the free-flexion FEA gives about 1.13 N to 30°, close "
+            "to the rig's 1.03 N. That run lets the strap bend with nothing to wrap around (no lobe contact) and puts it "
+            "at 20 % strain by about 27°, but on the rig C bent to 64° and cycled to 60° 10,000 times unchanged, so the "
+            "free-flexion strain is too pessimistic.")
+    jp = REPO / "TYPE B/analysis/results/PIP_calibrated/C_rolling_contact.json"
+    if not jp.exists():
+        return base + " A rolling-contact run is needed to give C's real strain."
+    d = json.loads(jp.read_text())
+    fr = d["frames"]
+    def at(a):
+        for p, q in zip(fr, fr[1:]):
+            if p["angle"] <= a <= q["angle"]:
+                k = (a - p["angle"]) / (q["angle"] - p["angle"])
+                return p["strain_max"] + k * (q["strain_max"] - p["strain_max"])
+        return None
+    cal = d["calibration"]
+    reach = fr[-1]["angle"] if fr else 0.0
+    s30, s60 = at(30), at(60)
+    m60 = next((f["moment"] for f in fr if f["moment"] is not None and abs(f["angle"] - 60) < 0.5), None)
+    txt = (f" A second run forces the lobes to roll on each other with contact on (TYPE B/round2/fea_c_rolling.py): "
+           f"peak strain {'–' if s30 is None else f'{100 * s30:.0f} %'} at 30° and "
+           f"{'–' if s60 is None else f'{100 * s60:.0f} %'} at 60°, and a moment of "
+           f"{'–' if m60 is None else f'{m60:.1f}'} N·mm at 60°, against about 5.1 N·mm free and about 9 N·mm on the rig "
+           "(3.9 N × 2.35 mm, friction included). The forced rolling path over-constrains the strap, so the two runs "
+           "bracket the real joint, and both put C past 20 % before 60°. The part's 10,000 cycles to 60° unchanged say "
+           "that 20 % is a conservative design limit for this TPU, not a failure strain: for C, the rig result outranks "
+           "the FEA strain limit. Getting C's strain right needs the free bend with the tendon's squeeze and lobe "
+           "contact together (the round-2 load case at 60°, which did not converge for the design geometry).")
+    return base + txt
+
+
+def rig_steps_section(c):
+    """Section 0.2: rig steps 2-5 (fingertip load, giving way, spring-back, cycling)."""
+    P, B, T, W, mm = c["P"], c["bullets"], c["table"], c["W"], c["mm"]
+    REPO = c["REPO"]
+    jp = REPO / "results/rig_tests/rig_steps_summary.json"
+    if not jp.exists():
+        return []
+    rows = json.loads(jp.read_text())
+    s = [P("0.2 Rig results, steps 2-5: fingertip load, giving way, spring-back, cycling", "h2")]
+    s += [P("From the rig workbook (results/rig_tests/rig_tests_typeB_version_1.xlsx), summarised by "
+            "scripts/summarise_rig_steps.py. Step 2: the largest fingertip load (hanger on the 44.8 mm hole) held at "
+            "30° with the tendon under 47 N; target 2 N. Step 3: tendon pull at which the joint gave way at 30°. "
+            "Step 4: angle left 10 min after a 60 s hold at 60°, against the resting angle; limit 5°. Step 5: tendon "
+            "pull to 30° (fingertip weight on) every 1,000 cycles of 0-60°; stop rule ±20 %.")]
+    head = [["Copy", "Step 2: held at 30° (N)", "Step 2: failure", "Step 3: gave way", "Step 4 set (°) first / after 1,000", "Step 5 cycling"]]
+    body = []
+    for r in rows:
+        s2, s3, s4, s5 = r["step2"], r["step3"], r["step4"], r.get("step5")
+        if r["copy"].startswith("K"):
+            body.append([r["copy"], "–", "PLA pin broke", "–", "–", "discontinued"])
+            continue
+        if s3["how"] and str(s3["how"]).startswith("none"):
+            g = f"none up to {s3['T_N']:.0f} N"
+        elif s3["how"]:
+            g = f"{s3['how']} at {s3['T_N']:.1f} N, left at {s3['rest_after_deg']:g}°"
+        else:
+            g = "–"
+        f2 = "held 2 N" if s2["holds_2N"] else ("2 N once, then buckled sideways" if s2["held_only_once"] else s2["failure"])
+        a = s4.get("set_after1000_deg")
+        st = "–" if not s5 else (f"{s5['cycles_reached']:,} cycles; end {s5['end_change_pct']:+.0f} %, max {s5['max_abs_change_pct']:.0f} %"
+                                 + (f"; ±20 % crossed at {s5['stop_rule_20pct_at']:,}" if s5["stop_rule_20pct_at"] else ""))
+        body.append([r["copy"], f"<b>{s2['held_at_30_N']:.2f}</b>", f2, g,
+                     f"{'–' if s4['set_first_deg'] is None else f'{s4['set_first_deg']:g}'} / {'–' if a is None else f'{a:g}'}", st])
+    s += [T(head + body, widths=[14 * mm, 22 * mm, 38 * mm, 36 * mm, 26 * mm, W - 136 * mm])]
+    s += B([
+        "<b>Only C held the 2 N fingertip target</b> (2.94 N; 4.9 N needed more tendon pull than the rig gives). A1 held "
+        "2 N once and then buckled sideways; A2 and H held 0.98 N; B1, E, F 0.49 N; B2 and G nothing.",
+        "<b>Sideways buckling is the main failure, not stiffness.</b> Every crossed-strip, leaf and knuckle design "
+        "(A, B, E, F, G) folded out of plane under fingertip load. The sideways-guided joints did not: H (pin and side "
+        "plates) and C (lobes). The flexion FEA bends in plane only and cannot show this; the fix for crossed strips is "
+        "sideways guidance, not thicker strips.",
+        "<b>Giving way:</b> H2 and C did not give way at the rig's full 47 N and returned to 0°. B2 squashed at 11.7 N "
+        "and recovered; A2 twisted at 9.9 N (left 6° bent); F twisted at 24 N (left 35° bent).",
+        "<b>Spring-back:</b> A, H and C come back within 3°, also after 1,000 cycles. B is at or just past the 5° limit "
+        "(B1 6° after cycles; B2 6° first time against its −6° rest). E, F and G take a large set (19-47° after "
+        "cycles; E and F already sagged −25° and −15° at rest): the B8 knuckles and the G dual leaf are dropped.",
+        "<b>Cycling:</b> C and B1 both reached 10,000 cycles. C's pull to 30° stayed within +7 % (one +19 % reading at "
+        "9,000 returned to +7 % at 10,000). B1 drifted downwards and crossed the workbook's ±20 % stop rule at 7,000 "
+        "cycles (−28 %), so by that rule it stopped at 7,000, not 10,000. Its readings scatter by about ±100 g on "
+        "600 g, close to the 20 % threshold: take two or three readings per checkpoint.",
+        "<b>K is out:</b> its PLA pin broke at the first fingertip load (step 2), and in step 1 it stayed at 17.5° when "
+        "unloaded (pin friction).",
+        "<b>Ranking from the rig:</b> C first on every test; H second (strong, springs back, but needs a high tendon "
+        "pull and held only 0.98 N); A springs back well but buckles sideways; B, E, F, G ruled out.",
+    ])
+    return s

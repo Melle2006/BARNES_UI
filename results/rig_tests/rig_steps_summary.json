@@ -1,0 +1,893 @@
+[
+ {
+  "copy": "H1-P",
+  "module": "Pinned B5, plates outside (B5 t1.5 deep)",
+  "note": null,
+  "T30_N": 1.127169,
+  "resting_deg": -3,
+  "step2": {
+   "rows": [
+    {
+     "W_N": 0.49050000000000005,
+     "T_liftoff_N": 7.232667750000001,
+     "T30_N": 7.420529250000001,
+     "T60_N": 7.98411375,
+     "note": "withoutrest block"
+    },
+    {
+     "W_N": 0.9810000000000001,
+     "T_liftoff_N": 14.841058500000003,
+     "T30_N": 14.888023875,
+     "T60_N": 14.888023875,
+     "note": "with rest block"
+    },
+    {
+     "W_N": 1.9620000000000002,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "did not reach 0"
+    },
+    {
+     "W_N": 2.943,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "did not reach 0"
+    },
+    {
+     "W_N": 4.905,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "did not reach 0"
+    }
+   ],
+   "held_at_30_N": 0.9810000000000001,
+   "held_only_once": false,
+   "holds_2N": false,
+   "failure": "did not reach 0"
+  },
+  "step3": {
+   "how": null,
+   "T_N": null,
+   "rest_after_deg": null
+  },
+  "step4": {
+   "first_10min_deg": 0,
+   "set_first_deg": 3,
+   "after1000_60s_deg": 4,
+   "after1000_10min_deg": 0,
+   "set_after1000_deg": 3
+  }
+ },
+ {
+  "copy": "H2-P",
+  "module": "Pinned B5, plates outside (B5 t1.5 deep)",
+  "note": null,
+  "T30_N": 1.4089612500000002,
+  "resting_deg": -2,
+  "step2": {
+   "rows": [
+    {
+     "W_N": 0.49050000000000005,
+     "T_liftoff_N": 5.025295125,
+     "T30_N": 5.8237065,
+     "T60_N": 6.0585333750000006,
+     "note": "without rest block"
+    },
+    {
+     "W_N": 0.9810000000000001,
+     "T_liftoff_N": 10.426313250000002,
+     "T30_N": 11.92920525,
+     "T60_N": 11.92920525,
+     "note": "with rest block"
+    },
+    {
+     "W_N": 1.9620000000000002,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "did not reach 0"
+    },
+    {
+     "W_N": 2.943,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "did not reach 0"
+    },
+    {
+     "W_N": 4.905,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "did not reach 0"
+    }
+   ],
+   "held_at_30_N": 0.9810000000000001,
+   "held_only_once": false,
+   "holds_2N": false,
+   "failure": "did not reach 0"
+  },
+  "step3": {
+   "how": "none at 47 N",
+   "T_N": 45.086760000000005,
+   "rest_after_deg": 0
+  },
+  "step4": {
+   "first_10min_deg": -0.5,
+   "set_first_deg": 1.5,
+   "after1000_60s_deg": 6,
+   "after1000_10min_deg": null
+  }
+ },
+ {
+  "copy": "K1-P",
+  "module": "Inset pinned B5 (strips t1.75)",
+  "note": "(PLA force transmission parts at the joint not strong enough. Hence tests discontinued)",
+  "T30_N": null,
+  "resting_deg": null,
+  "step2": {
+   "rows": [
+    {
+     "W_N": 0.49050000000000005,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 0.9810000000000001,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 1.9620000000000002,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 2.943,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 4.905,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    }
+   ],
+   "held_at_30_N": 0.0,
+   "held_only_once": false,
+   "holds_2N": false,
+   "failure": "none recorded"
+  },
+  "step3": {
+   "how": null,
+   "T_N": null,
+   "rest_after_deg": null
+  },
+  "step4": {
+   "first_10min_deg": null,
+   "set_first_deg": null,
+   "after1000_60s_deg": null,
+   "after1000_10min_deg": null
+  }
+ },
+ {
+  "copy": "K2-P",
+  "module": "Inset pinned B5 (strips t1.75)",
+  "note": "(PLA force transmission parts at the joint not strong enough. Hence tests discontinued)",
+  "T30_N": 1.3901751,
+  "resting_deg": 0,
+  "step2": {
+   "rows": [
+    {
+     "W_N": 0.49050000000000005,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 0.9810000000000001,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 1.9620000000000002,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 2.943,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 4.905,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    }
+   ],
+   "held_at_30_N": 0.0,
+   "held_only_once": false,
+   "holds_2N": false,
+   "failure": "none recorded"
+  },
+  "step3": {
+   "how": null,
+   "T_N": null,
+   "rest_after_deg": null
+  },
+  "step4": {
+   "first_10min_deg": null,
+   "set_first_deg": null,
+   "after1000_60s_deg": null,
+   "after1000_10min_deg": null
+  }
+ },
+ {
+  "copy": "A1-P",
+  "module": "B5 crossed strip t2.0, deep tendon",
+  "note": null,
+  "T30_N": 2.3482687500000003,
+  "resting_deg": 0,
+  "step2": {
+   "rows": [
+    {
+     "W_N": 0.49050000000000005,
+     "T_liftoff_N": 3.28757625,
+     "T30_N": 5.260122000000001,
+     "T60_N": 6.5751525,
+     "note": "with rest block"
+    },
+    {
+     "W_N": 0.9810000000000001,
+     "T_liftoff_N": 9.017352,
+     "T30_N": 10.379347875,
+     "T60_N": 11.647413,
+     "note": "with rest block"
+    },
+    {
+     "W_N": 1.9620000000000002,
+     "T_liftoff_N": 13.197270375000002,
+     "T30_N": 10.567209375000001,
+     "T60_N": 16.203054375,
+     "note": "with rest block (worked once, buckles sideways for this fingertip weight thereafter)"
+    },
+    {
+     "W_N": 2.943,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "did not reach 0"
+    },
+    {
+     "W_N": 4.905,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "did not reach 0"
+    }
+   ],
+   "held_at_30_N": 1.9620000000000002,
+   "held_only_once": true,
+   "holds_2N": false,
+   "failure": "with rest block (worked once, buckles sideways for this fingertip weight thereafter)"
+  },
+  "step3": {
+   "how": null,
+   "T_N": null,
+   "rest_after_deg": null
+  },
+  "step4": {
+   "first_10min_deg": 0,
+   "set_first_deg": 0,
+   "after1000_60s_deg": 9,
+   "after1000_10min_deg": 1,
+   "set_after1000_deg": 1
+  }
+ },
+ {
+  "copy": "A2-P",
+  "module": "B5 crossed strip t2.0, deep tendon",
+  "note": null,
+  "T30_N": 2.1134418750000004,
+  "resting_deg": 2,
+  "step2": {
+   "rows": [
+    {
+     "W_N": 0.49050000000000005,
+     "T_liftoff_N": 2.8179225000000003,
+     "T30_N": 4.1329530000000005,
+     "T60_N": 6.293360250000001,
+     "note": "with rest block"
+    },
+    {
+     "W_N": 0.9810000000000001,
+     "T_liftoff_N": 8.031079125000002,
+     "T30_N": 10.849001625000001,
+     "T60_N": 10.895967,
+     "note": "with rest block"
+    },
+    {
+     "W_N": 1.9620000000000002,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckling sideways"
+    },
+    {
+     "W_N": 2.943,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckling sideways"
+    },
+    {
+     "W_N": 4.905,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckling sideways"
+    }
+   ],
+   "held_at_30_N": 0.9810000000000001,
+   "held_only_once": false,
+   "holds_2N": false,
+   "failure": "buckling sideways"
+  },
+  "step3": {
+   "how": "twist",
+   "T_N": 9.862728750000002,
+   "rest_after_deg": 6
+  },
+  "step4": {
+   "first_10min_deg": 0,
+   "set_first_deg": 2,
+   "after1000_60s_deg": 9,
+   "after1000_10min_deg": 4,
+   "set_after1000_deg": 2
+  }
+ },
+ {
+  "copy": "B1-P",
+  "module": "B5 crossed strip t1.5, as built",
+  "note": null,
+  "T30_N": 1.4934989250000001,
+  "resting_deg": -1,
+  "step2": {
+   "rows": [
+    {
+     "W_N": 0.49050000000000005,
+     "T_liftoff_N": 6.246394875000001,
+     "T30_N": 8.125009875,
+     "T60_N": 9.909694125000001,
+     "note": "with rest block"
+    },
+    {
+     "W_N": 0.9810000000000001,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckles sideways"
+    },
+    {
+     "W_N": 1.9620000000000002,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckles sideways"
+    },
+    {
+     "W_N": 2.943,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckles sideways"
+    },
+    {
+     "W_N": 4.905,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckles sideways"
+    }
+   ],
+   "held_at_30_N": 0.49050000000000005,
+   "held_only_once": false,
+   "holds_2N": false,
+   "failure": "buckles sideways"
+  },
+  "step3": {
+   "how": null,
+   "T_N": null,
+   "rest_after_deg": null
+  },
+  "step4": {
+   "first_10min_deg": 0,
+   "set_first_deg": 1,
+   "after1000_60s_deg": 12,
+   "after1000_10min_deg": 5,
+   "set_after1000_deg": 6
+  },
+  "step5": {
+   "points": [
+    {
+     "cycles": 0,
+     "rest_deg": -5,
+     "T30_N": 5.865975337500001,
+     "change_pct": 0.0
+    },
+    {
+     "cycles": 1000,
+     "rest_deg": 0,
+     "T30_N": 6.9508755,
+     "change_pct": 18.5
+    },
+    {
+     "cycles": 2000,
+     "rest_deg": 0,
+     "T30_N": 6.387291000000001,
+     "change_pct": 8.9
+    },
+    {
+     "cycles": 3000,
+     "rest_deg": 0,
+     "T30_N": 6.48122175,
+     "change_pct": 10.5
+    },
+    {
+     "cycles": 4000,
+     "rest_deg": 0,
+     "T30_N": 5.54191425,
+     "change_pct": -5.5
+    },
+    {
+     "cycles": 5000,
+     "rest_deg": 0,
+     "T30_N": 5.354052749999999,
+     "change_pct": -8.7
+    },
+    {
+     "cycles": 6000,
+     "rest_deg": 0,
+     "T30_N": 5.0722605000000005,
+     "change_pct": -13.5
+    },
+    {
+     "cycles": 7000,
+     "rest_deg": 0,
+     "T30_N": 4.226883750000001,
+     "change_pct": -27.9
+    },
+    {
+     "cycles": 8000,
+     "rest_deg": 0,
+     "T30_N": 5.4479835,
+     "change_pct": -7.1
+    },
+    {
+     "cycles": 9000,
+     "rest_deg": 0,
+     "T30_N": 4.226883750000001,
+     "change_pct": -27.9
+    },
+    {
+     "cycles": 10000,
+     "rest_deg": 0,
+     "T30_N": 4.931364375000001,
+     "change_pct": -15.9
+    }
+   ],
+   "cycles_reached": 10000,
+   "end_change_pct": -15.9,
+   "max_abs_change_pct": 27.9,
+   "stop_rule_20pct_at": 7000,
+   "rest_drift_deg": 5
+  }
+ },
+ {
+  "copy": "B2-P",
+  "module": "B5 crossed strip t1.5, as built",
+  "note": null,
+  "T30_N": 1.2774582000000003,
+  "resting_deg": -6,
+  "step2": {
+   "rows": [
+    {
+     "W_N": 0.49050000000000005,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckles sideways"
+    },
+    {
+     "W_N": 0.9810000000000001,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckles sideways"
+    },
+    {
+     "W_N": 1.9620000000000002,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckles sideways"
+    },
+    {
+     "W_N": 2.943,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckles sideways"
+    },
+    {
+     "W_N": 4.905,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckles sideways"
+    }
+   ],
+   "held_at_30_N": 0.0,
+   "held_only_once": false,
+   "holds_2N": false,
+   "failure": "buckles sideways"
+  },
+  "step3": {
+   "how": "squash",
+   "T_N": 11.74134375,
+   "rest_after_deg": 5
+  },
+  "step4": {
+   "first_10min_deg": 0,
+   "set_first_deg": 6,
+   "after1000_60s_deg": -1,
+   "after1000_10min_deg": -1,
+   "set_after1000_deg": 5
+  }
+ },
+ {
+  "copy": "C-P",
+  "module": "B4 rolling contact t1.0, deep (0.5 mm gap)",
+  "note": null,
+  "T30_N": 1.0285417125,
+  "resting_deg": 0,
+  "step2": {
+   "rows": [
+    {
+     "W_N": 0.49050000000000005,
+     "T_liftoff_N": 3.7572300000000003,
+     "T30_N": 3.992056875,
+     "T60_N": 4.931364375000001,
+     "note": "with rest block"
+    },
+    {
+     "W_N": 0.9810000000000001,
+     "T_liftoff_N": 9.768798,
+     "T30_N": 11.130793875,
+     "T60_N": 11.130793875,
+     "note": "with rest block"
+    },
+    {
+     "W_N": 1.9620000000000002,
+     "T_liftoff_N": 23.76447975,
+     "T30_N": 24.70378725,
+     "T60_N": 24.70378725,
+     "note": "with rest block"
+    },
+    {
+     "W_N": 2.943,
+     "T_liftoff_N": 25.126475625,
+     "T30_N": 25.643094750000003,
+     "T60_N": 25.643094750000003,
+     "note": "with rest block"
+    },
+    {
+     "W_N": 4.905,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "test rig cannot handle tendon force"
+    }
+   ],
+   "held_at_30_N": 2.943,
+   "held_only_once": false,
+   "holds_2N": true,
+   "failure": "test rig cannot handle tendon force"
+  },
+  "step3": {
+   "how": "none at 47 N",
+   "T_N": 46.965375,
+   "rest_after_deg": 0
+  },
+  "step4": {
+   "first_10min_deg": -1,
+   "set_first_deg": 1,
+   "after1000_60s_deg": 9,
+   "after1000_10min_deg": -1,
+   "set_after1000_deg": 1
+  },
+  "step5": {
+   "points": [
+    {
+     "cycles": 0,
+     "rest_deg": 0,
+     "T30_N": 15.404643,
+     "change_pct": 0.0
+    },
+    {
+     "cycles": 1000,
+     "rest_deg": 0,
+     "T30_N": 14.841058500000003,
+     "change_pct": -3.7
+    },
+    {
+     "cycles": 2000,
+     "rest_deg": 0,
+     "T30_N": 15.451608375000001,
+     "change_pct": 0.3
+    },
+    {
+     "cycles": 3000,
+     "rest_deg": 0,
+     "T30_N": 16.156089,
+     "change_pct": 4.9
+    },
+    {
+     "cycles": 4000,
+     "rest_deg": 0,
+     "T30_N": 16.43788125,
+     "change_pct": 6.7
+    },
+    {
+     "cycles": 5000,
+     "rest_deg": 0,
+     "T30_N": 15.780365999999999,
+     "change_pct": 2.4
+    },
+    {
+     "cycles": 6000,
+     "rest_deg": 0,
+     "T30_N": 15.874296750000001,
+     "change_pct": 3.0
+    },
+    {
+     "cycles": 7000,
+     "rest_deg": 0,
+     "T30_N": 16.25001975,
+     "change_pct": 5.5
+    },
+    {
+     "cycles": 8000,
+     "rest_deg": 0,
+     "T30_N": 16.390915875000005,
+     "change_pct": 6.4
+    },
+    {
+     "cycles": 9000,
+     "rest_deg": 0,
+     "T30_N": 18.31649625,
+     "change_pct": 18.9
+    },
+    {
+     "cycles": 10000,
+     "rest_deg": 0,
+     "T30_N": 16.484846625000003,
+     "change_pct": 7.0
+    }
+   ],
+   "cycles_reached": 10000,
+   "end_change_pct": 7.0,
+   "max_abs_change_pct": 18.9,
+   "stop_rule_20pct_at": null,
+   "rest_drift_deg": 0
+  }
+ },
+ {
+  "copy": "E-P",
+  "module": "B8 knuckle 2 mm dorsal, r1.25, deep (0.5 mm gap)",
+  "note": null,
+  "T30_N": 0.37572300000000003,
+  "resting_deg": -25,
+  "step2": {
+   "rows": [
+    {
+     "W_N": 0.49050000000000005,
+     "T_liftoff_N": 1.643788125,
+     "T30_N": 1.643788125,
+     "T60_N": null,
+     "note": "buckled sideways before reaching 60"
+    },
+    {
+     "W_N": 0.9810000000000001,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckled sideways"
+    },
+    {
+     "W_N": 1.9620000000000002,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 2.943,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 4.905,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    }
+   ],
+   "held_at_30_N": 0.49050000000000005,
+   "held_only_once": false,
+   "holds_2N": false,
+   "failure": "buckled sideways before reaching 60"
+  },
+  "step3": {
+   "how": null,
+   "T_N": null,
+   "rest_after_deg": null
+  },
+  "step4": {
+   "first_10min_deg": -15,
+   "set_first_deg": 10,
+   "after1000_60s_deg": 23,
+   "after1000_10min_deg": 22,
+   "set_after1000_deg": 47
+  }
+ },
+ {
+  "copy": "F-P",
+  "module": "B8 knuckle central, r1.5, as built (0.5 mm gap)",
+  "note": null,
+  "T30_N": 0.32875762500000005,
+  "resting_deg": -15,
+  "step2": {
+   "rows": [
+    {
+     "W_N": 0.49050000000000005,
+     "T_liftoff_N": 1.1741343750000002,
+     "T30_N": 1.925580375,
+     "T60_N": null,
+     "note": "buckles sideways before 60 degrees"
+    },
+    {
+     "W_N": 0.9810000000000001,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 1.9620000000000002,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 2.943,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 4.905,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    }
+   ],
+   "held_at_30_N": 0.49050000000000005,
+   "held_only_once": false,
+   "holds_2N": false,
+   "failure": "buckles sideways before 60 degrees"
+  },
+  "step3": {
+   "how": "twist",
+   "T_N": 24.421995000000003,
+   "rest_after_deg": -35
+  },
+  "step4": {
+   "first_10min_deg": 5,
+   "set_first_deg": 20,
+   "after1000_60s_deg": 13,
+   "after1000_10min_deg": 13,
+   "set_after1000_deg": 28
+  }
+ },
+ {
+  "copy": "G-P",
+  "module": "B3 dual leaf t1.5, as built (optional control)",
+  "note": null,
+  "T30_N": 1.4089612500000002,
+  "resting_deg": -3,
+  "step2": {
+   "rows": [
+    {
+     "W_N": 0.49050000000000005,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": "buckles sidewways"
+    },
+    {
+     "W_N": 0.9810000000000001,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 1.9620000000000002,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 2.943,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    },
+    {
+     "W_N": 4.905,
+     "T_liftoff_N": null,
+     "T30_N": null,
+     "T60_N": null,
+     "note": null
+    }
+   ],
+   "held_at_30_N": 0.0,
+   "held_only_once": false,
+   "holds_2N": false,
+   "failure": "buckles sidewways"
+  },
+  "step3": {
+   "how": null,
+   "T_N": null,
+   "rest_after_deg": null
+  },
+  "step4": {
+   "first_10min_deg": 7,
+   "set_first_deg": 10,
+   "after1000_60s_deg": 28,
+   "after1000_10min_deg": 16,
+   "set_after1000_deg": 19
+  }
+ }
+]
