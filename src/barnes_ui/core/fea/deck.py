@@ -418,7 +418,7 @@ def _write_material(out, material: HyperelasticModel,
         if keyword is None:
             raise DeckError(
                 f"{material.kind.label} has no CalculiX equivalent. Supported: "
-                "Neo-Hookean, Mooney-Rivlin, Ogden."
+                "Neo-Hookean, Mooney-Rivlin, Ogden, Yeoh."
             )
         d1 = _compressibility_parameter(material)
         out(f"**   D1 = {d1:.9g} corresponds to a Poisson's ratio of "
@@ -439,6 +439,10 @@ def _write_material(out, material: HyperelasticModel,
             mu1, a1, mu2, a2 = material.parameters
             out(f"*HYPERELASTIC, {keyword}, N=2")
             out(f"{mu1:.9g}, {a1:.9g}, {mu2:.9g}, {a2:.9g}, {d1:.9g}, 0.")
+        elif material.kind is MaterialModelKind.YEOH:
+            c10, c20, c30 = material.parameters
+            out(f"*HYPERELASTIC, {keyword}")
+            out(f"{c10:.9g}, {c20:.9g}, {c30:.9g}, {d1:.9g}, 0., 0.")
         else:  # pragma: no cover - guarded by calculix_keyword above
             raise DeckError(f"Unhandled material kind {material.kind}")
 

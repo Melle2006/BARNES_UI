@@ -85,6 +85,7 @@ class MaterialModelKind(Enum):
     MOONEY_RIVLIN = ("Mooney-Rivlin", ("C10", "C01"))
     OGDEN_1 = ("Ogden (N=1)", ("mu1", "alpha1"))
     OGDEN_2 = ("Ogden (N=2)", ("mu1", "alpha1", "mu2", "alpha2"))
+    YEOH = ("Yeoh (3rd order)", ("C10", "C20", "C30"))
 
     def __init__(self, label: str, parameter_names: tuple[str, ...]) -> None:
         self.label = label
@@ -108,6 +109,7 @@ class MaterialModelKind(Enum):
             MaterialModelKind.MOONEY_RIVLIN: "MOONEY-RIVLIN",
             MaterialModelKind.OGDEN_1: "OGDEN",
             MaterialModelKind.OGDEN_2: "OGDEN",
+            MaterialModelKind.YEOH: "YEOH",
         }.get(self)
 
 
@@ -152,12 +154,13 @@ class HyperelasticModel:
         Neo-Hookean:    mu0 = 2*C10
         Mooney-Rivlin:  mu0 = 2*(C10 + C01)
         Ogden:          mu0 = 0.5 * sum(mu_i * alpha_i)
+        Yeoh:           mu0 = 2*C10
         Linear elastic: mu0 = E / (2*(1+nu))
         """
         if self.kind is MaterialModelKind.LINEAR_ELASTIC:
             E, nu = self.parameters
             return E / (2.0 * (1.0 + nu))
-        if self.kind is MaterialModelKind.NEO_HOOKEAN:
+        if self.kind in (MaterialModelKind.NEO_HOOKEAN, MaterialModelKind.YEOH):
             return 2.0 * self.parameters[0]
         if self.kind is MaterialModelKind.MOONEY_RIVLIN:
             return 2.0 * (self.parameters[0] + self.parameters[1])
@@ -193,6 +196,8 @@ class HyperelasticModel:
         Neo-Hookean:   P = 2*C10*(lam - lam^-2)
         Mooney-Rivlin: P = 2*(lam - lam^-2)*(C10 + C01/lam)
         Ogden:         P = sum( mu_i * (lam^(alpha_i - 1) - lam^(-alpha_i/2 - 1)) )
+        Yeoh:          P = 2*(lam - lam^-2)*(C10 + 2*C20*(I1-3) + 3*C30*(I1-3)^2),
+                       I1 = lam^2 + 2/lam
         """
         lam = np.asarray(stretch, dtype=float)
         if np.any(lam <= 0):
@@ -209,6 +214,11 @@ class HyperelasticModel:
         if self.kind is MaterialModelKind.MOONEY_RIVLIN:
             c10, c01 = self.parameters
             return 2.0 * (lam - lam**-2.0) * (c10 + c01 / lam)
+
+        if self.kind is MaterialModelKind.YEOH:
+            c10, c20, c30 = self.parameters
+            i1m3 = lam**2 + 2.0 / lam - 3.0
+            return 2.0 * (lam - lam**-2.0) * (c10 + 2.0 * c20 * i1m3 + 3.0 * c30 * i1m3**2)
 
         if self.kind in (MaterialModelKind.OGDEN_1, MaterialModelKind.OGDEN_2):
             pairs = np.asarray(self.parameters, dtype=float).reshape(-1, 2)
@@ -364,6 +374,12 @@ def _initial_guess(
         return (
             np.array([mu0, 2.0, mu0 / 10.0, -2.0]),
             (np.array([1e-9, 0.1, 1e-9, -30.0]), np.array([1e6, 30.0, 1e6, -0.1])),
+        )
+    if kind is MaterialModelKind.YEOH:
+        # C20 and C30 may be negative (softening then stiffening); C10 > 0 keeps mu0 > 0
+        return (
+            np.array([mu0 / 2.0, 0.0, 0.0]),
+            (np.array([1e-9, -1e3, -1e3]), np.array([1e6, 1e3, 1e3])),
         )
     raise NotImplementedError(kind)  # pragma: no cover
 

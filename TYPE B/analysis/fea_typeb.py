@@ -88,8 +88,23 @@ if MATERIAL_MODE == "provisional":
 elif MATERIAL_MODE == "calibrated":
     MATERIAL, MATERIAL_PROVENANCE = calibrated_tpu()
     E_MPA = MATERIAL.initial_youngs_modulus         # used for the contact penalty (round 2)
+elif MATERIAL_MODE == "fit":
+    # a fit from results/material_tests/model_fits.json, chosen as "<basis>:<model label>", e.g.
+    # BARNES_MATERIAL_FIT="tension+compression:Mooney-Rivlin" (scripts/fit_material_models.py)
+    from barnes_ui.core.material.models import HyperelasticModel as _HM, MaterialModelKind as _MK
+    _basis, _label = os.environ["BARNES_MATERIAL_FIT"].split(":", 1)
+    _rows = json.loads((Path(__file__).resolve().parents[2] / "results/material_tests/model_fits.json").read_text())
+    _r = next(r for r in _rows if r["basis"] == _basis and r["model"].startswith(_label))
+    MATERIAL = _HM(kind=next(k for k in _MK if k.label == _r["model"]), parameters=tuple(_r["parameters"].values()),
+                   name=f"SUNLU TPU 90A, {_r['model']}, fitted to {_basis}", poisson_ratio=0.4995,
+                   calibration_strain_range=tuple(_r["strain_range"]))
+    MATERIAL_PROVENANCE = dict(model=f"{_r['model']} fitted to {_basis} (scripts/fit_material_models.py)",
+                               parameters=_r["parameters"], E0_MPa=_r["E0_MPa"], poisson_ratio=0.4995,
+                               calibration_strain_range=_r["strain_range"],
+                               rms_tension_MPa=_r["rms_tension_MPa"], rms_compression_MPa=_r["rms_compression_MPa"])
+    E_MPA = MATERIAL.initial_youngs_modulus
 else:
-    raise ValueError(f"BARNES_MATERIAL must be 'calibrated' or 'provisional', not {MATERIAL_MODE!r}")
+    raise ValueError(f"BARNES_MATERIAL must be 'calibrated', 'provisional' or 'fit', not {MATERIAL_MODE!r}")
 STRAIN_LIMIT = 0.20
 TARGET_DEG = {"MCP": 90.0, "PIP": 100.0, "DIP": 80.0}
 # Every PIP joint meets the collar hard stop near 76 deg (85 deg with relieved

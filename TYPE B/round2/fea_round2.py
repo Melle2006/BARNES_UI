@@ -136,14 +136,16 @@ def bearing_faces(mesh, info, c, F):
         return None
     y, z = mesh.nodes[:, 1], mesh.nodes[:, 2]
     zm = c + F / 2
+    # the module's own clearance (a measured print can differ from the design R2.GAP)
+    g = info.get("bearing_gap") or R2.GAP
     if kind == "knuckle":
         yp, r = info["pivot_y"], info["knuckle_r"]
         rad = np.hypot(y - yp, z - zm)
         on_s = np.abs(rad - r) < CONTACT_TOL
-        on_m = np.abs(rad - (r + R2.GAP)) < CONTACT_TOL
+        on_m = np.abs(rad - (r + g)) < CONTACT_TOL
     else:
         R = info["roll_r"]
-        zp, zd = zm - R2.GAP / 2 - R, zm + R2.GAP / 2 + R
+        zp, zd = zm - g / 2 - R, zm + g / 2 + R
         on_s = (np.abs(np.hypot(y, z - zp) - R) < CONTACT_TOL) & (z > c + 0.05)
         on_m = (np.abs(np.hypot(y, z - zd) - R) < CONTACT_TOL) & (z < c + F - 0.05)
     faces = boundary_faces(mesh)
@@ -359,7 +361,8 @@ def bearing_pose(info, c, F, theta):
         new = ctr + rot(ref0 - ctr, theta)
     else:
         R = info["roll_r"]
-        cp, cd = np.array([0.0, zm - R2.GAP / 2 - R]), np.array([0.0, zm + R2.GAP / 2 + R])
+        g = info.get("bearing_gap") or R2.GAP
+        cp, cd = np.array([0.0, zm - g / 2 - R]), np.array([0.0, zm + g / 2 + R])
         cd_new = cp + rot(cd - cp, theta / 2)
         new = cd_new + rot(ref0 - cd, theta)
     return np.array([0.0, *(new - ref0)])

@@ -216,3 +216,19 @@ class TestProvisionalMaterial:
         assert tagged.unit == "MPa"
         assert tagged.provenance is Provenance.UNVALIDATED_ASSUMPTION
         assert CAVEAT_ASSUMED_MATERIAL in tagged.caveats
+
+
+def test_yeoh_reduces_to_neo_hookean_and_fits():
+    import numpy as np
+    from barnes_ui.core.material.models import HyperelasticModel, MaterialModelKind
+
+    lam = np.linspace(0.85, 1.2, 15)
+    nh = HyperelasticModel(kind=MaterialModelKind.NEO_HOOKEAN, parameters=(3.5,))
+    ye = HyperelasticModel(kind=MaterialModelKind.YEOH, parameters=(3.5, 0.0, 0.0))
+    assert np.allclose(nh.uniaxial_engineering_stress(lam), ye.uniaxial_engineering_stress(lam))
+    assert ye.initial_shear_modulus == 7.0
+    assert MaterialModelKind.YEOH.calculix_keyword == "YEOH"
+    target = HyperelasticModel(kind=MaterialModelKind.YEOH, parameters=(3.0, 1.0, 0.5))
+    e = lam - 1.0
+    fit = HyperelasticModel.fit_uniaxial(e, target.uniaxial_engineering_stress(lam), kind=MaterialModelKind.YEOH)
+    assert np.allclose(fit.uniaxial_engineering_stress(lam), target.uniaxial_engineering_stress(lam), atol=1e-4)

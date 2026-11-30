@@ -1,0 +1,166 @@
+[
+ {
+  "basis": "tension",
+  "model": "Neo-Hookean",
+  "parameters": {
+   "C10": 3.498157485284956
+  },
+  "mu0_MPa": 6.996314970569912,
+  "E0_MPa": 20.98194859673917,
+  "rms_tension_MPa": 0.12411286931449815,
+  "rms_compression_MPa": 0.7042153719708504,
+  "strain_range": [
+   0.0,
+   0.145
+  ]
+ },
+ {
+  "basis": "tension",
+  "model": "Mooney-Rivlin",
+  "parameters": {
+   "C10": 3.4981562212676187,
+   "C01": 1.398325333737925e-06
+  },
+  "mu0_MPa": 6.996315239185905,
+  "E0_MPa": 20.98194940231853,
+  "rms_tension_MPa": 0.12411286961335083,
+  "rms_compression_MPa": 0.7042152282134776,
+  "strain_range": [
+   0.0,
+   0.145
+  ]
+ },
+ {
+  "basis": "tension",
+  "model": "Yeoh (3rd order)",
+  "parameters": {
+   "C10": 3.381660456957561,
+   "C20": 4.1837251589285795,
+   "C30": -40.24711424672856
+  },
+  "mu0_MPa": 6.763320913915122,
+  "E0_MPa": 20.28319942083145,
+  "rms_tension_MPa": 0.12329874652577576,
+  "rms_compression_MPa": 0.6980713783363024,
+  "strain_range": [
+   0.0,
+   0.145
+  ]
+ },
+ {
+  "basis": "tension",
+  "model": "Ogden (N=1)",
+  "parameters": {
+   "mu1": 6.372265312484568,
+   "alpha1": 2.1839529411564653
+  },
+  "mu0_MPa": 6.958363785514997,
+  "E0_MPa": 20.868132992759477,
+  "rms_tension_MPa": 0.12408739984206124,
+  "rms_compression_MPa": 0.7206055446926511,
+  "strain_range": [
+   0.0,
+   0.145
+  ]
+ },
+ {
+  "basis": "tension",
+  "model": "Ogden (N=2)",
+  "parameters": {
+   "mu1": 6.375592467834298,
+   "alpha1": 2.1834205007721477,
+   "mu2": 0.0253722967415373,
+   "alpha2": -0.15748091986544466
+  },
+  "mu0_MPa": 6.958301823103969,
+  "E0_MPa": 20.867947167488804,
+  "rms_tension_MPa": 0.12408740306054752,
+  "rms_compression_MPa": 0.7206298999162035,
+  "strain_range": [
+   0.0,
+   0.145
+  ]
+ },
+ {
+  "basis": "tension+compression",
+  "model": "Neo-Hookean",
+  "parameters": {
+   "C10": 3.813785526619011
+  },
+  "mu0_MPa": 7.627571053238022,
+  "E0_MPa": 22.875085588660827,
+  "rms_tension_MPa": 0.19259065924048505,
+  "rms_compression_MPa": 0.5485259831977132,
+  "strain_range": [
+   -0.114583,
+   0.145
+  ]
+ },
+ {
+  "basis": "tension+compression",
+  "model": "Mooney-Rivlin",
+  "parameters": {
+   "C10": 1.0000000043605596e-09,
+   "C01": 4.010518480718929
+  },
+  "mu0_MPa": 8.021036963437858,
+  "E0_MPa": 24.055089853350136,
+  "rms_tension_MPa": 0.14542238104172178,
+  "rms_compression_MPa": 0.27748695907110127,
+  "strain_range": [
+   -0.114583,
+   0.145
+  ]
+ },
+ {
+  "basis": "tension+compression",
+  "model": "Yeoh (3rd order)",
+  "parameters": {
+   "C10": 3.408030819010569,
+   "C20": 16.598356548472513,
+   "C30": -177.30800332032902
+  },
+  "mu0_MPa": 6.816061638021138,
+  "E0_MPa": 20.44136885242539,
+  "rms_tension_MPa": 0.19262182488339222,
+  "rms_compression_MPa": 0.5312729926580653,
+  "strain_range": [
+   -0.114583,
+   0.145
+  ]
+ },
+ {
+  "basis": "tension+compression",
+  "model": "Ogden (N=1)",
+  "parameters": {
+   "mu1": 157.39080144133763,
+   "alpha1": 0.10000000000286922
+  },
+  "mu0_MPa": 7.8695400722926765,
+  "E0_MPa": 23.60075067680574,
+  "rms_tension_MPa": 0.1684680451445838,
+  "rms_compression_MPa": 0.4076742886828993,
+  "strain_range": [
+   -0.114583,
+   0.145
+  ]
+ },
+ {
+  "basis": "tension+compression",
+  "model": "Ogden (N=2)",
+  "parameters": {
+   "mu1": 157.39080129791404,
+   "alpha1": 0.10000000000279793,
+   "mu2": 4.3124919151002186e-08,
+   "alpha2": -0.10000084984047941
+  },
+  "mu0_MPa": 7.869540062959622,
+  "E0_MPa": 23.600750648815907,
+  "rms_tension_MPa": 0.16846804378392544,
+  "rms_compression_MPa": 0.4076742908566655,
+  "strain_range": [
+   -0.114583,
+   0.145
+  ]
+ }
+]

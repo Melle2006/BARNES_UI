@@ -1,0 +1,95 @@
+{
+ "variant": "M_A_t197_w197",
+ "joint": "PIP",
+ "family": "measured_print",
+ "params": {
+  "t": 1.97,
+  "t_strip": 1.97,
+  "w": 1.97,
+  "base": "B5",
+  "angle": 45
+ },
+ "pinned": false,
+ "pin_dy": null,
+ "pin_xyz": null,
+ "target_deg": 100.0,
+ "element_size": 0.985,
+ "elements": 6047,
+ "nodes": 11489,
+ "info": {
+  "t": 1.97,
+  "w": 1.97,
+  "angle": 45,
+  "strip_len": 8.172061112207574,
+  "k_over_E": 0.614344598553439
+ },
+ "completed_fraction": 2.319336e-05,
+ "converged_full": false,
+ "moment_scale": 1.0,
+ "model": "whole flex zone",
+ "curve": [
+  {
+   "angle": 0.002319336,
+   "moment": 0.2131853
+  }
+ ],
+ "ref_disp": [
+  {
+   "angle": 0.002319336,
+   "uy": -0.0001527267,
+   "uz": 4.234107e-08
+  }
+ ],
+ "frames": [
+  {
+   "angle": 0.00231934,
+   "strain_max": 6.1842394103450715e-06,
+   "strain_p99": 5.373430799175963e-06,
+   "strain_min": -5.987209307667385e-06,
+   "vm_max": 0.05026857419245877,
+   "vm_p99": 0.0473329868543346,
+   "self_contact_pairs": 0,
+   "centre_y": -0.0011223353140398101,
+   "centre_z": 4.577118370457079
+  }
+ ],
+ "collision": {
+  "angle": null,
+  "first_contact": "none up to 0.0 deg"
+ },
+ "material": {
+  "model": "Ogden (N=1) fitted to tension+compression (scripts/fit_material_models.py)",
+  "parameters": {
+   "mu1": 157.39080144133763,
+   "alpha1": 0.10000000000286922
+  },
+  "E0_MPa": 23.60075067680574,
+  "poisson_ratio": 0.4995,
+  "calibration_strain_range": [
+   -0.114583,
+   0.145
+  ],
+  "rms_tension_MPa": 0.1684680451445838,
+  "rms_compression_MPa": 0.4076742886828993
+ },
+ "calibration": {
+  "valid_max_strain": 0.145,
+  "usable_range_deg": 0.00231934,
+  "usable_range_limit": "end of run",
+  "peak_strain_in_usable_range": 6.1842394103450715e-06,
+  "angle_calibration_exceeded": null,
+  "strain_at_30deg": null,
+  "strain_at_60deg": null,
+  "flag": "within calibration",
+  "flag_at_30deg": null,
+  "flag_at_60deg": null
+ },
+ "k_torsion": 3308.3207614850426,
+ "k_lateral": 15978.704286387909,
+ "k_axial": 836.0165000000001,
+ "wall_s": 29.9,
+ "ccx_tail": {
+  "flex": "mmetric stiffness/mass contributions.\n\n Factoring the system of equations using the symmetric spooles solver\n Using up to 1 cpu(s) for spooles.\n\n Using up to 1 cpu(s) for the stress calculation.\n\n average force= 0.000153\n time avg. forc= 0.000098\n largest residual force= 0.052480 in node 11403 and dof 3\n largest increment of disp= 5.761264e-05\n largest correction to disp= 5.761264e-05 in node 3863 and dof 1\n\n divergence; the increment size is decreased to 9.155273e-07\n the increment is reattempted\n\n\n *ERROR: increment size smaller than minimum\n best solution and residuals are in the frd file\n\n",
+  "offaxis": "c spooles solver\n Using up to 1 cpu(s) for spooles.\n\n Using up to 1 cpu(s) for the stress calculation.\n\n average force= 0.007198\n time avg. forc= 0.007198\n largest residual force= 0.000033 in node 6492 and dof 2\n largest increment of disp= 1.309427e-01\n largest correction to disp= 1.942866e-05 in node 631 and dof 3\n\n convergence\n\n the increment size exceeds the remainder of the step and is decreased to 0.000000e+00\n\n Using up to 1 cpu(s) for the stress calculation.\n\n\n Job finished\n\n________________________________________\n\nTotal CalculiX Time: 6.561106\n________________________________________\n"
+ }
+}
