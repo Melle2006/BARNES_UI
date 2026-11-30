@@ -870,7 +870,7 @@ def story():
 
     # ---------------------------------------------------------------- 7
     s += [P("7. Step 3: where it gives way", "h1")]
-    s += [P("<b>Method.</b> (Copy 1 of two-copy designs; single copies last.) A stop clamped above the adapter holds the "
+    s += [P("<b>Method.</b> (One copy of each two-copy design; single copies last.) A stop clamped above the adapter holds the "
             "joint at 30° with 50-100 g at the fingertip to steady it; tendon weight is added in 100-200 g steps until "
             "the joint gives way (an angle jump, a twist, a squash) or the 4.8 kg stop. <b>Expected:</b> see section 2.6.")]
     s += FIGURE(f_s3, "Figure 15. Tendon tension at which each tested copy gave way while held at 30° (hatched: reached "
@@ -884,12 +884,14 @@ def story():
         meas = f"none up to {s3['T']:.0f} N" if str(how).startswith("none") else f"{how} at {s3['T']:.1f} N"
         tab.append([c, EXPECT[c[0]][1], f"<b>{meas}</b>", f(num(s3["rest_after"]), 0), str(s3["gradual"] or "–")])
     s += [T(tab, widths=[16 * mm, 66 * mm, 40 * mm, 28 * mm, W - 150 * mm])]
-    s += [P("Copies H1, A1 and B1 were planned for step 3 but have no step-3 result in the workbook; E and G have none "
-            "either.", "cap")]
+    s += [P("One destructive test per copy: for H, A and B, step 3 was run on copy 2 (H2, A2, B2) and step 5 on copy 1 "
+            "(H1, A1, B1), the reverse of the plan, which is equally valid. C, the single copy, did both: step 3 (no "
+            "failure at 47 N) and then 10,000 cycles. E and G, single copies, were not taken to step 3: both had "
+            "already buckled sideways at the first fingertip load in step 2.", "cap")]
     s += [P("<b>Results and discussion</b>", "h3")]
     s += B([
         "<b>H2 and C met their expectations</b>: no failure at the rig's 45-47 N, and both returned to 0°. The pin and the "
-        "lobes carry the squeeze.",
+        "lobes carry the squeeze. C then went on to 10,000 cycles unchanged, so the 47 N squeeze did it no lasting harm.",
         "<b>A2 gave way far below expectation</b>: it twisted at 9.9 N (expected no failure at 0°, about 18 N at 60°) and "
         "was left 6° bent. The prediction assumed in-plane buckling; the real mode was a twist out of plane.",
         "<b>B2 squashed at 11.7 N</b> (expected buckling at 29 N) and recovered to within 5°: the gentlest failure, and the "
@@ -1033,8 +1035,8 @@ def story():
         "calibration, and repeat compression with held steps.",
         "<b>Rig</b>: hanger masses entered as zero; friction in the tendon channels not measured; angles ±2° by eye. Take "
         "two or three readings at each cycling checkpoint.",
-        "<b>Missing data</b>: step 3 on H1, A1, B1, E and G; H2's 10 min spring-back after cycling; A1's step-4 vs step-5 "
-        "set needs explaining; G should be re-measured.",
+        "<b>Missing data</b>: H2's 10 min spring-back after cycling; A1's step-4 vs step-5 set needs explaining; G should "
+        "be re-measured. Each destructive test (3 and 5) was run on one copy per design, so neither has a repeat.",
         "<b>Analysis</b>: C with free bending, the tendon's squeeze and lobe contact together; a sideways-buckling check "
         "for the crossed strips (and a guided version of A to test the fix).",
     ])
