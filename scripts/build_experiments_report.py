@@ -32,8 +32,11 @@ from reportlab.lib.units import mm  # noqa: E402
 from reportlab.lib.utils import ImageReader  # noqa: E402
 from reportlab.pdfbase import pdfmetrics  # noqa: E402
 from reportlab.pdfbase.ttfonts import TTFont  # noqa: E402
-from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph,  # noqa: E402
-                                SimpleDocTemplate, Spacer, Table, TableStyle)
+from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Frame, Image, KeepTogether,  # noqa: E402
+                                NextPageTemplate, PageBreak, PageTemplate, Paragraph, Spacer, Table,
+                                TableStyle)
+from reportlab.platypus.tableofcontents import TableOfContents  # noqa: E402
+from PIL import Image as PILImage, ImageChops  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "docs" / "report"
@@ -59,12 +62,17 @@ pdfmetrics.registerFontFamily("DV", normal="DV", bold="DVB", italic="DV", boldIt
 ss = getSampleStyleSheet()
 INK, MUTED, ACCENT, RULE = (colors.HexColor(c) for c in ("#1d2430", "#5b6472", "#1f5fa8", "#d5dae1"))
 S = dict(
-    title=ParagraphStyle("t", parent=ss["Title"], fontName="DVB", fontSize=20, leading=25, textColor=INK, alignment=TA_LEFT),
+    title=ParagraphStyle("t", parent=ss["Title"], fontName="DVB", fontSize=26, leading=31, textColor=INK, alignment=TA_LEFT),
+    cover2=ParagraphStyle("c2", parent=ss["Normal"], fontName="DV", fontSize=18, leading=23, textColor=ACCENT),
     sub=ParagraphStyle("s", parent=ss["Normal"], fontName="DV", fontSize=10.5, leading=14, textColor=MUTED),
-    h1=ParagraphStyle("h1", parent=ss["Heading1"], fontName="DVB", fontSize=15, leading=19, textColor=INK, spaceBefore=6, spaceAfter=6),
-    h2=ParagraphStyle("h2", parent=ss["Heading2"], fontName="DVB", fontSize=12, leading=15, textColor=ACCENT, spaceBefore=8, spaceAfter=4),
+    h1=ParagraphStyle("h1", parent=ss["Heading1"], fontName="DVB", fontSize=16, leading=20, textColor=ACCENT, spaceBefore=4, spaceAfter=8),
+    toc1=ParagraphStyle("toc1", parent=ss["Normal"], fontName="DVB", fontSize=10, leading=15, textColor=INK, leftIndent=0),
+    toc2=ParagraphStyle("toc2", parent=ss["Normal"], fontName="DV", fontSize=8.8, leading=12, textColor=MUTED, leftIndent=14),
+    big=ParagraphStyle("big", parent=ss["Normal"], fontName="DVB", fontSize=17, leading=20, textColor=ACCENT, alignment=1),
+    tile=ParagraphStyle("tile", parent=ss["Normal"], fontName="DV", fontSize=7.8, leading=10, textColor=MUTED, alignment=1),
+    h2=ParagraphStyle("h2", parent=ss["Heading2"], fontName="DVB", fontSize=11.5, leading=15, textColor=INK, spaceBefore=9, spaceAfter=4),
     h3=ParagraphStyle("h3", parent=ss["Heading3"], fontName="DVB", fontSize=10, leading=13, textColor=INK, spaceBefore=6, spaceAfter=3),
-    body=ParagraphStyle("b", parent=ss["Normal"], fontName="DV", fontSize=9.2, leading=12.6, textColor=INK, spaceAfter=4),
+    body=ParagraphStyle("b", parent=ss["Normal"], fontName="DV", fontSize=9.2, leading=13, textColor=INK, spaceAfter=5, alignment=4),
     eq=ParagraphStyle("eq", parent=ss["Normal"], fontName="DV", fontSize=9.4, leading=13, textColor=INK, leftIndent=18, spaceAfter=5, spaceBefore=1),
     bullet=ParagraphStyle("bu", parent=ss["Normal"], fontName="DV", fontSize=9.2, leading=12.4, textColor=INK, leftIndent=11, bulletIndent=2, spaceAfter=2),
     cap=ParagraphStyle("c", parent=ss["Normal"], fontName="DV", fontSize=8, leading=10, textColor=MUTED, spaceAfter=8),
@@ -72,7 +80,7 @@ S = dict(
     cellb=ParagraphStyle("cellb", parent=ss["Normal"], fontName="DVB", fontSize=7.6, leading=9.4, textColor=INK),
     box=ParagraphStyle("box", parent=ss["Normal"], fontName="DV", fontSize=9.2, leading=12.6, textColor=INK),
 )
-W = A4[0] - 30 * mm
+W = A4[0] - 32 * mm
 
 
 def P(text, style="body"):
@@ -117,28 +125,130 @@ def FIGURE(path, caption, width=W, max_h=105 * mm):
     return [KeepTogether([Image(str(path), width=w, height=h), P(caption, "cap")])]
 
 
-def ROW(paths_caps, height=45 * mm, caption=None):
-    """Images side by side at a common height, with one caption underneath."""
-    cells, widths = [], []
-    for p in paths_caps:
-        p = Path(p)
-        iw, ih = ImageReader(str(p)).getSize()
-        w = height * iw / ih
-        cells.append(Image(str(p), width=w, height=height))
-        widths.append(w + 4)
-    scale = min(1.0, W / sum(widths))
-    if scale < 1.0:
-        cells = []
-        for p in paths_caps:
-            iw, ih = ImageReader(str(p)).getSize()
-            cells.append(Image(str(p), width=height * scale * iw / ih, height=height * scale))
-        widths = [w * scale for w in widths]
-    t = Table([cells], colWidths=widths)
-    t.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 1), ("RIGHTPADDING", (0, 0), (-1, -1), 1)]))
-    out = [t]
-    if caption:
-        out.append(P(caption, "cap"))
-    return [KeepTogether(out)]
+PREP = None   # set in story(): folder for cropped / combined images
+
+
+def _white_bbox(im, thresh=245):
+    g = im.convert("L")
+    mask = g.point(lambda v: 255 if v < thresh else 0)
+    return mask.getbbox()
+
+
+def crop_white(path, pad=12):
+    """Copy of an image with its white margins cut away (photos are returned as they are)."""
+    path = Path(path)
+    if path.suffix.lower() in (".jpg", ".jpeg"):
+        return path
+    out = PREP / f"crop_{path.stem}.png"
+    im = PILImage.open(path)
+    if im.mode in ("RGBA", "LA"):
+        bg = PILImage.new("RGB", im.size, "white")
+        bg.paste(im, mask=im.split()[-1])
+        im = bg
+    im = im.convert("RGB")
+    bb = _white_bbox(im)
+    if bb:
+        x0, y0, x1, y1 = bb
+        im = im.crop((max(0, x0 - pad), max(0, y0 - pad), min(im.width, x1 + pad), min(im.height, y1 + pad)))
+    im.save(out)
+    return out
+
+
+def crop_title(path):
+    """A CAD render without its title lines: skip the text block at the top (rows up to the
+    first white gap after the first ink), then cut the white margins."""
+    im = PILImage.open(path)
+    if im.mode == "RGBA":
+        bg = PILImage.new("RGB", im.size, "white")
+        bg.paste(im, mask=im.split()[-1])
+        im = bg
+    g = np.asarray(im.convert("L"))
+    ink = (g < 200).any(axis=1)
+    # the title block sits in the top third: cut at the end of the longest white run there
+    top = int(len(ink) * 0.35)
+    best, run, cut = 0, 0, 0
+    seen = False
+    for r in range(top):
+        if ink[r]:
+            seen = True
+            run = 0
+        elif seen:
+            run += 1
+            if run > best:
+                best, cut = run, r
+    im = im.crop((0, cut, im.width, im.height))
+    out = PREP / f"model_{Path(path).stem}.png"
+    im.save(out)
+    return crop_white(out)
+
+
+def stack(paths, name, height=900, gap=24):
+    """Images side by side at a common height, white gap between, saved as one PNG."""
+    ims = []
+    for p in paths:
+        im = PILImage.open(crop_white(p)).convert("RGB")
+        ims.append(im.resize((int(im.width * height / im.height), height)))
+    wtot = sum(i.width for i in ims) + gap * (len(ims) - 1)
+    out = PILImage.new("RGB", (wtot, height), "white")
+    x = 0
+    for i in ims:
+        out.paste(i, (x, 0))
+        x += i.width + gap
+    p = PREP / f"{name}.png"
+    out.save(p, quality=90)
+    return p
+
+
+def ROW(paths, height=45 * mm, caption="", name=None):
+    """Side-by-side images as one figure, full width unless that makes it taller than ~1.6 x height."""
+    paths = [Path(p) for p in paths if Path(p).exists()]
+    if not paths:
+        return []
+    p = stack(paths, name or ("row_" + "_".join(x.stem[:12] for x in paths)))
+    return FIGURE(p, caption, max_h=height * 1.6)
+
+
+_EQN = [0]
+
+
+def EQ(tex, size=12):
+    """A displayed equation (matplotlib mathtext), centred, numbered."""
+    _EQN[0] += 1
+    fig = plt.figure(figsize=(0.01, 0.01))
+    fig.text(0, 0, f"${tex}$", fontsize=size)
+    p = PREP / f"eq_{_EQN[0]}.png"
+    fig.savefig(p, dpi=300, bbox_inches="tight", pad_inches=0.04, transparent=False, facecolor="white")
+    plt.close(fig)
+    iw, ih = ImageReader(str(p)).getSize()
+    h = ih / 300 * 72
+    w = iw / 300 * 72
+    t = Table([[Image(str(p), width=w, height=h), Paragraph(f"({_EQN[0]})", S["cap"])]],
+              colWidths=[W - 16 * mm, 16 * mm])
+    t.setStyle(TableStyle([("ALIGN", (0, 0), (0, 0), "CENTER"), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                           ("ALIGN", (1, 0), (1, 0), "RIGHT"), ("TOPPADDING", (0, 0), (-1, -1), 3),
+                           ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
+    return [t]
+
+
+def EXPOBS(expected, observed):
+    """Two-column box: what we expected / what we saw."""
+    hdr = ParagraphStyle("eh", parent=S["cellb"], textColor=colors.white, fontSize=8.4)
+    cell = ParagraphStyle("ec", parent=S["body"], fontSize=8.6, leading=11.6, alignment=0, spaceAfter=0)
+    t = Table([[Paragraph("WHAT WE EXPECTED", hdr), Paragraph("WHAT WE SAW", hdr)],
+               [Paragraph(expected, cell), Paragraph(observed, cell)]], colWidths=[W / 2, W / 2])
+    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (0, 0), colors.HexColor("#5b6472")),
+                           ("BACKGROUND", (1, 0), (1, 0), ACCENT),
+                           ("BACKGROUND", (0, 1), (0, 1), colors.HexColor("#f4f5f7")),
+                           ("BACKGROUND", (1, 1), (1, 1), colors.HexColor("#eef4fb")),
+                           ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                           ("LEFTPADDING", (0, 0), (-1, -1), 7), ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+                           ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
+    return [Spacer(1, 2), t, Spacer(1, 8)]
+
+
+def SECTION():
+    """Start a main section on a new page only if little room is left."""
+    return CondPageBreak(95 * mm)
 
 
 def link(path, label=None, tree=False):
@@ -293,6 +403,24 @@ def style_ax(ax):
     ax.grid(alpha=0.25)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
+
+
+def fig_modules():
+    order = ("A", "B", "C", "E", "F", "G", "H", "K")
+    fig, axs = plt.subplots(2, 4, figsize=(10, 5.6))
+    for ax, m in zip(axs.flat, order):
+        p = MODELS / MODULE[m]["render"]
+        ax.axis("off")
+        if p.exists():
+            ax.imshow(PILImage.open(crop_title(p)))
+        ax.set_title(f"{m}", fontsize=13, fontweight="bold", color="#1f5fa8", loc="left")
+        ax.text(0.5, -0.04, MODULE[m]["name"], transform=ax.transAxes, ha="center", va="top", fontsize=7.2,
+                wrap=True, color="#1d2430")
+    fig.tight_layout(h_pad=2.2)
+    p = FIG / "modules.png"
+    fig.savefig(p, dpi=170, bbox_inches="tight")
+    plt.close(fig)
+    return p
 
 
 def fig_material():
@@ -566,7 +694,10 @@ def video_stills():
 # the report
 # ---------------------------------------------------------------------------
 def story():
+    global PREP
     FIG.mkdir(parents=True, exist_ok=True)
+    PREP = FIG / "prep"
+    PREP.mkdir(exist_ok=True)
     setup, rig = load_rig()
     fea = fea_curves()
     calrows = {r["copy"]: r for r in json.loads((REPO / "results/rig_tests/calibrated_resolve.json").read_text())}
@@ -576,30 +707,39 @@ def story():
     f_mat, f_s1, f_s2, f_s3, f_s4, f_s5, f_th = (fig_material(), fig_step1(rig, fea), fig_step2(rig), fig_step3(rig),
                                                  fig_step4(rig), fig_step5(rig), fig_theory())
     s = []
-    # ---------------------------------------------------------------- title
-    s += [P("BARNES Type B finger joints: experimental report", "title"),
-          P("TPU material tests and PIP joint rig tests, 21-30 November 2026. What was tested, why, what was "
-            "expected, what was measured, and what it means.", "sub"), Spacer(1, 8)]
+    # ---------------------------------------------------------------- cover
+    s += [Spacer(1, 38 * mm), P("BARNES Type B finger joints", "title"),
+          P("Experimental report", "cover2"), Spacer(1, 3 * mm),
+          P("TPU material tests and PIP joint rig tests · 21-30 November 2026", "sub"), Spacer(1, 12 * mm)]
+    tiles = [("20.96 MPa", "TPU modulus, printed on edge<br/>(12 MPa assumed before)"),
+             ("12 modules", "8 designs, up to 5 rig tests each"),
+             ("2.94 N", "largest fingertip load held at 30°<br/>(C; target 2 N)"),
+             ("10,000", "cycles survived unchanged<br/>by C, the rolling-contact joint")]
+    tt = Table([[[Paragraph(v, S["big"]), Spacer(1, 3), Paragraph(t, S["tile"])] for v, t in tiles]],
+               colWidths=[W / 4] * 4)
+    tt.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.6, RULE), ("INNERGRID", (0, 0), (-1, -1), 0.6, RULE),
+                            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f6f8fb")),
+                            ("TOPPADDING", (0, 0), (-1, -1), 10), ("BOTTOMPADDING", (0, 0), (-1, -1), 10),
+                            ("VALIGN", (0, 0), (-1, -1), "MIDDLE")]))
+    s += [tt, Spacer(1, 12 * mm)]
     s += BOX([
-        "<b>In one paragraph.</b> We printed SUNLU TPU 90A specimens and twelve PIP joint modules (eight designs), "
-        "measured the material, and put every module through up to five rig tests: the tendon pull to close it, the "
-        "fingertip load it holds, where it gives way, how it springs back, and how it survives 10,000 cycles.",
+        "<b>Summary.</b> We printed SUNLU TPU 90A specimens and twelve PIP joint modules (eight designs), measured the "
+        "material, and put every module through up to five rig tests: the tendon pull to close it, the fingertip load "
+        "it holds, where it gives way, how it springs back, and how it survives 10,000 cycles.",
         "<b>Material.</b> E = 20.96 MPa printed on edge (21.86 flat), far above the 12 MPa all earlier predictions "
         "assumed, so every predicted force rose by 1.75×. A Neo-Hookean fit (µ0 = 7.0 MPa) is valid to 14.5 % strain.",
         "<b>Joints.</b> The FEA predicts the free closing pull of the plain flexures (A, B) within 5-13 % once the "
         "measured strip sizes are used; pinned joints read 40-80 % high (hinge friction). Under fingertip load almost "
         "every flexure failed by <b>sideways buckling</b>, which the in-plane analyses never modelled. Only <b>C, the "
-        "rolling-contact joint</b>, held the 2 N target (2.94 N), did not give way at the rig's 47 N, sprang back "
-        "within 1° and stayed within ±20 % over 10,000 cycles. H (pinned) is second; A third; B, E, F, G are ruled out; "
-        "K's PLA pin broke.",
+        "rolling-contact joint</b>, held the 2 N target, did not give way at the rig's 47 N, sprang back within 1° and "
+        "stayed within ±20 % over 10,000 cycles. H (pinned) is second, A third; B, E, F and G are ruled out; K's PLA "
+        "pin broke.",
     ])
-    s += [P("Contents", "h2")]
-    s += B(["1. Aims and what was tested", "2. Theory and expectations", "3. Material tests (specimens)",
-            "4. The joint rig, set-up and measured geometry", "5. Step 1: free closing curve",
-            "6. Step 2: fingertip load held", "7. Step 3: where it gives way", "8. Step 4: spring-back",
-            "9. Step 5: 10,000 cycles", "10. FEA against the rig", "11. Expectations against outcomes, ranking",
-            "12. Limitations and next tests", "Appendix: data, scripts and media"])
-    s += [PageBreak()]
+    s += [NextPageTemplate("body"), PageBreak()]
+    toc = TableOfContents()
+    toc.levelStyles = [S["toc1"], S["toc2"]]
+    toc.dotsMinLevel = 0
+    s += [P("Contents", "h1"), toc, PageBreak()]
 
     # ---------------------------------------------------------------- 1
     s += [P("1. Aims and what was tested", "h1")]
@@ -625,24 +765,25 @@ def story():
     for m, cps in (("A", "A1-P, A2-P"), ("B", "B1-P, B2-P"), ("C", "C-P"), ("E", "E-P"), ("F", "F-P"), ("G", "G-P"),
                    ("H", "H1-P, H2-P"), ("K", "K1-P, K2-P")):
         rows.append([f"<b>{m}</b> ({cps})", MODULE[m]["name"], MODULE[m]["idea"], MODULE[m]["phal"], str(len(cps.split(",")))])
-    s += [T(rows, widths=[24 * mm, 36 * mm, W - 100 * mm, 28 * mm, 12 * mm])]
-    imgs = [MODELS / MODULE[m]["render"] for m in ("A", "B", "C", "E", "F", "G", "H", "K")]
-    imgs = [p for p in imgs if p.exists()]
-    s += ROW(imgs[:4], 34 * mm)
-    s += ROW(imgs[4:], 34 * mm, "Figure 1. The eight module designs (CAD renders): top A, B, C, E; bottom F, G, H, K.")
+    s += [T(rows, widths=[23 * mm, 34 * mm, W - 103 * mm, 30 * mm, 16 * mm])]
+    s += FIGURE(fig_modules(), "Figure 1. The eight module designs (CAD renders of the PIP modules; H and K shown "
+                "fitted between their phalanges, module in blue).", max_h=118 * mm)
     if stills.get("assembly/typeB_phalanx_assembly_timelapse_2026-11-24.mp4"):
         s += ROW(stills["assembly/typeB_phalanx_assembly_timelapse_2026-11-24.mp4"], 48 * mm,
                  "Figure 2. Assembling a Type B finger (stills from the time-lapse): threading the tendon line through the "
                  "phalanges and the module.")
-    s += [PageBreak()]
+    s += [SECTION()]
 
     # ---------------------------------------------------------------- 2
     s += [P("2. Theory and expectations", "h1")]
     s += [P("2.1 The material model", "h2")]
     s += [P("TPU is a rubber-like solid: nearly incompressible and non-linear. The analyses use the one-constant "
             "Neo-Hookean model. For a strip pulled to stretch λ = 1 + ε, the engineering stress is")]
-    s += [P("σ = (E/3) · (λ − 1/λ²),  so for each reading  E = 3σ / ((1 + ε) − 1/(1 + ε)²)", "eq")]
-    s += [P("and in compression (ε counted positive) E = 3σ / (1/(1 − ε)² − (1 − ε)). E here is the small-strain Young's "
+    s += EQ(r"\sigma = \frac{E}{3}\left(\lambda - \frac{1}{\lambda^{2}}\right) \quad\Rightarrow\quad "
+            r"E = \frac{3\sigma}{(1+\varepsilon) - (1+\varepsilon)^{-2}}")
+    s += [P("and in compression (ε counted positive)")]
+    s += EQ(r"E = \frac{3\sigma}{(1-\varepsilon)^{-2} - (1-\varepsilon)}")
+    s += [P("E here is the small-strain Young's "
             "modulus; the shear modulus is µ = E/3. Taking E from each reading with this formula, rather than the "
             "straight-line slope, removes the curve's bending-over, which would read about 10 % low. "
             "<b>Expectation:</b> SUNLU publishes no modulus; the plausible range for a 90A TPU was 5.3-19.3 MPa, and "
@@ -650,27 +791,33 @@ def story():
     s += [P("2.2 What closes the joint: tendon pull and lever", "h2")]
     s += FIGURE(f_th, "Figure 3. Forces on the joint on the rig. The tendon runs at lever r above the joint centre; the "
                 "fingertip load hangs from the adapter's 44.8 mm hole.", max_h=62 * mm)
-    s += [P("With no fingertip load the tendon only has to bend the TPU: <b>T = M_spring(θ) / r</b>, where M_spring is the "
+    s += [P("With no fingertip load the tendon only has to bend the TPU:")]
+    s += EQ(r"T = \frac{M_{spring}(\theta)}{r} \qquad k_{bend} \propto \frac{E\,w\,t^{3}}{\ell}")
+    s += [P("where M_spring is the "
             "joint's bending moment at angle θ (from the FEA) and r the tendon lever: 3.40 mm for the deep modules "
             "(A, C, E), 1.93 mm as built (B, F, G), 2.75 mm for H and 2.60 mm for K about their pins, 2.35 mm for C. "
             "For a strip of thickness t, width w and free length ℓ, bending stiffness goes as <b>E w t³ / ℓ</b>, so a "
             "10 % thinner print is about 27 % softer: printed sizes matter as much as the material.")]
     s += [P("2.3 Fingertip load: the lever penalty", "h2")]
     s += [P("With a fingertip load W at the 44.8 mm hole, moment balance about the joint centre gives")]
-    s += [P("T · r = M_spring(θ) + W · 44.8 · cos θ   →   T ≈ T_free + W · (44.8 cos θ) / r", "eq")]
+    s += EQ(r"T\,r = M_{spring}(\theta) + W\,L\cos\theta \quad\Rightarrow\quad "
+            r"T = T_{free} + W\,\frac{L\cos\theta}{r}, \qquad L = 44.8\ \mathrm{mm}")
     s += [P("At 30° the ratio 44.8 cos 30° / r is 11.4 (deep), 14.1 (H), 16.5 (C) and 20.1 (as built): every newton at "
             "the fingertip costs 11-20 N of tendon, and that tension squeezes the joint along its length. "
             "<b>Expectation:</b> a module needs about 23-40 N of tendon to hold the 2 N target at 30°, inside the rig's "
             "47 N; the question is whether the joint survives the squeeze.")]
     s += [P("2.4 The squeeze: buckling", "h2")]
-    s += [P("The tendon pushes the two phalanges together. A thin strip loaded end-on buckles at the Euler load "
-            "P = π² E I / (K ℓ)², with I = w t³/12 for bending in the joint's plane and I = t w³/12 for bending sideways. "
+    s += [P("The tendon pushes the two phalanges together. A thin strip loaded end-on buckles at the Euler load")]
+    s += EQ(r"P_{cr} = \frac{\pi^{2} E I}{(K\ell)^{2}}, \qquad I_{in\,plane} = \frac{w\,t^{3}}{12}, "
+            r"\qquad I_{sideways} = \frac{t\,w^{3}}{12}")
+    s += [P("using the first I for bending in the joint's plane and the second for bending sideways. "
             "For the crossed strips w ≈ t (A: 1.97 × 1.97 mm), so the strip is no stiffer sideways than in plane, and "
             "nothing but the phalanges' own fit stops a sideways fold. The round-2 FEA studied the squeeze <i>in plane</i> "
             "(with a 1 % sideways nudge) and predicted capacities of 18-53 N for A, 29 N for B. The pinned designs "
             "(H, K) put the squeeze on a pin; C's lobes take it in compression.")]
     s += [P("2.5 Strain limit and spring-back", "h2")]
-    s += [P("A bent strip's surface strain is about ε ≈ t / (2R) for a bend radius R. The designs were held to a peak "
+    s += EQ(r"\varepsilon_{surface} \approx \frac{t}{2R}")
+    s += [P("is a bent strip's surface strain for a bend radius R. The designs were held to a peak "
             "strain of 20 %, well below TPU's break (several hundred %), to keep creep and permanent set small; the "
             "calibration covers only 0-14.5 %. <b>Expectation:</b> joints kept under 20 % spring back to within 5° and "
             "survive 1,000 cycles.")]
@@ -682,7 +829,7 @@ def story():
     s += [P("<b>Pass criteria</b> (each design): holds at least 2 N at the fingertip at 30°; gives way gradually (squash), "
             "not suddenly (buckle or twist); springs back to within 5° after 10 min; survives 1,000 cycles. Cycling "
             "stop rule: the tendon pull to 30° changes by 20 %, or the resting angle by 5°.")]
-    s += [PageBreak()]
+    s += [SECTION()]
 
     # ---------------------------------------------------------------- 3
     s += [P("3. Material tests (specimens)", "h1")]
@@ -734,7 +881,7 @@ def story():
         "<b>Caveats</b>: one copy of each specimen; the conditioning loads were much lighter than asked, so first-stretch "
         "stiffening may be in the data; tested at 29 °C (above the 20-25 °C asked).",
     ])
-    s += [PageBreak()]
+    s += [SECTION()]
 
     # ---------------------------------------------------------------- 4
     s += [P("4. The joint rig, set-up and measured geometry", "h1")]
@@ -767,7 +914,8 @@ def story():
     s += [P("4.2 Measured strip sizes", "h2")]
     s += [P("Each module was measured at three points before testing. The prints came out thinner than designed for "
             "B and C and wider for K; H's thickness and width were entered the wrong way round (1.37 × 2.10 mm, the "
-            "same strips as B1). By the w t³ rule these differences change the stiffness by −26 % to +8 %.")]
+            "same strips as B1), and so were K's (entered 1.0 × 1.73, design 1.75 × 0.90). By the w t³ rule these differences "
+            "change the stiffness by −26 % to +8 %.")]
     rows = [["Copy", "Design t × w (mm)", "Measured t × w (mm)", "Stiffness vs design", "Module mass (g)"]]
     for c in COPIES:
         d = rig[c]
@@ -775,17 +923,18 @@ def story():
         t_, w_ = d["t"], d["w"]
         if c.startswith("H") and t_ and w_ and t_ < w_:
             pass
-        if c.startswith("H"):
-            t_, w_ = 1.37, 2.10
+        swapped = c[0] in "HK" and t_ and w_ and ((c[0] == "H" and t_ > w_) or (c[0] == "K" and t_ < w_))
+        if swapped:
+            t_, w_ = w_, t_
         dt = MODULE[m]["design"]
         try:
             td, wd = [float(x) for x in dt.replace("strap ", "").replace("t ", "").replace("w ", "").split(" × ")]
             k = f"{(w_ * t_ ** 3) / (wd * td ** 3):.2f}" if t_ and w_ else "–"
         except ValueError:
             k = "–"
-        rows.append([c, dt, f"{f(t_)} × {f(w_)}" + (" (swapped back)" if c.startswith("H") else ""), k, f(d["mass"], 1)])
+        rows.append([c, dt, f"{f(t_)} × {f(w_)}" + (" (t/w swapped back)" if swapped else ""), k, f(d["mass"], 1)])
     s += [T(rows, widths=[18 * mm, 40 * mm, 50 * mm, 30 * mm, W - 138 * mm])]
-    s += [PageBreak()]
+    s += [SECTION()]
 
     # ---------------------------------------------------------------- 5
     s += [P("5. Step 1: free closing curve", "h1")]
@@ -793,6 +942,7 @@ def story():
             "the angle stopped growing, then removed in steps. <b>Theory:</b> T = M_spring(θ)/r (section 2.2); the curve "
             "should rise roughly linearly and stop where the collars meet (74-78° for the B5 types). The gap between "
             "loading and unloading measures friction and the TPU's hysteresis.")]
+    s += EXPOBS("Tendon pull to 30°: A 2.3 N, B 1.7 N, G 1.4 N, H 1.0 N, K 0.9 N, C 0.35 N, E and F about 0.05 N. Curves rise steadily and stop where the collars meet (74-78°).", "A and B within 5-13 % of the FEA at their measured sizes. H and K 40-80 % high (pin and plate friction). C 1.03 N: three times the hand estimate, matching the FEA. E and F about 0.35 N, almost all friction. Stops at 72-80°.")
     s += FIGURE(f_s1, "Figure 12. Tendon tension against angle for every copy (dots: loading; open dots: unloading) "
                 "with the calibrated FEA (moment ÷ lever, at the measured strip sizes) where it was run.", max_h=150 * mm)
     rows_t30 = []
@@ -827,7 +977,7 @@ def story():
         "corrected; the friction of the line in the phalanx channels is not.",
         "<b>Range</b>: the B5 types stopped at 72-80° (collars meeting, as predicted 74-78°); C at 64°; A at 71-78°.",
     ])
-    s += [PageBreak()]
+    s += [SECTION()]
 
     # ---------------------------------------------------------------- 6
     s += [P("6. Step 2: fingertip load held", "h1")]
@@ -835,6 +985,7 @@ def story():
             "tendon weight is added until the adapter lifts off the block, then to 30° and 60°. <b>Theory:</b> "
             "T ≈ T_free + W · 44.8 cos θ / r (section 2.3). <b>Expected:</b> each module would need about 23-40 N to "
             "hold 2 N at 30°, inside the rig's 47 N, unless the squeeze buckled it.")]
+    s += EXPOBS("About 23-40 N of tendon holds the 2 N target at 30°, inside the rig’s 47 N. Risk: the squeeze buckles the strips in plane (FEA capacities 18-53 N).", "<b>Only C held 2 N</b> (2.94 N); A1 once. A, B, E, F, G <b>buckled sideways</b> at 0.5-2 N; H held 0.98 N and did not lift off at 2 N. Measured tension is 20-50 % below the lever line for A and C.")
     s += FIGURE(f_s2, "Figure 14. Left: the largest fingertip load each copy held at 30° (dashed: the 2 N target). Right: "
                 "tendon tension at 30° against fingertip load, measured (dots) and from the lever balance (lines, using "
                 "each copy's own free pull and its nominal lever).", max_h=78 * mm)
@@ -866,13 +1017,15 @@ def story():
         "H1 and H2 at 50 g were run without the rest block (noted in the workbook); their lift-off values are not "
         "comparable with the others'.",
     ])
-    s += [PageBreak()]
+    s += [SECTION()]
 
     # ---------------------------------------------------------------- 7
+    s += [SECTION()]
     s += [P("7. Step 3: where it gives way", "h1")]
     s += [P("<b>Method.</b> (One copy of each two-copy design; single copies last.) A stop clamped above the adapter holds the "
             "joint at 30° with 50-100 g at the fingertip to steady it; tendon weight is added in 100-200 g steps until "
             "the joint gives way (an angle jump, a twist, a squash) or the 4.8 kg stop. <b>Expected:</b> see section 2.6.")]
+    s += EXPOBS("A: no failure at 0° (18 N at 60°). B: buckles at 29 N. H, K: nothing up to 47 N. C: at least 19 N. E, F: at least 9-10 N, may snap sideways.", "H2 and C: nothing up to 45-47 N, back to 0°. A2 twisted at 9.9 N (left 6°). B2 squashed at 11.7 N and recovered. F twisted at 24.4 N (left 35° bent).")
     s += FIGURE(f_s3, "Figure 15. Tendon tension at which each tested copy gave way while held at 30° (hatched: reached "
                 "the rig's limit without failing).", max_h=62 * mm)
     tab = [["Copy", "Expected", "Measured", "Left at, 1 min after (°)", "Gradual?"]]
@@ -901,12 +1054,14 @@ def story():
     ])
 
     # ---------------------------------------------------------------- 8
+    s += [SECTION()]
     s += [P("8. Step 4: spring-back", "h1")]
     s += [P("<b>Method.</b> No fingertip load. The joint is held at 60° for 60 s with tendon weight, then the line is "
             "slackened by lifting the hanger; the angle is read 1 s, 10 s, 60 s and 10 min later. Repeated after 1,000 "
             "cycles on the four-bar rig (no fingertip weight). <b>Theory:</b> TPU is viscoelastic, so it creeps under a "
             "held strain and recovers over time; at under 20 % strain it should come back to within 5° of its resting "
             "angle in 10 min.")]
+    s += EXPOBS("Back to within 5° of the resting angle 10 min after a 60 s hold at 60°, for joints kept under 20 % strain; also after 1,000 cycles.", "A, H, C: 0-3°, also after 1,000 cycles. B: 5-6°, on the limit. E, F, G: 10-20° first time, 19-47° after cycling (permanent set).")
     s += FIGURE(f_s4, "Figure 16. Angle above the resting angle after release from a 60 s hold at 60°, first time (left) "
                 "and after 1,000 cycles (right). Shaded: the ±5° pass band.", max_h=76 * mm)
     tab = [["Copy", "Resting angle (°)", "1 s / 10 s / 60 s / 10 min, first (°)", "Set, first (°)",
@@ -934,7 +1089,7 @@ def story():
         "−25° and −15° at rest before testing. As expected for the thin 0.75 mm return leaves of the knuckles; G's "
         "leaves buckle rather than bend, which leaves a kink.",
     ])
-    s += [PageBreak()]
+    s += [SECTION()]
 
     # ---------------------------------------------------------------- 9
     s += [P("9. Step 5: 10,000 cycles", "h1")]
@@ -942,6 +1097,7 @@ def story():
             "at 30°. Every 1,000 cycles the resting angle and the tendon weight needed to reach 30° were recorded. "
             "Stop rule: pull changes by 20 % or the resting angle by 5°. <b>Expected:</b> joints that pass step 4 "
             "survive 1,000 cycles; the pull should fall slightly as the TPU softens (cyclic softening) and then settle.")]
+    s += EXPOBS("Survive 1,000 cycles; a small early softening of the pull, then level.", "<b>C: within +7 % for 10,000 cycles</b>, rest angle unchanged. H1: −15 % early, then level. A1: −24 % and a 17° set (failed at 1,000). B1: −28 % at 7,000.")
     s += FIGURE(f_s5, "Figure 17. Change in the tendon pull to 30° (left) and the resting angle (right) every 1,000 "
                 "cycles. Shaded: the ±20 % and ±5° stop bands.", max_h=76 * mm)
     tab = [["Copy", "Fingertip load (N)", "Start T30 (N)", "End change", "Largest change", "±20 % first crossed at",
@@ -972,9 +1128,10 @@ def story():
         "<b>Scatter</b>: ±60-100 g on 600-800 g between checkpoints, close to the 20 % threshold; repeat readings at "
         "each checkpoint would separate drift from noise.",
     ])
-    s += [PageBreak()]
+    s += [SECTION()]
 
     # ---------------------------------------------------------------- 10
+    s += [SECTION()]
     s += [P("10. FEA against the rig", "h1")]
     s += [P("After the material tests the FEA was re-run directly (not rescaled) with the calibrated material and the "
             "measured strip sizes, for the printed designs A, B, H, K and C (CalculiX, nonlinear, second-order "
@@ -984,8 +1141,11 @@ def story():
     for c, r in calrows.items():
         tab.append([c, f"{r['T30_rescaled_N']:.2f} → <b>{r['T30_calibrated_N']:.2f}</b>", f(r["T30_rig_N"]),
                     f"<b>{r['rig_over_calibrated']:.2f}</b>", f"{r['range_calibrated_deg']:.0f}, {r['range_limit']}",
-                    f"{r['peak_strain_in_range_pct']:.1f} %", r["flag_peak_in_range"]])
-    s += [T(tab, widths=[15 * mm, 38 * mm, 15 * mm, 20 * mm, 32 * mm, 22 * mm, W - 142 * mm])]
+                    f"{r['peak_strain_in_range_pct']:.1f} %",
+                    r["flag_peak_in_range"].replace("EXTRAPOLATED 14.5-20 %", "extrapolated").replace("BEYOND 20 % (extrapolated)", "beyond 20 %")])
+    s += [T(tab, widths=[14 * mm, 40 * mm, 16 * mm, 20 * mm, 34 * mm, 24 * mm, W - 148 * mm])]
+    s += [P("Calibration flag: 'extrapolated' = the peak strain in the usable range lies between the tested 14.5 % and the "
+            "20 % design limit.", "cap")]
     s += B([
         "The material change alone moved every result by −0.1 % (the calibrated E0 is 20.98 MPa); the changes from the "
         "old rescaled values come from the printed sizes.",
@@ -1001,6 +1161,7 @@ def story():
     ])
 
     # ---------------------------------------------------------------- 11
+    s += [SECTION()]
     s += [P("11. Expectations against outcomes, and ranking", "h1")]
     tab = [["Module", "Expected", "Observed", "Verdict"],
            ["<b>C</b> rolling contact", "light (0.35 N to 30°); ≥19 N squeeze; strap strain a worry",
@@ -1027,6 +1188,7 @@ def story():
     ])
 
     # ---------------------------------------------------------------- 12
+    s += [SECTION()]
     s += [P("12. Limitations and next tests", "h1")]
     s += B([
         "<b>One copy per specimen and mostly one copy per module</b> (C has one, and it carries the conclusion). Print and "
@@ -1042,6 +1204,7 @@ def story():
     ])
 
     # ---------------------------------------------------------------- appendix
+    s += [SECTION()]
     s += [P("Appendix: data, scripts and media", "h1")]
     s += B([
         "Rig workbook (all steps): " + link("results/rig_tests/rig_tests_typeB_version_1.xlsx"),
@@ -1060,20 +1223,60 @@ def story():
     return s
 
 
-def on_page(canvas, doc):
-    canvas.saveState()
-    canvas.setFont("DV", 7.5)
-    canvas.setFillColor(MUTED)
-    canvas.drawString(15 * mm, 9 * mm, "BARNES Type B: experimental report")
-    canvas.drawRightString(A4[0] - 15 * mm, 9 * mm, f"{doc.page}")
-    canvas.restoreState()
+class Doc(BaseDocTemplate):
+    def __init__(self, path):
+        super().__init__(str(path), pagesize=A4, leftMargin=16 * mm, rightMargin=16 * mm, topMargin=17 * mm,
+                         bottomMargin=17 * mm, title="BARNES Type B experimental report", author="BARNES project")
+        frame = Frame(self.leftMargin, self.bottomMargin, self.width, self.height, id="f")
+        self.section = ""
+        self.addPageTemplates([PageTemplate("cover", [frame], onPage=self.cover_page),
+                               PageTemplate("body", [frame], onPageEnd=self.body_page)])
+
+    def afterFlowable(self, fl):
+        if isinstance(fl, Paragraph):
+            st = fl.style.name
+            if st == "h1" and fl.getPlainText() == "Contents":
+                self.section = "Contents"
+            elif st in ("h1", "h2"):
+                txt = fl.getPlainText()
+                key = f"h{id(fl)}"
+                self.canv.bookmarkPage(key)
+                self.canv.addOutlineEntry(txt, key, level=0 if st == "h1" else 1, closed=st == "h1")
+                self.notify("TOCEntry", (0 if st == "h1" else 1, txt, self.page, key))
+                if st == "h1":
+                    self.section = txt
+
+    def beforeDocument(self):
+        self.section = ""
+
+    def cover_page(self, canvas, doc):
+        canvas.saveState()
+        canvas.setFillColor(ACCENT)
+        canvas.rect(0, A4[1] - 14 * mm, A4[0], 14 * mm, stroke=0, fill=1)
+        canvas.rect(0, 0, 6 * mm, A4[1], stroke=0, fill=1)
+        canvas.setFont("DV", 8)
+        canvas.setFillColor(MUTED)
+        canvas.drawString(16 * mm, 12 * mm, "BARNES project · Type B tendon-driven finger · experimental report")
+        canvas.restoreState()
+
+    def body_page(self, canvas, doc):
+        canvas.saveState()
+        canvas.setStrokeColor(RULE)
+        canvas.setLineWidth(0.6)
+        canvas.line(16 * mm, A4[1] - 12 * mm, A4[0] - 16 * mm, A4[1] - 12 * mm)
+        canvas.line(16 * mm, 12 * mm, A4[0] - 16 * mm, 12 * mm)
+        canvas.setFont("DV", 7.5)
+        canvas.setFillColor(MUTED)
+        canvas.drawString(16 * mm, A4[1] - 10.5 * mm, "BARNES Type B · experimental report")
+        canvas.drawRightString(A4[0] - 16 * mm, A4[1] - 10.5 * mm, self.section)
+        canvas.drawRightString(A4[0] - 16 * mm, 8 * mm, f"{doc.page}")
+        canvas.restoreState()
 
 
 def build():
     out = OUT / "BARNES_experiments_report.pdf"
-    doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=14 * mm,
-                            bottomMargin=16 * mm, title="BARNES Type B experimental report")
-    doc.build(story(), onFirstPage=on_page, onLaterPages=on_page)
+    doc = Doc(out)
+    doc.multiBuild(story())
     print(out)
 
 
