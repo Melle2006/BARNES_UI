@@ -1,0 +1,223 @@
+{
+ "variant": "M_C_t093_w187",
+ "model": "joint + rigid phalanges + tendon cable + fingertip load",
+ "joint": "PIP",
+ "rest_block": true,
+ "T_liftoff": null,
+ "offset": "deep",
+ "tendon_offset_mm": 3.4,
+ "W_N": 2.94,
+ "pinned": false,
+ "pin_dy": null,
+ "contact": true,
+ "fingertip_L_mm": 44.8,
+ "k_tendon": 2000.0,
+ "smax_mm": 5.05058959258554,
+ "material": {
+  "material": "SUNLU TPU 90A, 1.75 mm, printed on edge (as the joint strips)",
+  "source_file": "results/material_tests/ansys/uniaxial_tension_edge.csv",
+  "source_specimens": [
+   "E1-1: tension strip 1.0 mm, printed on edge",
+   "E2-1: tension strip 2.0 mm, printed on edge"
+  ],
+  "copies": "one copy per specimen (E1-1, E2-1), each tested once",
+  "test_temperature_C": 29.0,
+  "test_method": "hanging weights; gauge length by calipers (docs/12, Part 1, tests A/B)",
+  "model": "Neo-Hookean, fitted by HyperelasticModel.fit_uniaxial (least squares, engineering stress)",
+  "poisson_ratio": 0.4995,
+  "status": "provisional: one copy per specimen; specimen-to-specimen spread +/- 2.9 MPa on E",
+  "C10_MPa": 3.498157485284956,
+  "mu0_MPa": 6.996314970569912,
+  "E0_MPa": 20.98194859673917,
+  "fit_points": 27,
+  "calibration_strain_range": [
+   0.0,
+   0.145
+  ],
+  "fit_notes": [
+   "Fitted to 27 points over engineering strain 0.0000 to 0.1450. RMS residual 0.12411 MPa (4.64% of the stress range).",
+   "Valid only over the fitted strain range. Extrapolation beyond it is flagged on any result that relies on it."
+  ],
+  "provenance_tag": "ANALYTICAL_ESTIMATE"
+ },
+ "element_size": 0.465,
+ "elements": 24689,
+ "completed_fraction": 0.15500000000000003,
+ "angle_after_load": -0.007380177685832913,
+ "max_angle": 0.2649387211448069,
+ "T30": null,
+ "T60": null,
+ "curve": [
+  {
+   "time": 0.1,
+   "step": 1,
+   "angle": -0.0007402694927181554,
+   "T": 0.0006184081000194331,
+   "shortening": 0.0,
+   "block_force": 0.2939515,
+   "ref_uy": 5.985414e-05,
+   "ref_uz": -4.361952e-05
+  },
+  {
+   "time": 0.2,
+   "step": 1,
+   "angle": -0.0014780317221248184,
+   "T": 0.0012347210001546751,
+   "shortening": 0.0,
+   "block_force": 0.5879033,
+   "ref_uy": 0.0001195044,
+   "ref_uz": -8.709174e-05
+  },
+  {
+   "time": 0.35,
+   "step": 1,
+   "angle": -0.0025846767851081982,
+   "T": 0.0021591920008271455,
+   "shortening": 0.0,
+   "block_force": 1.028831,
+   "ref_uy": 0.0002089778,
+   "ref_uz": -0.0001523011
+  },
+  {
+   "time": 0.575,
+   "step": 1,
+   "angle": -0.00424465125507681,
+   "T": 0.003545903003663359,
+   "shortening": 0.0,
+   "block_force": 1.690222,
+   "ref_uy": 0.0003431836,
+   "ref_uz": -0.0002501175
+  },
+  {
+   "time": 0.825,
+   "step": 1,
+   "angle": -0.006089074590285116,
+   "T": 0.005086698010814257,
+   "shortening": 0.0,
+   "block_force": 2.425101,
+   "ref_uy": 0.0004922951,
+   "ref_uz": -0.0003588057
+  },
+  {
+   "time": 1.0,
+   "step": 1,
+   "angle": -0.007380177685832913,
+   "T": 0.006165258019254643,
+   "shortening": 0.0,
+   "block_force": 2.939517,
+   "ref_uy": 0.0005966693,
+   "ref_uz": -0.0004348895
+  },
+  {
+   "time": 1.014,
+   "step": 2,
+   "angle": 0.013920307570756818,
+   "T": 0.9878341758909387,
+   "shortening": 0.07070825429619762,
+   "block_force": 2.864984,
+   "ref_uy": 0.01569921,
+   "ref_uz": -0.06940477
+  },
+  {
+   "time": 1.047,
+   "step": 2,
+   "angle": 0.06001028165907362,
+   "T": 3.335969870490921,
+   "shortening": 0.23737771085152004,
+   "block_force": 2.686125,
+   "ref_uy": 0.0483429,
+   "ref_uz": -0.2323084
+  },
+  {
+   "time": 1.083,
+   "step": 2,
+   "angle": 0.10440459861185666,
+   "T": 5.944242326870532,
+   "shortening": 0.41919893618459964,
+   "block_force": 2.486524,
+   "ref_uy": 0.07973091,
+   "ref_uz": -0.410477
+  },
+  {
+   "time": 1.119,
+   "step": 2,
+   "angle": 0.15982692072642024,
+   "T": 9.4496882451635,
+   "shortening": 0.6010201615176792,
+   "block_force": 2.217267,
+   "ref_uy": 0.1188759,
+   "ref_uz": -0.5878274
+  },
+  {
+   "time": 1.155,
+   "step": 2,
+   "angle": 0.2649387211448069,
+   "T": 15.317934248257693,
+   "shortening": 0.7828413868507589,
+   "block_force": 1.764368,
+   "ref_uy": 0.1932318,
+   "ref_uz": -0.762218
+  }
+ ],
+ "frames": [
+  {
+   "time": 1.014,
+   "angle": 0.013920307570756818,
+   "strain_max": 0.010481843638074917,
+   "strain_min": -0.016178195543694707,
+   "strain_p99": 0.007130809201856946,
+   "sed_max": 0.002836689481876167,
+   "sed_p99": 0.0016811180202191826
+  },
+  {
+   "time": 1.047,
+   "angle": 0.06001028165907362,
+   "strain_max": 0.0356496151501724,
+   "strain_min": -0.05353782812613994,
+   "strain_p99": 0.024288921390881207,
+   "sed_max": 0.03198100775371113,
+   "sed_p99": 0.018835659415042436
+  },
+  {
+   "time": 1.083,
+   "angle": 0.10440459861185666,
+   "strain_max": 0.06397537772574702,
+   "strain_min": -0.09334990749041017,
+   "strain_p99": 0.04385899105411217,
+   "sed_max": 0.10045520629074015,
+   "sed_p99": 0.058739078486095324
+  },
+  {
+   "time": 1.119,
+   "angle": 0.15982692072642024,
+   "strain_max": 0.09360533439437457,
+   "strain_min": -0.13330377186666398,
+   "strain_p99": 0.06483377189532684,
+   "sed_max": 0.2113421466800829,
+   "sed_p99": 0.1264159444870242
+  },
+  {
+   "time": 1.155,
+   "angle": 0.2649387211448069,
+   "strain_max": 0.1252776628981318,
+   "strain_min": -0.17661065964142864,
+   "strain_p99": 0.09573131008729889,
+   "sed_max": 0.38347355704499736,
+   "sed_p99": 0.2861958480477593
+  }
+ ],
+ "calibration": {
+  "valid_max_strain": 0.145,
+  "usable_range_deg": 0.2649387211448069,
+  "usable_range_limit": "end of run",
+  "peak_strain_in_usable_range": 0.1252776628981318,
+  "angle_calibration_exceeded": null,
+  "strain_at_30deg": null,
+  "strain_at_60deg": null,
+  "flag": "within calibration",
+  "flag_at_30deg": null,
+  "flag_at_60deg": null
+ },
+ "ccx_tail": "ss/mass contributions.\n\n Factoring the system of equations using the symmetric spooles solver\n Using up to 1 cpu(s) for spooles.\n\n Using up to 1 cpu(s) for the stress calculation.\n\nline search factor=0.250000\n\n Using up to 1 cpu(s) for the stress calculation.\n\n average force= 14485018820806150.000000\n time avg. forc= 905313676300384.375000\n largest residual force= 281264274277622382592.000000 in node 41106 and dof 3\n largest increment of disp= 8.725359e+03\n largest correction to disp= 8.725359e+03 in node 10784 and dof 2\n\ndivergence allowed: residual force too large\n divergence; the increment size is decreased to 1.171875e-05\n the increment is reattempted\n\n\n reducing the constant stiffnesses by a factor of 100 \n\n\n *ERROR: too many cutbacks\n best solution and residuals are in the frd file\n\n",
+ "wall_s": 630.9
+}

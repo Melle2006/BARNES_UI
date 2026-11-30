@@ -690,6 +690,274 @@ def video_stills():
     return out
 
 
+def fig_tendon_model():
+    """Schematic of the joint + phalanges + tendon model."""
+    fig, ax = plt.subplots(figsize=(7.4, 2.9))
+    ax.set_aspect("equal")
+    ax.axis("off")
+    th = np.radians(25)
+    c, F = 4.0, 7.55
+    ax.add_patch(plt.Rectangle((-30, -6), 30, 12, color="#9aa3ae", alpha=0.45))
+    ax.text(-29, 7.5, "proximal phalanx: rigid, fixed", fontsize=7.5)
+    ax.add_patch(plt.Rectangle((0, -5), F, 10, color="#5b8fd1", alpha=0.35))
+    ax.text(0.3, 6, "TPU module\n(meshed)", fontsize=7.5, color="#1f5fa8")
+    ctr = np.array([F / 2, 0.0])
+
+    def R(p):
+        p = np.asarray(p) - ctr
+        return ctr + np.array([p[0] * np.cos(th) - p[1] * np.sin(th), p[0] * np.sin(th) + p[1] * np.cos(th)])
+    body = [R(p) for p in ([F, -6], [F + 40, -6], [F + 40, 6], [F, 6])]
+    ax.add_patch(plt.Polygon(body, color="#d9822b", alpha=0.35))
+    tx = R([F + 18, 7.5])
+    ax.text(tx[0], tx[1], "distal phalanx + adapter: rigid", fontsize=7.5, rotation=25)
+    ta, tb = R([F, -3.4]), np.array([0.0, -3.4])
+    ax.plot([tb[0] - 30, tb[0]], [tb[1], tb[1]], color="#c23b3b", lw=1.2, ls=":")
+    ax.plot([tb[0], ta[0]], [tb[1], ta[1]], color="#c23b3b", lw=2.2)
+    ax.plot(*tb, "o", color="#c23b3b", ms=4)
+    ax.plot(*ta, "o", color="#c23b3b", ms=4)
+    ax.text(-29, -9, "tendon cable (spring) from the channel exit to the channel entry;\npulled by shortening it", fontsize=7.5, color="#c23b3b")
+    tip = R([F / 2 + 44.8, 0])
+    ax.annotate("", xy=(tip[0], tip[1] - 12), xytext=tuple(tip), arrowprops=dict(arrowstyle="->", color="#2e9e5b", lw=1.6))
+    ax.text(tip[0] + 1.5, tip[1] - 9, "fingertip load W\n(44.8 mm hole)", fontsize=7.5, color="#2e9e5b")
+    blk = np.array([F / 2 + 44.8, -2.5])
+    ax.add_patch(plt.Rectangle((blk[0] - 3, blk[1] - 7.5), 6, 4, color="#555", alpha=0.6))
+    ax.text(blk[0] + 4, blk[1] - 7, "rest block\n(one-sided stop)", fontsize=7.5)
+    ax.set_xlim(-31, 66)
+    ax.set_ylim(-17, 27)
+    p = FIG / "tendon_model.png"
+    fig.savefig(p, dpi=180, bbox_inches="tight")
+    plt.close(fig)
+    return p
+
+
+def review_section():
+    """Section 13: the review's three points (tendon model, material model, fatigue and recovery)."""
+    s = [P("13. Following the review: tendon model, material model, fatigue and recovery", "h1")]
+    s += [P("A review of this report raised three points. (1) The fingertip-load predictions used a moment and a "
+            "nominal lever (section 2.3) instead of modelling the tendon and the phalanges. (2) Fatigue and recovery "
+            "need their own treatment: ANSYS's fatigue tools assume metals, there are no TPU fatigue data, and a "
+            "Neo-Hookean model has no time dependence. (3) A model fitted to tension only is risky in bending, where half "
+            "of each strip is in compression. What was done about each:")]
+    # ---- 13.1
+    tj = REPO / "results/rig_tests/tendon_fea.json"
+    s += [P("13.1 Joint, phalanges and tendon modelled together", "h2")]
+    s += [P("New model (TYPE B/analysis/fea_tendon.py): the TPU module meshed as before (calibrated material, measured "
+            "strips); both phalanges as rigid bodies (PLA is about 100 times stiffer than the TPU), the proximal one "
+            "fixed as on the rig post and the distal one carrying the collar, the tendon's entry point and the "
+            "fingertip hole; for H and K the distal body also turns about the hinge pin. The tendon is a cable (axial "
+            "spring, about a 0.7 mm braided line) from the channel exit in the proximal phalanx to the channel entry in "
+            "the distal one, pulled by shortening it, so its pull always acts along the current line between the two "
+            "channel points. The fingertip load hangs at the 44.8 mm hole, and a one-sided rest block holds the adapter "
+            "at 0° until the tendon lifts it off, exactly as on the rig. No lever or moment arm is assumed: the "
+            "tendon force comes out of the solution, including how the joint shifts and the tendon line swings as it "
+            "bends.")]
+    s += FIGURE(fig_tendon_model(), "Figure 18. The joint + phalanges + tendon model (schematic, at 25°).", max_h=58 * mm)
+    if tj.exists():
+        rows = json.loads(tj.read_text())
+        tab = [["Module", "W (N)", "Tendon to 30°: model (N)", "Old lever formula (N)", "Rig (N)", "Rig ÷ model",
+                "Tendon to 60° (N)", "Peak strain 30° / 60°"]]
+        for r in rows:
+            rig = "; ".join(f"{x['copy']} {x['T30']:.2f}" for x in r["rig"]) or "–"
+            rof = ", ".join("–" if v is None else f"{v:.2f}" for v in r["rig_over_fea"]) or "–"
+            if r.get("gave_way_T"):
+                t30 = f"stopped at T = {r['gave_way_T']:.1f} N"
+            else:
+                t30 = "–" if r["T30_fea"] is None else f"<b>{r['T30_fea']:.2f}</b>"
+            st = ("–" if r["strain30"] is None else f"{100 * r['strain30']:.0f}") + " / " + \
+                 ("–" if r["strain60"] is None else f"{100 * r['strain60']:.0f} %")
+            tab.append([r["module"], f"{r['W_N']:.2f}", t30, f(r["T30_lever_formula"]), rig, rof, f(r["T60_fea"]), st])
+        s += [T(tab, widths=[14 * mm, 12 * mm, 26 * mm, 22 * mm, 40 * mm, 18 * mm, 20 * mm, W - 152 * mm])]
+        s += FIGURE(REPO / "results/rig_tests/tendon_fea.png", "Figure 19. Tendon tension against joint angle from the "
+                    "model, one line per fingertip load (darker = heavier); rig readings at 30° (+ no load, × loaded).",
+                    max_h=60 * mm)
+        s += B(review_tendon_findings(rows))
+    # ---- 13.2
+    mf = REPO / "results/material_tests/model_fits.json"
+    s += [P("13.2 Material model: tension and compression together", "h2")]
+    if mf.exists():
+        fits = json.loads(mf.read_text())
+        tab = [["Fitted to", "Model", "E0 (MPa)", "RMS error, tension (MPa)", "RMS error, compression (MPa)", "Stable −35 to +60 %?"]]
+        unstable = {"Yeoh (3rd order)"}
+        for r in fits:
+            tab.append([r["basis"], r["model"], f"{r['E0_MPa']:.1f}", f"{r['rms_tension_MPa']:.3f}",
+                        f"{r['rms_compression_MPa']:.3f}", "no" if r["model"] in unstable else "yes"])
+        s += [T(tab, widths=[34 * mm, 34 * mm, 18 * mm, 32 * mm, 34 * mm, W - 152 * mm])]
+        s += FIGURE(REPO / "results/material_tests/model_fits.png", "Figure 20. Neo-Hookean, Mooney-Rivlin, Yeoh and "
+                    "Ogden fitted to the edge tension data alone (left) and to tension + the C1 compression run (right).",
+                    max_h=66 * mm)
+    sens = review_material_sensitivity()
+    s += B([
+        "<b>Fitted to tension only, every model is about 0.7 MPa (18 %) too soft in compression.</b> Fitted to both, "
+        "none matches both: Mooney-Rivlin does best (0.15 MPa in tension, 0.28 MPa in compression), Ogden runs onto its "
+        "parameter bounds (degenerate; the FEA would not even start with it), and the 3rd-order Yeoh fit is unstable "
+        "inside the working range (its stress-strain curve turns over), so it was rejected.",
+        "<b>The reason is the data, not the model form:</b> compression read 35 % stiffer than tension, from one fast "
+        "run on a short cylinder printed in another orientation. A single isotropic hyperelastic model cannot be "
+        "35 % stiffer one way; the compression test has to be repeated slowly (docs/13, section 2).",
+        sens,
+        "<b>Print direction:</b> flat and edge tension agree within 4 %, but neither loads the layer bonds the bent strips "
+        "rely on. Specimens loaded across the layers are added to the test plan (docs/13, section 3); planar (pure "
+        "shear) tension is added too.",
+    ])
+    # ---- 13.3
+    fp = REPO / "results/rig_tests/fatigue_proxy.json"
+    s += [P("13.3 Fatigue: a strain-based proxy calibrated on the cycled joints", "h2")]
+    s += [P("Without TPU fatigue data, the designs are ranked by the amplitude of the peak max principal strain (and of "
+            "the peak strain energy density) over one 0-60° cycle, taken from the joint + tendon model at the load each "
+            "joint was cycled under (step 5: half its step-2 fingertip load). The four joints cycled on the rig then "
+            "give a first joint-level life curve, with 'life' = cycles until the tendon pull moved 20 %.")]
+    if fp.exists():
+        fpd = json.loads(fp.read_text())
+        tab = [["Copy", "Cycled with W (N)", "Peak strain amplitude", "Peak SED amplitude (mJ/mm³)", "Cycles to ±20 %",
+                "Set after 1,000 no-load cycles (°)"]]
+        for r in fpd["rows"]:
+            if "cycles_to_20pct" not in r and r.get("set_after_1000_noload") is None:
+                continue
+            life = "–" if "cycles_to_20pct" not in r else (
+                (f">10,000 (touched 20 % at {r['cycles_to_20pct']:,})" if r["cycles_to_20pct"] < 10000 else ">10,000")
+                if r["runout"] else f"{r['cycles_to_20pct']:,}")
+            tab.append([r["copy"], f(r.get("W_cycling_N")), "–" if r.get("strain_amp_cycling") is None else
+                        f"{100 * r['strain_amp_cycling']:.1f} %", f(r.get("sed_amp_cycling"), 3), life,
+                        f(r.get("set_after_1000_noload"), 1)])
+        s += [T(tab, widths=[16 * mm, 26 * mm, 30 * mm, 36 * mm, 26 * mm, W - 134 * mm])]
+        s += FIGURE(REPO / "results/rig_tests/fatigue_proxy.png", "Figure 21. Cycles until the tendon pull moved 20 % "
+                    "against the peak strain amplitude from the model (run-outs marked ▶).", max_h=62 * mm)
+        s += B(review_fatigue_findings(fpd))
+    # ---- 13.4
+    rf = REPO / "results/rig_tests/recovery_fit.json"
+    s += [P("13.4 Recovery: what the step-4 data say, and what is needed to model it", "h2")]
+    s += [P("A Neo-Hookean model springs back instantly and completely; the joints do not. As a first, joint-level "
+            "look, each step-4 recovery curve was fitted with a short Prony-type series, θ(t) − θrest = a∞ + Σ aᵢ "
+            "exp(−t/τᵢ) with τ = 0.3, 3, 30, 300 s and aᵢ ≥ 0: the share of the 60° bend recovered within seconds, over "
+            "minutes, and left as set after 10 min.")]
+    if rf.exists():
+        rec = json.loads(rf.read_text())
+        tab = [["Copy", "When", "Within seconds (%)", "Over minutes (%)", "Left after 10 min (%)", "Set (°)"]]
+        for o in rec:
+            tab.append([o["copy"], o["when"], f"{o['fast_le3s_pct']:.0f}", f"{o['slow_30_300s_pct']:.0f}",
+                        f"{o['set_pct']:.0f}", f"{o['set_deg']:.1f}"])
+        s += [T(tab, widths=[18 * mm, 34 * mm, 30 * mm, 30 * mm, 34 * mm, W - 146 * mm])]
+    s += B([
+        "<b>The good joints recover 80-95 % within seconds</b> (A, C, H) and the rest within minutes, with no set. After "
+        "1,000 cycles the fast share falls (A1 88 → 76 %, B1 87 → 65 %, C 89 → 83 %) and B1's set grows from 0.5° to "
+        "4.8°: cycling makes the material slower and softer, the viscoelastic and Mullins behaviour the review "
+        "describes.",
+        "<b>E, F and G recover only 41-74 %</b> within seconds after cycling and keep 27-55 % as set.",
+        "<b>This is a description of the joints, not a material model.</b> To predict recovery the TPU needs a Prony "
+        "series fitted to stress-relaxation (or creep-recovery) data on strips, combined with the hyperelastic model, "
+        "plus density for a transient run. CalculiX has no hyper-viscoelastic material, so those runs go to ANSYS. "
+        "Property drift after 100 or 1,000 cycles cannot be predicted from the present data either: cycled strips "
+        "have to be tested and the model refitted at each stage, and both specimens and modules should be "
+        "preconditioned (about 10 cycles) before testing because most Mullins softening happens in the first tens of "
+        "cycles. The test procedure is in docs/13-tpu-viscoelastic-fatigue-tests.md.",
+    ])
+    return s
+
+
+def review_material_sensitivity():
+    base = CAL
+    sd = REPO / "TYPE B/analysis/results/PIP_material_sensitivity"
+    parts = []
+    for m, fn in (("A", "A_MR_tc.json"), ("B1", "B1_MR_tc.json")):
+        if not (sd / fn).exists():
+            continue
+        a, b = json.loads((base / f"{m}.json").read_text()), json.loads((sd / fn).read_text())
+        m30 = interp(b["curve"], 30, "angle", "moment") / interp(a["curve"], 30, "angle", "moment") - 1
+        m60 = interp(b["curve"], 60, "angle", "moment") / interp(a["curve"], 60, "angle", "moment") - 1
+        s60a, s60b = interp(a["frames"], 60, "angle", "strain_max"), interp(b["frames"], 60, "angle", "strain_max")
+        parts.append(f"{m} {100 * m30:+.0f} % at 30°, {100 * m60:+.0f} % at 60° (peak strain at 60° "
+                     f"{100 * s60a:.1f} → {100 * s60b:.1f} %)")
+    t0 = REPO / "TYPE B/analysis/results/PIP_tendon_noblock/A_W0.98.json"
+    t1 = sd / "A_tendon_W0.98_MR_tc.json"
+    extra = ""
+    if t0.exists() and t1.exists():
+        a, b = json.loads(t0.read_text()), json.loads(t1.read_text())
+        extra = (f"; with 0.98 N at the fingertip the tendon force for A rises only {100 * (b['T30'] / a['T30'] - 1):+.0f} % "
+                 f"({a['T30']:.1f} → {b['T30']:.1f} N), because the load, not the TPU, dominates")
+    return ("<b>Sensitivity: how much the choice matters for the joints.</b> Re-solved with the Mooney-Rivlin fit to "
+            "tension + compression, the bending moment changes by " + "; ".join(parts) + extra +
+            ". The change is almost exactly the rise in small-strain modulus (21.0 → 24.1 MPa, +15 %); the curve "
+            "shape adds about 1 %. So the model form matters little here; whether compression really is 35 % stiffer "
+            "matters, and only a better compression test can settle it.")
+
+
+def review_tendon_findings(rows):
+    def g(m, W):
+        return next((r for r in rows if r["module"] == m and abs(r["W_N"] - W) < 0.01), None)
+    out = []
+    a = [g("A", w) for w in (0.49, 0.98)]
+    if all(a):
+        out.append("<b>A, loaded:</b> the model needs " + ", ".join(f"{r['T30_fea']:.1f} N at {r['W_N']:.2f} N" for r in a
+                                                             if r["T30_fea"]) +
+                   "; the rig needed " + ", ".join("/".join(f"{x['T30']:.1f}" for x in r["rig"]) for r in a) +
+                   " N. The rig reads 15-45 % lower: its tendon runs in the phalanx channel and around the joint, "
+                   "so its working lever is longer than the straight span between the collar faces modelled here.")
+    h = [g("H", w) for w in (0.0, 0.49, 0.98)]
+    if all(h):
+        out.append("<b>H:</b> loaded, the model and the rig agree within 0-33 % (" +
+                   ", ".join(f"{r['W_N']:.2f} N: {r['T30_fea']:.1f} vs " + "/".join(f"{x['T30']:.1f}" for x in r["rig"])
+                             for r in h[1:] if r["T30_fea"]) +
+                   " N); unloaded the rig reads about twice the model (friction in the pin and plates, which matters most "
+                   "when the tendon force is small).")
+    cc = [g("C", w) for w in (0.49, 0.98)]
+    if all(cc) and all(r["T30_fea"] for r in cc):
+        out.append("<b>C, with its lobe contact working:</b> " + ", ".join(
+            f"{r['W_N']:.2f} N: {r['T30_fea']:.1f} N model vs " + "/".join(f"{x['T30']:.1f}" for x in r["rig"]) + " N rig"
+            for r in cc) + ". At 1.96 and 2.94 N the solver stopped converging at about 15 N of tendon, as the lobes take "
+            "the full squeeze; the rig held these loads at 25 N, so those runs are unresolved, not failures. (A first set of "
+            "C runs gave way at 11 N because the contact search used the design gap, 0.3 mm, instead of C's measured "
+            "0.5 mm and missed most of the lobe faces; fixed before these runs.)")
+    out.append("<b>The tendon force falls as the joint bends</b> (figure 19): the fingertip load's lever shrinks with "
+               "cos θ and the tendon line swings away from the joint centre. The old formula held the lever fixed and "
+               "so over-predicted the loaded force at 30° by up to about 30 % (H, K).")
+    out.append("<b>The rig's effective tendon lever is longer than the design's.</b> At lift-off from the rest block "
+               "(0°), moment balance gives the lever directly: r = W × 44.8 / T. The rig's lift-off readings give about "
+               "4.9-5.5 mm for A (design 3.4), 4.2 mm for H (2.75 about the pin) and 4.5 mm for C (3.4), so the rig "
+               "needs 15-45 % less tendon than the model when loaded, while unloaded (where the lever matters less) "
+               "A and B agree within 10-24 %. Friction cannot explain it (it would make the rig read higher). The tendon "
+               "on the printed finger evidently runs further from the joint than the design channel position: measure "
+               "the tendon's distance from the joint centre on the assembled finger (calipers to the line at the collar "
+               "faces) and rerun with it.")
+    out.append("<b>The model keeps the joint in its own plane</b> (no sideways translation or twist), so it cannot show "
+               "the sideways buckling that ended most rig tests (A, B, E, F, G). In plane, B2 carries 0.49 N (9.2 N of "
+               "tendon to 30°), and B1 at 0.98 N lifts off the block at 22.5 N and gives way right there: at that "
+               "squeeze B is at its in-plane limit (the round-2 estimate was about 29 N). On the rig both buckled "
+               "sideways first, which is consistent with section 6: sideways stability, not in-plane strength, is "
+               "what decides the joint.")
+    return out
+
+
+def review_fatigue_findings(fpd):
+    rows = {r["copy"]: r for r in fpd["rows"]}
+    out = []
+    flex = [rows[c] for c in ("H1-P", "B1-P", "A1-P") if c in rows and rows[c].get("strain_amp_cycling")]
+    if flex:
+        out.append("<b>Among the three flexures the proxy orders them as the rig did:</b> " +
+                   "; ".join(f"{r['copy']} {100 * r['strain_amp_cycling']:.1f} % strain, "
+                             f"{r['sed_amp_cycling']:.2f} mJ/mm³ → ended {r['end_change_pct']:+.0f} % with "
+                             f"{r['rest_drift_deg']:.0f}° of set" for r in flex) +
+                   ". The lowest-strain joint (H1) touched −20 % early and then levelled with no set, B1 drifted and "
+                   "took 5° of set, and the highest (A1) failed by 1,000 cycles. Strain amplitude and strain energy "
+                   "density give the same order.")
+    if fpd.get("fit"):
+        fit = fpd["fit"]
+        out.append(f"<b>A first life curve</b> through the two flexures that failed (A1, B1): N ∝ ε^−{fit['b']:.1f}, about "
+                   f"{fit['N_at_10pct']:,.0f} cycles at 10 %, {fit['N_at_15pct']:,.0f} at 15 % and {fit['N_at_20pct']:,.0f} at "
+                   "20 % strain amplitude. Two points, one copy each, and 'life' is a 20 % stiffness change or 5° of set, "
+                   "not fracture: an order-of-magnitude guide only, until strips are cycled at set strains (docs/13, 4c).")
+    if "C-P" in rows:
+        c = rows["C-P"]
+        sa = c.get("strain_amp_cycling")
+        used = c.get("fea_W_used_N")
+        out.append("<b>C does not fit the proxy:</b> its modelled strap strain amplitude is "
+                   + ("–" if sa is None else f"{100 * sa:.0f} %")
+                   + (f" (from the {used:g} N run: the heavier runs did not reach 60°)" if used else "")
+                   + ", far above the flexures', yet it ran 10,000 cycles unchanged. The peak sits in a small region of "
+                   "the strap where it meets the lobes, and the 20 % limit is evidently conservative for this TPU; until "
+                   "C's strain is measured, the proxy should only compare designs of one kind (the flexures).")
+    return out
+
+
 # ---------------------------------------------------------------------------
 # the report
 # ---------------------------------------------------------------------------
@@ -805,7 +1073,8 @@ def story():
     s += [P("At 30° the ratio 44.8 cos 30° / r is 11.4 (deep), 14.1 (H), 16.5 (C) and 20.1 (as built): every newton at "
             "the fingertip costs 11-20 N of tendon, and that tension squeezes the joint along its length. "
             "<b>Expectation:</b> a module needs about 23-40 N of tendon to hold the 2 N target at 30°, inside the rig's "
-            "47 N; the question is whether the joint survives the squeeze.")]
+            "47 N; the question is whether the joint survives the squeeze. (This fixed-lever balance is superseded by the "
+            "joint + phalanges + tendon model of section 13.1, which needs no assumed lever.)")]
     s += [P("2.4 The squeeze: buckling", "h2")]
     s += [P("The tendon pushes the two phalanges together. A thin strip loaded end-on buckles at the Euler load")]
     s += EQ(r"P_{cr} = \frac{\pi^{2} E I}{(K\ell)^{2}}, \qquad I_{in\,plane} = \frac{w\,t^{3}}{12}, "
@@ -1011,7 +1280,8 @@ def story():
         "sideways guidance did not buckle: H (pin in outer plates) and C (lobes).",
         "<b>H didn't lift off at 200 g</b> although that needed only about 28 N by the lever balance; the reason is not "
         "recorded (pin friction, or the plates binding under the squeeze, are the likely ones).",
-        "<b>The lever balance over-predicts the tension for A and C</b> (figure 14, right): measured tensions are 20-50 % "
+        "<b>The lever balance over-predicts the tension for A and C</b> (figure 14, right; section 13.1 replaces it with "
+        "a full tendon model and traces the gap to the rig's longer effective lever): measured tensions are 20-50 % "
         "below the lines. For C this means its effective tendon lever is about twice the nominal 2.35 mm, consistent "
         "with the pivot moving along the lobes as they roll. For H the measured points sit on or near the line.",
         "H1 and H2 at 50 g were run without the rest block (noted in the workbook); their lift-off values are not "
@@ -1151,11 +1421,11 @@ def story():
         "old rescaled values come from the printed sizes.",
         "<b>Every module goes past the tested 14.5 % strain somewhere in its range</b> (none past 20 %, except A at its "
         "58° limit and C), so those parts of the curves rest on the Neo-Hookean shape beyond the data.",
-        "<b>C</b>: free flexion (no lobe contact) puts its 0.93 mm strap at 20 % strain by 27°; a second run forcing the "
-        "lobes to roll with contact gives 19 % at 30° and 60 % at 60°, and a moment of 18.4 N·mm at 60° against 5.1 free "
-        "and about 9 on the rig. The two models bracket the real joint; both say C exceeds 20 % before 60°, yet it ran "
-        "10,000 cycles to 60° unchanged. So 20 % is a conservative limit for this TPU, and for C the rig outranks the "
-        "FEA's strain limit.",
+        "<b>C</b>: free flexion (no lobe contact) puts its 0.93 mm strap at 20 % strain by 27°, yet C ran 10,000 cycles "
+        "to 60° unchanged. An earlier run forcing the lobes to roll with contact (19 % at 30°, 18.4 N·mm at 60°) is "
+        "withdrawn: its contact search used the design gap (0.3 mm) instead of C's measured 0.5 mm and found only about "
+        "a sixth of the lobe faces (fixed; see section 13). For C the rig result outranks the FEA strain limit until "
+        "its contact model converges.",
         "<b>What the FEA misses</b>: sideways buckling (the analyses bend in plane), friction in pins, knuckles and the "
         "tendon path, and creep/cyclic softening.",
     ])
@@ -1184,7 +1454,7 @@ def story():
         "survived the fingertip load; the free flexures folded sideways at 10-25 N of tendon.",
         "<b>The FEA is right about what it models</b>: with the measured material and sizes it predicts the free closing "
         "pull of the plain flexures within 5-13 %. Its blind spots are friction, out-of-plane buckling and fatigue.",
-        "<b>The 20 % strain limit is conservative</b> for this TPU: C exceeded it in both models and survived 10,000 cycles.",
+        "<b>The 20 % strain limit is conservative</b> for this TPU: C exceeds it in the free-flexion model and survived 10,000 cycles (its contact model is still to be resolved).",
     ])
 
     # ---------------------------------------------------------------- 12
@@ -1202,6 +1472,10 @@ def story():
         "<b>Analysis</b>: C with free bending, the tendon's squeeze and lobe contact together; a sideways-buckling check "
         "for the crossed strips (and a guided version of A to test the fix).",
     ])
+
+    # ---------------------------------------------------------------- 13: review follow-up
+    s += [SECTION()]
+    s += review_section()
 
     # ---------------------------------------------------------------- appendix
     s += [SECTION()]

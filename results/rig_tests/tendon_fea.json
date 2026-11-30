@@ -1,0 +1,506 @@
+[
+ {
+  "module": "A",
+  "W_N": 0.49,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": 6.524138021790418,
+  "T30_fea": 7.489214787603544,
+  "T60_fea": 7.568459511167865,
+  "T30_lever_formula": 7.819859245530502,
+  "rig": [
+   {
+    "copy": "A1-P",
+    "T30": 5.260122000000001,
+    "note": "with rest block"
+   },
+   {
+    "copy": "A2-P",
+    "T30": 4.1329530000000005,
+    "note": "with rest block"
+   }
+  ],
+  "rig_over_fea": [
+   0.7,
+   0.55
+  ],
+  "angle_after_load": -0.0012199640827465588,
+  "max_angle": 77.72224057151179,
+  "completed": 1.0,
+  "strain30": 0.06847876712768564,
+  "strain60": 0.16881865193375645
+ },
+ {
+  "module": "A",
+  "W_N": 0.98,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": 12.92671012990874,
+  "T30_fea": 12.697968617124,
+  "T60_fea": 10.663864010356468,
+  "T30_lever_formula": 13.411326793729325,
+  "rig": [
+   {
+    "copy": "A1-P",
+    "T30": 10.379347875,
+    "note": "with rest block"
+   },
+   {
+    "copy": "A2-P",
+    "T30": 10.849001625000001,
+    "note": "with rest block"
+   }
+  ],
+  "rig_over_fea": [
+   0.82,
+   0.85
+  ],
+  "angle_after_load": -0.002437447258240201,
+  "max_angle": 76.24463971364891,
+  "completed": 1.0,
+  "strain30": 0.08873692536386923,
+  "strain60": 0.1809861253031111
+ },
+ {
+  "module": "A",
+  "W_N": 0.0,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": null,
+  "T30_fea": 2.142714784019701,
+  "T60_fea": 4.378279854671764,
+  "T30_lever_formula": 2.228391697331679,
+  "rig": [
+   {
+    "copy": "A1-P",
+    "T30": 2.3482687500000003,
+    "note": ""
+   },
+   {
+    "copy": "A2-P",
+    "T30": 2.1134418750000004,
+    "note": ""
+   }
+  ],
+  "rig_over_fea": [
+   1.1,
+   0.99
+  ],
+  "angle_after_load": 0.0,
+  "max_angle": 79.0313345418267,
+  "completed": 1.0,
+  "strain30": 0.08588957768750793,
+  "strain60": 0.16541153945360287
+ },
+ {
+  "module": "A",
+  "W_N": 1.96,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": 25.538776149393538,
+  "T30_fea": 22.658036779623938,
+  "T60_fea": 16.567345064493242,
+  "T30_lever_formula": 24.594261890126973,
+  "rig": [
+   {
+    "copy": "A1-P",
+    "T30": 10.567209375000001,
+    "note": "with rest block (worked once, buckles sideways for this fingertip weight thereafter)"
+   }
+  ],
+  "rig_over_fea": [
+   0.47
+  ],
+  "angle_after_load": -0.00487242621429898,
+  "max_angle": 72.64039140759895,
+  "completed": 1.0,
+  "strain30": 0.14566914051372337,
+  "strain60": 0.20176410873649342
+ },
+ {
+  "module": "B1",
+  "W_N": 0.49,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": 11.207436084401907,
+  "T30_fea": 9.388674027238892,
+  "T60_fea": 6.867562809933732,
+  "T30_lever_formula": 11.176978409607598,
+  "rig": [
+   {
+    "copy": "B1-P",
+    "T30": 8.125009875,
+    "note": "with rest block"
+   }
+  ],
+  "rig_over_fea": [
+   0.87
+  ],
+  "angle_after_load": -0.0012424291849358435,
+  "max_angle": 70.49088294338615,
+  "completed": 1.0,
+  "strain30": 0.09221928010582947,
+  "strain60": 0.1603829280731317
+ },
+ {
+  "module": "B1",
+  "W_N": 0.98,
+  "gave_way_T": 22.53070542442017,
+  "gave_way_angle": 0.1562377412103822,
+  "T_liftoff": 22.308848629861053,
+  "T30_fea": null,
+  "T60_fea": null,
+  "T30_lever_formula": 21.027232121460443,
+  "rig": [],
+  "rig_over_fea": [],
+  "angle_after_load": -0.002482329334163979,
+  "max_angle": 0.1562377412103822,
+  "completed": 0.2566409999999999,
+  "strain30": null,
+  "strain60": null
+ },
+ {
+  "module": "B1",
+  "W_N": 0.0,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": null,
+  "T30_fea": 1.2030142174128908,
+  "T60_fea": 2.3203770632389342,
+  "T30_lever_formula": 1.3267246977547498,
+  "rig": [
+   {
+    "copy": "B1-P",
+    "T30": 1.4934989250000001,
+    "note": ""
+   }
+  ],
+  "rig_over_fea": [
+   1.24
+  ],
+  "angle_after_load": 0.0,
+  "max_angle": 77.70820310553108,
+  "completed": 1.0,
+  "strain30": 0.0493282115816418,
+  "strain60": 0.11245902500586635
+ },
+ {
+  "module": "B2",
+  "W_N": 0.49,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": 11.30985017418499,
+  "T30_fea": 9.203871514874328,
+  "T60_fea": 6.651442830054329,
+  "T30_lever_formula": 11.072805352612779,
+  "rig": [],
+  "rig_over_fea": [],
+  "angle_after_load": -0.0012429878187860959,
+  "max_angle": 68.8609899035775,
+  "completed": 1.0,
+  "strain30": 0.10778264762342848,
+  "strain60": 0.16700984639461525
+ },
+ {
+  "module": "B2",
+  "W_N": 0.0,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": null,
+  "T30_fea": 1.110674548554476,
+  "T60_fea": 2.1431387080568696,
+  "T30_lever_formula": 1.222551640759931,
+  "rig": [
+   {
+    "copy": "B2-P",
+    "T30": 1.2774582000000003,
+    "note": ""
+   }
+  ],
+  "rig_over_fea": [
+   1.15
+  ],
+  "angle_after_load": 0.0,
+  "max_angle": 77.55556714890822,
+  "completed": 1.0,
+  "strain30": 0.05106751259452236,
+  "strain60": 0.1157345360003128
+ },
+ {
+  "module": "H",
+  "W_N": 0.49,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": 8.004744912790558,
+  "T30_fea": 5.887046723203081,
+  "T60_fea": 4.172377689103011,
+  "T30_lever_formula": 7.705070059591271,
+  "rig": [
+   {
+    "copy": "H1-P",
+    "T30": 7.420529250000001,
+    "note": "withoutrest block"
+   },
+   {
+    "copy": "H2-P",
+    "T30": 5.8237065,
+    "note": "without rest block"
+   }
+  ],
+  "rig_over_fea": [
+   1.26,
+   0.99
+  ],
+  "angle_after_load": -0.0012372358954807776,
+  "max_angle": 65.7922279528568,
+  "completed": 1.0,
+  "strain30": 0.09735940690509759,
+  "strain60": 0.11116324037782355
+ },
+ {
+  "module": "H",
+  "W_N": 0.98,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": 15.888980662103673,
+  "T30_fea": 11.163216439070583,
+  "T60_fea": 6.808072609638742,
+  "T30_lever_formula": 14.618157210091635,
+  "rig": [
+   {
+    "copy": "H1-P",
+    "T30": 14.888023875,
+    "note": "with rest block"
+   },
+   {
+    "copy": "H2-P",
+    "T30": 11.92920525,
+    "note": "with rest block"
+   }
+  ],
+  "rig_over_fea": [
+   1.33,
+   1.07
+  ],
+  "angle_after_load": -0.002471952495536365,
+  "max_angle": 65.7781904868761,
+  "completed": 1.0,
+  "strain30": 0.09728236020728542,
+  "strain60": 0.11111959256118875
+ },
+ {
+  "module": "H",
+  "W_N": 0.0,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": null,
+  "T30_fea": 0.6001047152348961,
+  "T60_fea": 1.5312998068822854,
+  "T30_lever_formula": 0.7919829090909091,
+  "rig": [
+   {
+    "copy": "H1-P",
+    "T30": 1.127169,
+    "note": ""
+   },
+   {
+    "copy": "H2-P",
+    "T30": 1.4089612500000002,
+    "note": ""
+   }
+  ],
+  "rig_over_fea": [
+   1.88,
+   2.35
+  ],
+  "angle_after_load": 0.0,
+  "max_angle": 65.80626541883751,
+  "completed": 1.0,
+  "strain30": 0.09743636590711491,
+  "strain60": 0.11120690016049162
+ },
+ {
+  "module": "H",
+  "W_N": 1.96,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": 31.70277621498418,
+  "T30_fea": 21.715532648870386,
+  "T60_fea": 12.079463681842773,
+  "T30_lever_formula": 28.444331511092358,
+  "rig": [],
+  "rig_over_fea": [],
+  "angle_after_load": -0.004941390279309901,
+  "max_angle": 65.7501155549147,
+  "completed": 1.0,
+  "strain30": 0.0971270809186997,
+  "strain60": 0.11103213741481244
+ },
+ {
+  "module": "K2",
+  "W_N": 0.49,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": 8.451866742829065,
+  "T30_fea": 6.211243619681699,
+  "T60_fea": 3.8979564837622576,
+  "T30_lever_formula": 8.242929870721538,
+  "rig": [],
+  "rig_over_fea": [],
+  "angle_after_load": -0.0012391896815621736,
+  "max_angle": 65.34205501322252,
+  "completed": 1.0,
+  "strain30": 0.14118713818461992,
+  "strain60": 0.18368215401339705
+ },
+ {
+  "module": "K2",
+  "W_N": 0.0,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": null,
+  "T30_fea": 0.6940853096279874,
+  "T60_fea": 1.1585862941214105,
+  "T30_lever_formula": 0.9310107692307691,
+  "rig": [
+   {
+    "copy": "K2-P",
+    "T30": 1.3901751,
+    "note": ""
+   }
+  ],
+  "rig_over_fea": [
+   2.0
+  ],
+  "angle_after_load": 0.0,
+  "max_angle": 65.35735298635252,
+  "completed": 1.0,
+  "strain30": 0.14133999710987477,
+  "strain60": 0.18367300276761123
+ },
+ {
+  "module": "C",
+  "W_N": 0.49,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": 6.321563915157583,
+  "T30_fea": 5.4228305038699585,
+  "T60_fea": null,
+  "T30_lever_formula": 9.221884963351489,
+  "rig": [
+   {
+    "copy": "C-P",
+    "T30": 3.992056875,
+    "note": "with rest block"
+   }
+  ],
+  "rig_over_fea": [
+   0.74
+  ],
+  "angle_after_load": -0.0012321107880033323,
+  "max_angle": 57.33514171360782,
+  "completed": 0.8029999999999999,
+  "strain30": 0.15292564558693744,
+  "strain60": null
+ },
+ {
+  "module": "C",
+  "W_N": 0.98,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": 12.696849010090624,
+  "T30_fea": 10.649497621613369,
+  "T60_fea": null,
+  "T30_lever_formula": 17.311667799043402,
+  "rig": [
+   {
+    "copy": "C-P",
+    "T30": 11.130793875,
+    "note": "with rest block"
+   }
+  ],
+  "rig_over_fea": [
+   1.05
+  ],
+  "angle_after_load": -0.0024617160315685577,
+  "max_angle": 49.47086625709091,
+  "completed": 0.7310000000000001,
+  "strain30": 0.16887911464888572,
+  "strain60": null
+ },
+ {
+  "module": "C",
+  "W_N": 0.0,
+  "gave_way_T": null,
+  "gave_way_angle": null,
+  "T_liftoff": null,
+  "T30_fea": 0.6508901984212678,
+  "T60_fea": 3.7325830678604768,
+  "T30_lever_formula": 1.1321021276595744,
+  "rig": [
+   {
+    "copy": "C-P",
+    "T30": 1.0285417125,
+    "note": ""
+   }
+  ],
+  "rig_over_fea": [
+   1.58
+  ],
+  "angle_after_load": 0.0,
+  "max_angle": 72.08943519180114,
+  "completed": 0.9470000000000001,
+  "strain30": 0.17507957231468363,
+  "strain60": 0.46292874868638756
+ },
+ {
+  "module": "C",
+  "W_N": 1.96,
+  "gave_way_T": 15.312637346719763,
+  "gave_way_angle": 0.26735454039219647,
+  "T_liftoff": null,
+  "T30_fea": null,
+  "T60_fea": null,
+  "T30_lever_formula": 33.491233470427225,
+  "rig": [
+   {
+    "copy": "C-P",
+    "T30": 24.70378725,
+    "note": "with rest block"
+   }
+  ],
+  "rig_over_fea": [
+   null
+  ],
+  "angle_after_load": -0.004920939123770501,
+  "max_angle": 0.26735454039219647,
+  "completed": 0.15500000000000003,
+  "strain30": null,
+  "strain60": null
+ },
+ {
+  "module": "C",
+  "W_N": 2.94,
+  "gave_way_T": 15.317934248257693,
+  "gave_way_angle": 0.2649387211448069,
+  "T_liftoff": null,
+  "T30_fea": null,
+  "T60_fea": null,
+  "T30_lever_formula": 49.67079914181105,
+  "rig": [
+   {
+    "copy": "C-P",
+    "T30": 25.643094750000003,
+    "note": "with rest block"
+   }
+  ],
+  "rig_over_fea": [
+   null
+  ],
+  "angle_after_load": -0.007380177685832913,
+  "max_angle": 0.2649387211448069,
+  "completed": 0.15500000000000003,
+  "strain30": null,
+  "strain60": null
+ }
+]

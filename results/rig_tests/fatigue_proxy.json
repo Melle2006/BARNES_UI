@@ -1,0 +1,108 @@
+{
+ "rows": [
+  {
+   "copy": "C-P",
+   "module": "C",
+   "strain_amp_noload": 0.4330382901774023,
+   "sed_amp_noload": 1.6477988684415648,
+   "set_after_1000_noload": 1,
+   "W_cycling_N": 1.4715,
+   "strain_amp_cycling": 0.4330382901774023,
+   "sed_amp_cycling": 1.6477988684415648,
+   "cycles_to_20pct": 10000,
+   "runout": true,
+   "end_change_pct": 7.0,
+   "rest_drift_deg": 0,
+   "fea_W_used_N": 0.0
+  },
+  {
+   "copy": "H1-P",
+   "module": "H",
+   "strain_amp_noload": 0.11055197149611373,
+   "sed_amp_noload": 0.156441902088556,
+   "set_after_1000_noload": 3,
+   "W_cycling_N": 0.49050000000000005,
+   "strain_amp_cycling": 0.11054554107130664,
+   "sed_amp_cycling": 0.15644031089716803,
+   "cycles_to_20pct": 3000,
+   "runout": true,
+   "end_change_pct": -15.2,
+   "rest_drift_deg": 0
+  },
+  {
+   "copy": "H2-P",
+   "module": "H",
+   "strain_amp_noload": 0.11055197149611373,
+   "sed_amp_noload": 0.156441902088556,
+   "set_after_1000_noload": null
+  },
+  {
+   "copy": "A1-P",
+   "module": "A",
+   "strain_amp_noload": 0.1629638931073763,
+   "sed_amp_noload": 0.34914240684982717,
+   "set_after_1000_noload": 1,
+   "W_cycling_N": 0.9810000000000001,
+   "strain_amp_cycling": 0.17211347398484556,
+   "sed_amp_cycling": 0.6389434790418868,
+   "cycles_to_20pct": 1000,
+   "runout": false,
+   "end_change_pct": -23.8,
+   "rest_drift_deg": 17
+  },
+  {
+   "copy": "A2-P",
+   "module": "A",
+   "strain_amp_noload": 0.1629638931073763,
+   "sed_amp_noload": 0.34914240684982717,
+   "set_after_1000_noload": 2
+  },
+  {
+   "copy": "B1-P",
+   "module": "B1",
+   "strain_amp_noload": 0.10956424763036177,
+   "sed_amp_noload": 0.1689716119770362,
+   "set_after_1000_noload": 6,
+   "W_cycling_N": 0.24525000000000002,
+   "strain_amp_cycling": 0.13212650404011106,
+   "sed_amp_cycling": 0.30399489675052305,
+   "cycles_to_20pct": 7000,
+   "runout": false,
+   "end_change_pct": -15.9,
+   "rest_drift_deg": 5
+  },
+  {
+   "copy": "B2-P",
+   "module": "B2",
+   "strain_amp_noload": 0.11307690773573632,
+   "sed_amp_noload": 0.19032520463107402,
+   "set_after_1000_noload": 5
+  },
+  {
+   "copy": "K2-P",
+   "module": "K2",
+   "strain_amp_noload": 0.18385482105001774,
+   "sed_amp_noload": 0.3236332373608271,
+   "set_after_1000_noload": null
+  }
+ ],
+ "fit": {
+  "b": 7.359883132023716,
+  "N_at_10pct": 54396.36615617081,
+  "N_at_15pct": 2751.4321095667315,
+  "N_at_20pct": 331.1496505936133,
+  "points": [
+   {
+    "strain": 0.17211347398484556,
+    "N": 1000
+   },
+   {
+    "strain": 0.13212650404011106,
+    "N": 7000
+   }
+  ]
+ },
+ "clamped": {
+  "C": 0.0
+ }
+}

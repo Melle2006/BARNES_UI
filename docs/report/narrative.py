@@ -1647,30 +1647,12 @@ def c_rolling_bullet(REPO):
             "to the rig's 1.03 N. That run lets the strap bend with nothing to wrap around (no lobe contact) and puts it "
             "at 20 % strain by about 27°, but on the rig C bent to 64° and cycled to 60° 10,000 times unchanged, so the "
             "free-flexion strain is too pessimistic.")
-    jp = REPO / "TYPE B/analysis/results/PIP_calibrated/C_rolling_contact.json"
-    if not jp.exists():
-        return base + " A rolling-contact run is needed to give C's real strain."
-    d = json.loads(jp.read_text())
-    fr = d["frames"]
-    def at(a):
-        for p, q in zip(fr, fr[1:]):
-            if p["angle"] <= a <= q["angle"]:
-                k = (a - p["angle"]) / (q["angle"] - p["angle"])
-                return p["strain_max"] + k * (q["strain_max"] - p["strain_max"])
-        return None
-    cal = d["calibration"]
-    reach = fr[-1]["angle"] if fr else 0.0
-    s30, s60 = at(30), at(60)
-    m60 = next((f["moment"] for f in fr if f["moment"] is not None and abs(f["angle"] - 60) < 0.5), None)
-    txt = (f" A second run forces the lobes to roll on each other with contact on (TYPE B/round2/fea_c_rolling.py): "
-           f"peak strain {'–' if s30 is None else f'{100 * s30:.0f} %'} at 30° and "
-           f"{'–' if s60 is None else f'{100 * s60:.0f} %'} at 60°, and a moment of "
-           f"{'–' if m60 is None else f'{m60:.1f}'} N·mm at 60°, against about 5.1 N·mm free and about 9 N·mm on the rig "
-           "(3.9 N × 2.35 mm, friction included). The forced rolling path over-constrains the strap, so the two runs "
-           "bracket the real joint, and both put C past 20 % before 60°. The part's 10,000 cycles to 60° unchanged say "
-           "that 20 % is a conservative design limit for this TPU, not a failure strain: for C, the rig result outranks "
-           "the FEA strain limit. Getting C's strain right needs the free bend with the tendon's squeeze and lobe "
-           "contact together (the round-2 load case at 60°, which did not converge for the design geometry).")
+    txt = (" A second run that forced the lobes to roll with contact on (TYPE B/round2/fea_c_rolling.py) gave 19 % "
+           "strain at 30° and 18.4 N·mm at 60°, but it is <b>withdrawn</b>: the contact-face search used the design gap "
+           "(0.3 mm) instead of C's measured 0.5 mm and found only about a sixth of the lobe faces, so the lobes passed "
+           "through each other (fixed 30 Nov; the corrected run stopped converging at 14°). C's strain is therefore "
+           "not yet known from the FEA. Its 10,000 cycles to 60° unchanged show the strap is not in trouble on the rig: "
+           "for C, the rig result outranks the FEA strain limit. See the experimental report, section 13.")
     return base + txt
 
 

@@ -81,10 +81,14 @@ def main():
                     meas.append((c, v[0], v[1]))
                 elif v is not None:
                     meas.append((c, v, ""))
-            s1 = [q for q in d["curve"] if q["step"] == 1]
-            collapsed = d["completed_fraction"] == 0.0 and s1 and s1[-1]["time"] < 0.999
-            rows.append(dict(module=m, W_N=W, collapse_W_N=(s1[-1]["time"] * W) if collapsed else None,
-                             collapse_angle=s1[-1]["angle"] if collapsed else None, T30_fea=d["T30"], T60_fea=d["T60"], T30_lever_formula=lever_formula,
+            s2c = [q for q in d["curve"] if q["step"] == 2]
+            peak = max(s2c, key=lambda q: q["T"]) if s2c else None
+            gave_way = d["T30"] is None and d["completed_fraction"] < 0.999 and peak is not None
+            lift = next((q for q in s2c if q.get("block_force", 0) < 0.02 * W), None) if W else None
+            rows.append(dict(module=m, W_N=W, gave_way_T=peak["T"] if gave_way else None,
+                             gave_way_angle=peak["angle"] if gave_way else None,
+                             T_liftoff=lift["T"] if lift else None,
+                             T30_fea=d["T30"], T60_fea=d["T60"], T30_lever_formula=lever_formula,
                              rig=[dict(copy=c, T30=t, note=n) for c, t, n in meas],
                              rig_over_fea=[None if not d["T30"] else round(t / d["T30"], 2) for _, t, _ in meas],
                              angle_after_load=d["angle_after_load"], max_angle=d["max_angle"],
@@ -103,7 +107,7 @@ def main():
         rof = ", ".join("–" if v is None else f"{v:.2f}" for v in r["rig_over_fea"]) or "–"
         f2 = lambda v: "–" if v is None else f"{v:.2f}"  # noqa: E731
         s = lambda v: "–" if v is None else f"{100 * v:.1f} %"  # noqa: E731
-        t30 = (f"gave way at W = {r['collapse_W_N']:.2f} N ({r['collapse_angle']:.0f}°)" if r["collapse_W_N"]
+        t30 = (f"stopped converging at T = {r['gave_way_T']:.1f} N ({r['gave_way_angle']:.0f}°)" if r["gave_way_T"]
                else f"**{f2(r['T30_fea'])}**")
         L.append(f"| {r['module']} | {r['W_N']:.2f} | {t30} | {f2(r['T30_lever_formula'])} | {rig} | {rof} | "
                  f"{f2(r['T60_fea'])} | {s(r['strain30'])} / {s(r['strain60'])} |")

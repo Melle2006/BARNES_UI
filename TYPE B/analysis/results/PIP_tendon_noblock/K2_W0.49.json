@@ -1,0 +1,642 @@
+{
+ "variant": "M_K2_t173_w100",
+ "model": "joint + rigid phalanges + tendon cable + fingertip load",
+ "joint": "PIP",
+ "offset": "deep",
+ "tendon_offset_mm": 3.4,
+ "W_N": 0.49,
+ "pinned": true,
+ "pin_dy": -0.8,
+ "contact": false,
+ "fingertip_L_mm": 44.8,
+ "k_tendon": 2000.0,
+ "smax_mm": 4.003392041388942,
+ "material": {
+  "material": "SUNLU TPU 90A, 1.75 mm, printed on edge (as the joint strips)",
+  "source_file": "results/material_tests/ansys/uniaxial_tension_edge.csv",
+  "source_specimens": [
+   "E1-1: tension strip 1.0 mm, printed on edge",
+   "E2-1: tension strip 2.0 mm, printed on edge"
+  ],
+  "copies": "one copy per specimen (E1-1, E2-1), each tested once",
+  "test_temperature_C": 29.0,
+  "test_method": "hanging weights; gauge length by calipers (docs/12, Part 1, tests A/B)",
+  "model": "Neo-Hookean, fitted by HyperelasticModel.fit_uniaxial (least squares, engineering stress)",
+  "poisson_ratio": 0.4995,
+  "status": "provisional: one copy per specimen; specimen-to-specimen spread +/- 2.9 MPa on E",
+  "C10_MPa": 3.498157485284956,
+  "mu0_MPa": 6.996314970569912,
+  "E0_MPa": 20.98194859673917,
+  "fit_points": 27,
+  "calibration_strain_range": [
+   0.0,
+   0.145
+  ],
+  "fit_notes": [
+   "Fitted to 27 points over engineering strain 0.0000 to 0.1450. RMS residual 0.12411 MPa (4.64% of the stress range).",
+   "Valid only over the fitted strain range. Extrapolation beyond it is flagged on any result that relies on it."
+  ],
+  "provenance_tag": "ANALYTICAL_ESTIMATE"
+ },
+ "element_size": 0.5,
+ "elements": 13170,
+ "completed_fraction": 1.0,
+ "angle_after_load": -0.09308616114372432,
+ "max_angle": 65.34211230900205,
+ "T30": 6.200006559328501,
+ "T60": 3.892378371640541,
+ "curve": [
+  {
+   "time": 0.1,
+   "step": 1,
+   "angle": -0.00929410309342177,
+   "T": 0.8434564027742293,
+   "shortening": 0.0,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 0.2,
+   "step": 1,
+   "angle": -0.018591426209652172,
+   "T": 1.6871050222040596,
+   "shortening": 0.0,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 0.35,
+   "step": 1,
+   "angle": -0.03254344699436948,
+   "T": 2.9529401190821405,
+   "shortening": 0.0,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 0.575,
+   "step": 1,
+   "angle": -0.053485077324712874,
+   "T": 4.852506528562333,
+   "shortening": 0.0,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 0.825,
+   "step": 1,
+   "angle": -0.07677273491342099,
+   "T": 6.964282562985788,
+   "shortening": 0.0,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.0,
+   "step": 1,
+   "angle": -0.09308616114372432,
+   "T": 8.443249785766335,
+   "shortening": 0.0,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.014,
+   "step": 2,
+   "angle": 1.1340416129153552,
+   "T": 8.434874045434864,
+   "shortening": 0.056047488579445234,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.047,
+   "step": 2,
+   "angle": 3.955873650837333,
+   "T": 8.369772778555225,
+   "shortening": 0.18815942594527998,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.083,
+   "step": 2,
+   "angle": 6.931568920979332,
+   "T": 8.240763721361889,
+   "shortening": 0.33228153943528205,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.119,
+   "step": 2,
+   "angle": 9.811976726128714,
+   "T": 8.067125036041434,
+   "shortening": 0.4764036529252841,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.155,
+   "step": 2,
+   "angle": 12.60729456912322,
+   "T": 7.861753409160277,
+   "shortening": 0.6205257664152861,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.191,
+   "step": 2,
+   "angle": 15.326093898578,
+   "T": 7.634769044632065,
+   "shortening": 0.7646478799052882,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.227,
+   "step": 2,
+   "angle": 17.975702844692783,
+   "T": 7.3941116311125565,
+   "shortening": 0.9087699933952902,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.263,
+   "step": 2,
+   "angle": 20.562418213636057,
+   "T": 7.14600894107725,
+   "shortening": 1.0528921068852912,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.299,
+   "step": 2,
+   "angle": 23.091711752351323,
+   "T": 6.895343501824184,
+   "shortening": 1.1970142203752934,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.335,
+   "step": 2,
+   "angle": 25.568367658427913,
+   "T": 6.645921272450419,
+   "shortening": 1.3411363338652953,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.371,
+   "step": 2,
+   "angle": 27.996614360393906,
+   "T": 6.400692143569787,
+   "shortening": 1.4852584473552974,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.407,
+   "step": 2,
+   "angle": 30.380193272651496,
+   "T": 6.16192137615744,
+   "shortening": 1.6293805608452994,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.443,
+   "step": 2,
+   "angle": 32.72243900956835,
+   "T": 5.931310217940889,
+   "shortening": 1.7735026743353015,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.479,
+   "step": 2,
+   "angle": 35.026348140413,
+   "T": 5.710097800163146,
+   "shortening": 1.9176247878253034,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.515,
+   "step": 2,
+   "angle": 37.29463075555642,
+   "T": 5.499145337541553,
+   "shortening": 2.0617469013153045,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.551,
+   "step": 2,
+   "angle": 39.52972765520586,
+   "T": 5.298995738146805,
+   "shortening": 2.2058690148053066,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.587,
+   "step": 2,
+   "angle": 41.733856186028476,
+   "T": 5.109927149805954,
+   "shortening": 2.3499911282953088,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.623,
+   "step": 2,
+   "angle": 43.90906180735289,
+   "T": 4.931997217348161,
+   "shortening": 2.494113241785311,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.659,
+   "step": 2,
+   "angle": 46.05720090243532,
+   "T": 4.76507640301024,
+   "shortening": 2.6382353552753126,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.695,
+   "step": 2,
+   "angle": 48.179986615083216,
+   "T": 4.608883620465372,
+   "shortening": 2.7823574687653148,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.731,
+   "step": 2,
+   "angle": 50.279000308811135,
+   "T": 4.463009546214304,
+   "shortening": 2.926479582255317,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.767,
+   "step": 2,
+   "angle": 52.355708755574604,
+   "T": 4.326945345912864,
+   "shortening": 3.070601695745318,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.803,
+   "step": 2,
+   "angle": 54.41146413577015,
+   "T": 4.200108061700913,
+   "shortening": 3.21472380923532,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.839,
+   "step": 2,
+   "angle": 56.447544145280894,
+   "T": 4.081856053799301,
+   "shortening": 3.358845922725322,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.875,
+   "step": 2,
+   "angle": 58.46512907716482,
+   "T": 3.9715133183109184,
+   "shortening": 3.502968036215324,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.911,
+   "step": 2,
+   "angle": 60.46532473996652,
+   "T": 3.868387136981122,
+   "shortening": 3.6470901497053263,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.947,
+   "step": 2,
+   "angle": 62.449133809827494,
+   "T": 3.7717820827351627,
+   "shortening": 3.7912122631953284,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 1.983,
+   "step": 2,
+   "angle": 64.41764490655846,
+   "T": 3.6810174200261536,
+   "shortening": 3.93533437668533,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  },
+  {
+   "time": 2.0,
+   "step": 2,
+   "angle": 65.34211230900205,
+   "T": 3.6399969483125947,
+   "shortening": 4.003392041388942,
+   "ref_uy": 0.0,
+   "ref_uz": 0.0
+  }
+ ],
+ "frames": [
+  {
+   "time": 1.014,
+   "angle": 1.1340416129153552,
+   "strain_max": 0.005763080099997042,
+   "strain_min": -0.0031385077448798926,
+   "strain_p99": 0.004886711245597554,
+   "sed_max": 0.0003482244895425316,
+   "sed_p99": 0.0002497751829209226
+  },
+  {
+   "time": 1.047,
+   "angle": 3.955873650837333,
+   "strain_max": 0.0202914148498341,
+   "strain_min": -0.010898700019770224,
+   "strain_p99": 0.01691244534151302,
+   "sed_max": 0.004278988390198653,
+   "sed_p99": 0.0029716722579330797
+  },
+  {
+   "time": 1.083,
+   "angle": 6.931568920979332,
+   "strain_max": 0.03571848644859954,
+   "strain_min": -0.018905190092257995,
+   "strain_p99": 0.02933542084388474,
+   "sed_max": 0.013138437675771426,
+   "sed_p99": 0.008864730207002501
+  },
+  {
+   "time": 1.119,
+   "angle": 9.811976726128714,
+   "strain_max": 0.050556532278786426,
+   "strain_min": -0.026384641872066128,
+   "strain_p99": 0.04082679582056887,
+   "sed_max": 0.026097966963858632,
+   "sed_p99": 0.017044636219491874
+  },
+  {
+   "time": 1.155,
+   "angle": 12.60729456912322,
+   "strain_max": 0.06470391671731868,
+   "strain_min": -0.03332097072884688,
+   "strain_p99": 0.05166952013164864,
+   "sed_max": 0.04241056830714219,
+   "sed_p99": 0.027236827332294985
+  },
+  {
+   "time": 1.191,
+   "angle": 15.326093898578,
+   "strain_max": 0.07809498062489295,
+   "strain_min": -0.03971849900716018,
+   "strain_p99": 0.06171836489428551,
+   "sed_max": 0.06133193013416897,
+   "sed_p99": 0.03860782231453355
+  },
+  {
+   "time": 1.227,
+   "angle": 17.975702844692783,
+   "strain_max": 0.09068831819975753,
+   "strain_min": -0.04559328527593587,
+   "strain_p99": 0.07115902588688777,
+   "sed_max": 0.08215466815333697,
+   "sed_p99": 0.051114523497153626
+  },
+  {
+   "time": 1.263,
+   "angle": 20.562418213636057,
+   "strain_max": 0.10245941278645243,
+   "strain_min": -0.0509683188725889,
+   "strain_p99": 0.08004853207697223,
+   "sed_max": 0.10422631469575074,
+   "sed_p99": 0.06396094056684186
+  },
+  {
+   "time": 1.299,
+   "angle": 23.091711752351323,
+   "strain_max": 0.11339550762146278,
+   "strain_min": -0.05586931209673074,
+   "strain_p99": 0.0879908293915641,
+   "sed_max": 0.12695678455733356,
+   "sed_p99": 0.07708842634452065
+  },
+  {
+   "time": 1.335,
+   "angle": 25.568367658427913,
+   "strain_max": 0.12349361400932457,
+   "strain_min": -0.0603223418847606,
+   "strain_p99": 0.09538514606050419,
+   "sed_max": 0.14982228130809871,
+   "sed_p99": 0.09027839231448032
+  },
+  {
+   "time": 1.371,
+   "angle": 27.996614360393906,
+   "strain_max": 0.1327547411369241,
+   "strain_min": -0.06435290127228488,
+   "strain_p99": 0.10217853536975528,
+   "sed_max": 0.17235993928746476,
+   "sed_p99": 0.10311495239701635
+  },
+  {
+   "time": 1.407,
+   "angle": 30.380193272651496,
+   "strain_max": 0.14118798089549633,
+   "strain_min": -0.06798472043976334,
+   "strain_p99": 0.10834434495372029,
+   "sed_max": 0.19417423120094798,
+   "sed_p99": 0.11536111846403915
+  },
+  {
+   "time": 1.443,
+   "angle": 32.72243900956835,
+   "strain_max": 0.1488030650031149,
+   "strain_min": -0.0712393534971103,
+   "strain_p99": 0.11378501203785181,
+   "sed_max": 0.21492374011655924,
+   "sed_p99": 0.12685731416953552
+  },
+  {
+   "time": 1.479,
+   "angle": 35.026348140413,
+   "strain_max": 0.1556162759598252,
+   "strain_min": -0.0741360482582526,
+   "strain_p99": 0.11859605062756878,
+   "sed_max": 0.234328380925297,
+   "sed_p99": 0.13751735528522843
+  },
+  {
+   "time": 1.515,
+   "angle": 37.29463075555642,
+   "strain_max": 0.16164383934300286,
+   "strain_min": -0.07867772773808934,
+   "strain_p99": 0.12300243492154664,
+   "sed_max": 0.2521568898543453,
+   "sed_p99": 0.1476395086882273
+  },
+  {
+   "time": 1.551,
+   "angle": 39.52972765520586,
+   "strain_max": 0.16690711608164444,
+   "strain_min": -0.08450170102863452,
+   "strain_p99": 0.12694881952118706,
+   "sed_max": 0.2682327186637006,
+   "sed_p99": 0.15691974135818937
+  },
+  {
+   "time": 1.587,
+   "angle": 41.733856186028476,
+   "strain_max": 0.1714283116174058,
+   "strain_min": -0.09016012533808271,
+   "strain_p99": 0.1304215272613927,
+   "sed_max": 0.2824230586886611,
+   "sed_p99": 0.1653114659307249
+  },
+  {
+   "time": 1.623,
+   "angle": 43.90906180735289,
+   "strain_max": 0.1752340494719693,
+   "strain_min": -0.09562729354716326,
+   "strain_p99": 0.13337961650942642,
+   "sed_max": 0.29464346246842726,
+   "sed_p99": 0.17278383870377456
+  },
+  {
+   "time": 1.659,
+   "angle": 46.05720090243532,
+   "strain_max": 0.17835071831697413,
+   "strain_min": -0.10087978284803822,
+   "strain_p99": 0.1355767232002262,
+   "sed_max": 0.3048460243327039,
+   "sed_p99": 0.1793307218924894
+  },
+  {
+   "time": 1.695,
+   "angle": 48.179986615083216,
+   "strain_max": 0.1808099195034789,
+   "strain_min": -0.10589590400784543,
+   "strain_p99": 0.13749800064483655,
+   "sed_max": 0.3130262201043255,
+   "sed_p99": 0.18405499549371201
+  },
+  {
+   "time": 1.731,
+   "angle": 50.279000308811135,
+   "strain_max": 0.18264250020173178,
+   "strain_min": -0.11065673583722813,
+   "strain_p99": 0.13955196398091624,
+   "sed_max": 0.31920797440778176,
+   "sed_p99": 0.18812109286930334
+  },
+  {
+   "time": 1.767,
+   "angle": 52.355708755574604,
+   "strain_max": 0.1838841509958702,
+   "strain_min": -0.11514495272327496,
+   "strain_p99": 0.14136145382291196,
+   "sed_max": 0.3234530172133895,
+   "sed_p99": 0.19285382087088135
+  },
+  {
+   "time": 1.803,
+   "angle": 54.41146413577015,
+   "strain_max": 0.18457061146451026,
+   "strain_min": -0.11934640866280133,
+   "strain_p99": 0.1426538905167199,
+   "sed_max": 0.32584454206857405,
+   "sed_p99": 0.19629134944243756
+  },
+  {
+   "time": 1.839,
+   "angle": 56.447544145280894,
+   "strain_max": 0.1847388961348675,
+   "strain_min": -0.1232492713647827,
+   "strain_p99": 0.14383562497825148,
+   "sed_max": 0.32648951979715923,
+   "sed_p99": 0.1990546431012668
+  },
+  {
+   "time": 1.875,
+   "angle": 58.46512907716482,
+   "strain_max": 0.1844294126883823,
+   "strain_min": -0.12764555829379554,
+   "strain_p99": 0.14485666182480797,
+   "sed_max": 0.3255167457425006,
+   "sed_p99": 0.2020514571528533
+  },
+  {
+   "time": 1.911,
+   "angle": 60.46532473996652,
+   "strain_max": 0.18368139718353915,
+   "strain_min": -0.1323649241320024,
+   "strain_p99": 0.14549005647592764,
+   "sed_max": 0.3230655583959251,
+   "sed_p99": 0.20369016972102955
+  },
+  {
+   "time": 1.947,
+   "angle": 62.449133809827494,
+   "strain_max": 0.18253554307408026,
+   "strain_min": -0.13754312899349763,
+   "strain_p99": 0.14642566244688782,
+   "sed_max": 0.3192868765981947,
+   "sed_p99": 0.2115247359545112
+  },
+  {
+   "time": 1.983,
+   "angle": 64.41764490655846,
+   "strain_max": 0.18103229842206003,
+   "strain_min": -0.14255287962195473,
+   "strain_p99": 0.14715656676206024,
+   "sed_max": 0.31433639621434983,
+   "sed_p99": 0.2258626717132369
+  },
+  {
+   "time": 2.0,
+   "angle": 65.34211230900205,
+   "strain_max": 0.18020940693806464,
+   "strain_min": -0.1448575952602078,
+   "strain_p99": 0.14770281612333383,
+   "sed_max": 0.3116359682311803,
+   "sed_p99": 0.2339374546560866
+  }
+ ],
+ "calibration": {
+  "valid_max_strain": 0.145,
+  "usable_range_deg": 65.34211230900205,
+  "usable_range_limit": "end of run",
+  "peak_strain_in_usable_range": 0.1847388961348675,
+  "angle_calibration_exceeded": 31.552693191284895,
+  "strain_at_30deg": 0.13984283515420032,
+  "strain_at_60deg": 0.18385541521925197,
+  "flag": "extrapolated (14.5-20 %)",
+  "flag_at_30deg": "within calibration",
+  "flag_at_60deg": "extrapolated (14.5-20 %)"
+ },
+ "ccx_tail": "ergence\n\n iteration 4\n\n Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.\n\n Factoring the system of equations using the symmetric spooles solver\n Using up to 1 cpu(s) for spooles.\n\n Using up to 1 cpu(s) for the stress calculation.\n\n average force= 0.004003\n time avg. forc= 0.002498\n largest residual force= 0.000003 in node 24782 and dof 1\n largest increment of disp= 2.125326e-02\n largest correction to disp= 2.695990e-06 in node 6374 and dof 2\n\n convergence; the increment size is increased to 7.500000e-03\n\n the increment size exceeds the remainder of the step and is decreased to 0.000000e+00\n\n Using up to 1 cpu(s) for the stress calculation.\n\n\n Job finished\n\n________________________________________\n\nTotal CalculiX Time: 483.027615\n________________________________________\n",
+ "wall_s": 485.9
+}

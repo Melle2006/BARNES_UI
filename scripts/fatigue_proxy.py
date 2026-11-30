@@ -28,6 +28,7 @@ RES = REPO / "TYPE B/analysis/results/PIP_tendon"
 OUT = REPO / "results/rig_tests"
 SUMM = {r["copy"]: r for r in json.loads((REPO / "results/rig_tests/rig_steps_summary.json").read_text())}
 #: rig copy -> FEA module key
+CLAMPED = {}
 KEY = {"C-P": "C", "H1-P": "H", "H2-P": "H", "A1-P": "A", "A2-P": "A", "B1-P": "B1", "B2-P": "B2", "K2-P": "K2"}
 
 
@@ -53,6 +54,8 @@ def amp(module, W, key):
         return None
     runs.sort()
     Ws, vs = zip(*runs)
+    if W > Ws[-1] + 1e-9:
+        CLAMPED[module] = Ws[-1]          # heavier runs did not reach 60 deg: lower bound
     if len(runs) == 1:
         return vs[0]
     return float(np.interp(W, Ws, vs))
@@ -72,7 +75,10 @@ def main():
                  set_after_1000_noload=s["step4"].get("set_after1000_deg"))
         if s5:
             r.update(W_cycling_N=W5, strain_amp_cycling=amp(k, W5, "strain_max"), sed_amp_cycling=amp(k, W5, "sed_max"),
-                     cycles_to_20pct=s5["stop_rule_20pct_at"] or 10000, runout=s5["stop_rule_20pct_at"] is None,
+                     cycles_to_20pct=s5["stop_rule_20pct_at"] or 10000,
+                     # failed = ended past +/-20 % or its resting angle moved 5 deg or more; a joint that touched
+                     # -20 % and then levelled with no set (H1) is counted as a run-out
+                     runout=not (abs(s5["end_change_pct"]) >= 20 or s5["rest_drift_deg"] >= 5),
                      end_change_pct=s5["end_change_pct"], rest_drift_deg=s5["rest_drift_deg"])
         rows.append(r)
     # life fit on the cycled flexures with a failure (not run-outs)
@@ -85,7 +91,10 @@ def main():
         fit = dict(b=float(-b), N_at_10pct=float(math.exp(a + b * math.log(0.10))),
                    N_at_15pct=float(math.exp(a + b * math.log(0.15))), N_at_20pct=float(math.exp(a + b * math.log(0.20))),
                    points=[dict(strain=p[0], N=p[1]) for p in pts])
-    (OUT / "fatigue_proxy.json").write_text(json.dumps(dict(rows=rows, fit=fit), indent=1))
+    for r in rows:
+        if r["module"] in CLAMPED:
+            r["fea_W_used_N"] = CLAMPED[r["module"]]
+    (OUT / "fatigue_proxy.json").write_text(json.dumps(dict(rows=rows, fit=fit, clamped=CLAMPED), indent=1))
     f = lambda v, n=1, pct=False: "–" if v is None else (f"{100 * v:.{n}f} %" if pct else f"{v:.{n}f}")  # noqa: E731
     L = ["# Fatigue proxy: strain and strain-energy amplitude per 0-60° cycle vs the rig", "",
          "Made by `scripts/fatigue_proxy.py`. Amplitudes from the joint + tendon FEA (`fea_tendon.py`) at the "
@@ -95,7 +104,8 @@ def main():
          "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         if "cycles_to_20pct" in r:
-            life = ">10,000 (run-out)" if r["runout"] else f"{r['cycles_to_20pct']:,}"
+            life = (f">10,000 (run-out; touched ±20 % at {r['cycles_to_20pct']:,})" if r["runout"] and r["cycles_to_20pct"] < 10000
+                    else ">10,000 (run-out)" if r["runout"] else f"{r['cycles_to_20pct']:,}")
             end = f"{r['end_change_pct']:+.0f} %"
         else:
             life = end = "–"
@@ -103,7 +113,7 @@ def main():
                  f"{f(r.get('sed_amp_cycling'), 3)} | {life} | {end} | {f(r.get('rest_drift_deg'), 0)} | "
                  f"{f(r.get('strain_amp_noload'), 1, True)} | {f(r.get('set_after_1000_noload'), 1)} |")
     if fit:
-        L += ["", f"First life fit (flexures that reached the stop rule): N = N0 (ε/ε0)^−{fit['b']:.1f}; "
+        L += ["", f"First life fit (the flexures that failed: ended past ±20 % or moved 5°): N = N0 (ε/ε0)^−{fit['b']:.1f}; "
               f"N ≈ {fit['N_at_10pct']:,.0f} at 10 %, {fit['N_at_15pct']:,.0f} at 15 %, {fit['N_at_20pct']:,.0f} at 20 % strain amplitude."]
     (OUT / "fatigue_proxy.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
