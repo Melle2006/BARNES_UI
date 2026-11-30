@@ -1720,13 +1720,23 @@ def rig_steps_section(c):
         "<b>Spring-back:</b> A, H and C come back within 3°, also after 1,000 cycles. B is at or just past the 5° limit "
         "(B1 6° after cycles; B2 6° first time against its −6° rest). E, F and G take a large set (19-47° after "
         "cycles; E and F already sagged −25° and −15° at rest): the B8 knuckles and the G dual leaf are dropped.",
-        "<b>Cycling:</b> C and B1 both reached 10,000 cycles. C's pull to 30° stayed within +7 % (one +19 % reading at "
-        "9,000 returned to +7 % at 10,000). B1 drifted downwards and crossed the workbook's ±20 % stop rule at 7,000 "
-        "cycles (−28 %), so by that rule it stopped at 7,000, not 10,000. Its readings scatter by about ±100 g on "
-        "600 g, close to the 20 % threshold: take two or three readings per checkpoint.",
+        "<b>Cycling (10,000 cycles of 0-60°, fingertip weight on):</b> four modules ran the full 10,000 cycles: C, "
+        "H1, A1 and B1. <b>Only C stayed inside the ±20 % stop rule throughout</b> (pull to 30° within +7 %, one +19 % "
+        "reading at 9,000; resting angle unchanged at 0°). H1 lost about 15-20 % of its pull in the first 1,000-3,000 "
+        "cycles and then held level (−15 % at 10,000; resting angle unchanged); it touched −22 to −26 % at 3,000 and "
+        "7,000, so by the rule it stopped at 3,000, but its scatter (585-790 g of weights) is as large as the drift. "
+        "A1 failed by both rules: its pull fell −21 % and its resting angle moved 10° by 1,000 cycles, settling at "
+        "17° bent and about −24 %. B1 drifted down and crossed −20 % at 7,000 (−28 %).",
+        "<b>A1's set disagrees between steps 4 and 5:</b> step 4 after 1,000 cycles reads 1° left after 10 min, but "
+        "step 5's resting angle at 1,000 cycles is 10° (17° later). If the step-5 angle was read straight after "
+        "cycling and step 4's after a 10 min recovery, A1 creeps and recovers slowly; that needs confirming.",
+        "<b>Scatter:</b> the cycling readings move by ±60-100 g on 600-800 g between checkpoints, close to the 20 % "
+        "threshold. Two or three readings per checkpoint would separate drift from scatter.",
         "<b>K is out:</b> its PLA pin broke at the first fingertip load (step 2), and in step 1 it stayed at 17.5° when "
         "unloaded (pin friction).",
-        "<b>Ranking from the rig:</b> C first on every test; H second (strong, springs back, but needs a high tendon "
-        "pull and held only 0.98 N); A springs back well but buckles sideways; B, E, F, G ruled out.",
+        "<b>Ranking from the rig (all tests complete):</b> C first on every test, including fatigue; H second (strong, "
+        "springs back, steady after an early 15-20 % drop in cycling, but needs a high tendon pull and held only "
+        "0.98 N); A third (springs back after a hold but buckles sideways and took a 17° set in cycling); B, E, F, G "
+        "ruled out; K discontinued.",
     ])
     return s
