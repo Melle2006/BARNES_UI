@@ -1,0 +1,184 @@
+{
+ "A": {
+  "variant": "M_A_t197_w197",
+  "file": "ansys_buckling/geometry/A_M_A_t197_w197_PIP_flexzone.step",
+  "collar_len_mm": 0.8,
+  "flex_len_mm": 7.55,
+  "z_proximal_face": 0.0,
+  "z_flex_start": 0.8,
+  "z_flex_end": 8.35,
+  "z_distal_face": 9.15,
+  "bbox_mm": [
+   -6.7,
+   6.7,
+   -5.7,
+   5.7,
+   0.0,
+   9.15
+  ],
+  "info": {
+   "t": 1.97,
+   "w": 1.97,
+   "angle": 45,
+   "strip_len": 8.172,
+   "k_over_E": 0.614
+  }
+ },
+ "B1": {
+  "variant": "M_B1_t133_w223",
+  "file": "ansys_buckling/geometry/B1_M_B1_t133_w223_PIP_flexzone.step",
+  "collar_len_mm": 0.8,
+  "flex_len_mm": 7.55,
+  "z_proximal_face": 0.0,
+  "z_flex_start": 0.8,
+  "z_flex_end": 8.35,
+  "z_distal_face": 9.15,
+  "bbox_mm": [
+   -6.7,
+   6.7,
+   -5.7,
+   5.7,
+   0.0,
+   9.15
+  ],
+  "info": {
+   "t": 1.33,
+   "w": 2.23,
+   "angle": 45,
+   "strip_len": 8.172,
+   "k_over_E": 0.214
+  }
+ },
+ "B2": {
+  "variant": "M_B2_t140_w177",
+  "file": "ansys_buckling/geometry/B2_M_B2_t140_w177_PIP_flexzone.step",
+  "collar_len_mm": 0.8,
+  "flex_len_mm": 7.55,
+  "z_proximal_face": 0.0,
+  "z_flex_start": 0.8,
+  "z_flex_end": 8.35,
+  "z_distal_face": 9.15,
+  "bbox_mm": [
+   -6.7,
+   6.7,
+   -5.7,
+   5.7,
+   0.0,
+   9.15
+  ],
+  "info": {
+   "t": 1.4,
+   "w": 1.77,
+   "angle": 45,
+   "strip_len": 8.172,
+   "k_over_E": 0.198
+  }
+ },
+ "H": {
+  "variant": "M_H_t137_w210",
+  "file": "ansys_buckling/geometry/H_M_H_t137_w210_PIP_flexzone.step",
+  "collar_len_mm": 0.8,
+  "flex_len_mm": 7.55,
+  "z_proximal_face": 0.0,
+  "z_flex_start": 0.8,
+  "z_flex_end": 8.35,
+  "z_distal_face": 9.15,
+  "bbox_mm": [
+   -6.7,
+   6.7,
+   -5.7,
+   5.7,
+   0.0,
+   9.15
+  ],
+  "info": {
+   "t": 1.37,
+   "w": 2.1,
+   "angle": 45,
+   "strip_len": 8.172,
+   "k_over_E": 0.22
+  }
+ },
+ "K2": {
+  "variant": "M_K2_t173_w100",
+  "file": "ansys_buckling/geometry/K2_M_K2_t173_w100_PIP_flexzone.step",
+  "collar_len_mm": 0.8,
+  "flex_len_mm": 7.55,
+  "z_proximal_face": 0.0,
+  "z_flex_start": 0.8,
+  "z_flex_end": 8.35,
+  "z_distal_face": 9.15,
+  "bbox_mm": [
+   -4.6,
+   4.6,
+   -5.7,
+   5.7,
+   0.0,
+   9.15
+  ],
+  "info": {
+   "t": 1.73,
+   "w": 1.0,
+   "angle": 45,
+   "strip_len": 8.172,
+   "k_over_E": 0.211,
+   "collar_half": 4.6
+  }
+ },
+ "C": {
+  "variant": "M_C_t093_w187",
+  "file": "ansys_buckling/geometry/C_M_C_t093_w187_PIP_flexzone.step",
+  "collar_len_mm": 0.8,
+  "flex_len_mm": 7.55,
+  "z_proximal_face": 0.0,
+  "z_flex_start": 0.8,
+  "z_flex_end": 8.35,
+  "z_distal_face": 9.15,
+  "bbox_mm": [
+   -6.7,
+   6.7,
+   -5.7,
+   5.7,
+   0.0,
+   9.15
+  ],
+  "info": {
+   "t": 0.93,
+   "w": 1.87,
+   "angle": 60,
+   "strip_len": 8.718,
+   "roll_r": 4.047,
+   "k_over_E": 0.058,
+   "bearing_gap": 0.5,
+   "bearing": "rolling",
+   "pivot_y": 0.0,
+   "bearing_w_total": 3.9
+  }
+ },
+ "G": {
+  "variant": "M_G_t183_w343",
+  "file": "ansys_buckling/geometry/G_M_G_t183_w343_PIP_flexzone.step",
+  "collar_len_mm": 0.8,
+  "flex_len_mm": 7.55,
+  "z_proximal_face": 0.0,
+  "z_flex_start": 0.8,
+  "z_flex_end": 8.35,
+  "z_distal_face": 9.15,
+  "bbox_mm": [
+   -6.7,
+   6.7,
+   -5.7,
+   5.7,
+   0.0,
+   9.15
+  ],
+  "info": {
+   "t": 1.83,
+   "t_root": 1.83,
+   "w": 3.43,
+   "n": 2,
+   "taper": 1.0,
+   "k_over_E": 0.464
+  }
+ }
+}
