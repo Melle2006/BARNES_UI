@@ -151,7 +151,11 @@ def main():
              ["Neo-Hookean initial shear modulus mu = E/3 (edge tension)", f"{e_edge / 3:.3f}", "MPa",
               "ANSYS Neo-Hookean 'Initial Shear Modulus Mu'"],
              ["Neo-Hookean incompressibility D1 for nu = 0.49", f"{6 * (1 - 2 * 0.49) / (e_edge * 1.0):.5f}",
-              "1/MPa", "D1 = 2/K, K = E/(3(1-2nu)); use 0 for fully incompressible"]]
+              "1/MPa", "D1 = 2/K, K = E/(3(1-2nu)); ASSUMED nu (not measured: uniaxial tests cannot give it); "
+              "about 4 % softer in bending than nu = 0.4995"],
+             ["Neo-Hookean incompressibility D1 for nu = 0.4995 (used in the CalculiX FEA)",
+              f"{6 * (1 - 2 * 0.4995) / (e_edge * 1.0):.3e}", "1/MPa",
+              "ASSUMED nu; closer to TPU's real bulk modulus (about 1-3 GPa); needs mixed u-P elements"]]
     with open(OUT / "summary.csv", "w", newline="") as f:
         csv.writer(f).writerows(rows)
     for r in rows:
