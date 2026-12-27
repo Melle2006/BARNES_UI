@@ -4,6 +4,9 @@ How to print and test the two Type A springs for the iteration 3 index PIP: the 
 (**6S**) and the A8 meander strip (**8S**). Record in
 [`results/rig_tests/rig_tests_typeA.xlsx`](../results/rig_tests/rig_tests_typeA.xlsx).
 
+> **Waiting for the tendon-channel design (2026-12-27).** The spring prints (6S-1, 8S-1) can start if the new design
+> keeps the Ø14.8 mm shafts and the PIP position. **Do not print or glue the bones yet.** Section 8 lists what will change.
+
 ## 1. The short version
 
 1. Print one of each first: **6S-1 and 8S-1**.
@@ -64,55 +67,101 @@ The iteration 3 middle phalanx also has no tendon hole in the CAD. So the mass h
 
 **You need:**
 
-* a straight stick about 10 × 10 × 100 mm, hot glue and a zip tie;
-* an M3 bolt or 3 mm steel rod for the PIP, and a thin rod about 25 mm long for the DIP hole;
-* thread, and a very light cup (under 1 g for 8S: folded foil works);
-* a syringe of water as the weights (1 mL = 1 g), and a scale that reads 0.1 g;
-* a clamp, and a phone on a stand level with the joint, square to its side.
+* a straight stick, 10 × 10 × 100 mm, hot glue and a zip tie;
+* an M3 × 35 mm bolt, a nut and 6 washers for the PIP. The part inside the bones must be plain or filed smooth;
+* a 3 mm bamboo skewer cut to about 25 mm, for the DIP hole. Do not use a thinner rod: in the 3.2 mm hole it
+  would sit off-centre and shift the angle reading by up to 2°;
+* the **angle card and pointer**, [`type_a_angle_card.pdf`](type_a_angle_card.pdf), glued to thin card;
+* thread, a foil cup for 8S and a small plastic cup for 6S (it must hold 80 mL);
+* a syringe and water (1 mL = 1 g), and a scale that reads 0.1 g;
+* a clamp, a steel ruler, and a phone.
 
-**Steps:**
+### 4.1 Mounting
 
 1. Glue the **palm side** of the spare proximal phalanx to the stick, and add the zip tie round its
-   neck. Stop the stick and the glue **24 mm from the ball centre** (15 mm short of the PIP
-   pin), or the finger cannot close to 90°. Keep the glue under the stick, clear of the rings.
-2. Pin the middle phalanx on. Put the thin rod through the DIP hole and loop the thread over both ends.
-3. Weigh the middle phalanx and your fingertip (sensor included). Enter them in **Setup**.
+   neck, with its head on the far side from you. Stop the stick and the glue **15 mm short of the PIP pin**.
+2. Weigh the bare middle phalanx, then pin it on. **Do not tighten the nut**: it would squeeze the joint.
+3. Weigh the skewer and pointer together. They stay on in every test.
 4. After Test 1, clip the spring on and draw a pen line across each ring onto the bone. It shows if a ring slips.
+5. Clamp the stick at least 65 mm behind the PIP pin, so the clamp clears the card.
 
 ![Mounting the finger in four steps](figures/type_a_tests/2_mounting.png)
 
-**Reading the angle.** Flexion is the angle between the two phalanges, 0° when straight. Take a
-side photo and measure it there (about ±2°). **Never go past 95°**: the 6S slider hits its stop at about 98°.
+### 4.2 Reading the angle
+
+The old rig's protractor is not needed. The angle card is taped to the stick and does not move. The pointer sits on both
+the PIP bolt and the skewer, so it always follows the middle phalanx.
+
+![The angle card, the order of parts on the pins, setting the zero and setting the pose](figures/type_a_tests/2b_reading_the_angle.png)
+
+1. Print the PDF on A4 at **100 %**. The bar on it must measure 100 mm; if not, the scale is still right but the
+   pointer holes are not.
+2. Put the parts on the bolt in the order shown, and tape the pointer to the skewer.
+3. **Set the zero with no spring on.** Hold a ruler flat along the back of both phalanges, turn the card until the pointer reads 0,
+   and tape it to the 5 mm packing on the stick.
+4. Read to 1°, looking square on. Check the zero again with the ruler if the card is ever knocked.
+
+**No printer?** Take a side photo from about 50 cm, level with the PIP pin, and measure in any photo-angle app: the angle between
+the edge of the stick and the line from the PIP bolt to the skewer. Expect about ±2°, against ±1° with the card.
+
+**What 0° and 90° mean.** 0° is both backs flat against the ruler. The joint has no stop there and can bend backwards. At
+90° the two bones touch (from the CAD), and nothing goes further.
+
+### 4.3 Setting the pose
+
+Hold the phone's edge against the stick and use its level: 90° for Test 1, 45° for Test 2, 0° for Test 3, each
+within 1°. If Test 2 ends up at, say, 43°, enter 43 in the sheet instead of 45.
+
+### 4.4 The fingertip weight
+
+Weigh the fingertip with its sensor and pad. To find its centre of mass, balance it across the edge of the ruler and measure
+from the balance point to its DIP hole. Add 21.3 mm and enter that in Setup. No fingertip yet? Keep the placeholders
+and redo Test 3 when you have it: that result depends directly on this weight.
 
 ## 5. The tests
+
+Do them in order, on the same day, at about the same room temperature. Write the temperature down. The angle card and
+pointer are on in every test, but are left out of these pictures so that you can see the joint.
 
 ### Test 1: pin friction (bones only, once)
 
 ![Test 1: finger hanging straight down, bent to 30° and released](figures/type_a_tests/3_test1_pin_friction.png)
 
-1. No spring, no cup. Clamp the stick so the finger points **straight down**.
-2. Bend the joint to about 30°, let go gently, and read the angle where it stops. Do it three times.
+1. No spring, no cup. Set the stick **plumb**, finger pointing down.
+2. Push the joint to 30° on the card with one fingertip, then slide the fingertip away. Do not flick it.
+3. When it stops moving, read the card. Do it three times.
 
-**Pass:** average of 10° or less. If not, ease the hole or change the pin, then repeat.
+**Pass:** average of 10° or less. If not: check that the nut is loose and the pointer does not rub the card, then ease the hole, and repeat.
 
 ### Test 2: torque against angle
 
-![Test 2: the 45° setup, the phone position and the joint at 0, 30, 60 and 90°](figures/type_a_tests/4_test2_torque_angle.png)
+![Test 2: the 45° setup, the phone position and the joint at 0, 30, 60 and 85°](figures/type_a_tests/4_test2_torque_angle.png)
 
-1. Clip the spring on. Bend it to 90° and back **10 times**, then wait 5 minutes. TPU softens most in
-   its first few cycles; this gets that out of the way.
-2. Clamp the stick so the finger points **45° up, palm down**. Hang the empty cup.
-3. Add the masses in the workbook one at a time. Wait 10 s, then read the angle. Stop at 90°.
-4. Take them off in the same steps, reading again.
-5. Look for cracks (8S: where the strip meets the rings; 6S: leaf root and T-head), rubbing, and
-   pen lines that no longer match.
+1. Clip the spring on. Close it until the bones touch and let it open, **10 times**. Leave it straight and unloaded for 5 minutes. TPU
+   softens most in its first few cycles; this gets that out of the way.
+2. Set the stick **45° up, palm down**. Weigh the skewer, pointer, thread and empty cup together and enter it. For 8S keep this
+   under 1 g.
+3. Hang the empty cup, hold the finger straight, then let it down gently. Wait 10 s and read. This is the "0 g added" row.
+4. Add water to reach each mass in the sheet. Wait 10 s, read. Do not tap or touch the finger.
+5. **Stop before the bones touch** (about 85°). If you cannot slide a strip of paper between them, they are touching: leave
+   that row empty.
+6. Draw the water out again to the same masses, with 10 s waits, and read the unloading angles.
+7. Take the cup off. Close the joint by hand until the bones touch, and look for cracks (8S: where the strip meets the rings; 6S: leaf
+   root and T-head), rubbing, and pen lines that no longer match.
 
-| Expected torque (N·mm, E = 21 MPa, no friction) | 30° | 60° | 90° | Added mass to reach 90° |
+| If this happens | Do this |
+|---|---|
+| You add too much water | Do not take it out: that mixes loading and unloading. Type the real mass in the sheet and carry on |
+| The finger jumps between two steps | Note it, and add a row in between on the next run. On 6S it means the slider sticks |
+| The cup touches the stick, card or clamp | That reading does not count. Use a longer thread |
+| A ring slips (pen lines more than 0.5 mm apart) | Stop. Note the mass and angle, and photograph it: the grip has failed, not the spring |
+
+| Expected torque (N·mm, E = 21 MPa, no friction) | 30° | 60° | 85° | Total mass at 85° |
 |---|---|---|---|---|
-| 6S | 6.3 | 9.6 | 12.0 | about 79 g |
-| 8S | 0.58 | 1.34 | 2.16 | about 13 g |
+| 6S | 6.3 | 9.6 | 11.7 | about 71 g |
+| 8S | 0.58 | 1.34 | 2.05 | about 11 g |
 
-**Pass:** reaches 90° with no crack, rubbing or slip. The workbook averages the loading and unloading
+**Pass:** closes to 85° or more with no crack, rubbing or slip. The workbook averages the loading and unloading
 angles, so most of the friction cancels. Measured ÷ predicted between 0.75 and 1.25 means the
 model can be used for the next version; it is not a pass or fail for the spring. A large gap between loading and
 unloading on 6S means the slider is dragging.
@@ -121,10 +170,13 @@ unloading on 6S means the slider is dragging.
 
 ![Test 3: the four steps, and the results expected for 6S and 8S](figures/type_a_tests/5_test3_opening.png)
 
-1. Clamp the stick **horizontal, palm down**. This is the worst case: all the weight pulls the finger closed.
-2. Hang the dummy fingertip. The Setup sheet gives its mass, cup included (5.2 g for the placeholders).
-3. Bend to 90°, let go, and read after 10 s. This is the **opening angle**.
-4. Hold at 90° for 60 s and let go. Read at 1 s, 10 s (from a video) and 10 min.
+1. Set the stick **level, palm down**. This is the worst case: all the weight pulls the finger closed.
+2. Hang the dummy fingertip. The Setup sheet gives the **total** on the DIP hole: skewer, pointer, thread, cup and water together (5.2 g for
+   the placeholders).
+3. With one fingertip on the back of the middle phalanx, close it until the bones touch. Slide your finger away and read after 10 s. Do
+   this three times and enter the middle value. This is the **opening angle**.
+4. Start a video. Close it again, hold for 60 s, and slide your finger away. Time zero is the frame where your finger leaves.
+5. Read 1 s and 10 s from the video, and 10 min off the card. Do not touch the finger or table in between.
 
 **Pass:** opening angle of 10° or less, and the 10-minute angle within 5° of it.
 The 10° is a new limit that I chose: Type B never had one. Change it in Setup if the hand needs something else.
@@ -133,10 +185,17 @@ The 10° is a new limit that I chose: Type B never had one. Change it in Setup i
 
 ![Test 4: one cycle, when to check, and where cracks would start](figures/type_a_tests/6_test4_cycles.png)
 
-1. Tape a **7.8 mm spacer** to the end of the stick. The middle phalanx meets it at 90°. Take it off for the Test 2 checks.
-2. In the Test 2 pose, find the mass that brings the joint to 60°, three times. Read the opening angle as in Test 3.
-3. Bend by hand from 0 to 90° and let the spring return it, about one cycle every 2 s (about 35 minutes in all).
-4. Stop at 100 and 1,000 cycles. Wait 5 minutes, then repeat step 2 and check for cracks and ring slip.
+1. **Starting values.** In the Test 2 pose, add water until the pointer reads 60° (±1°) after 10 s. Always come up from straight, and
+   straighten the finger between tries. Do it three times. Then read the opening angle as in Test 3.
+2. Set the stick level and take the cup off. **One cycle** is: from rest, close until the bones just touch, then let the spring open
+   it by itself until it stops. One about every 2 s. Do not press once the bones touch.
+3. Count with a tally app, or film it. The 10 warm-up closings of Test 2 do not count. Breaks are fine; note any over 5 minutes.
+4. At 100 and 1,000 cycles, wait 5 minutes, then repeat step 1. Check for cracks and ring slip.
+
+**What counts as a crack:** a line that opens when you close the joint. Check with the phone's macro camera. Layer lines do not
+open. **Ring slip:** measure the gap between the two halves of the pen line with calipers.
+
+**Stop early** if there is a crack, or if the finger no longer opens by itself. Write the count in Notes.
 
 **Pass:** no crack, torque at 60° within 20 % of the start, opening angle within 5° of the start.
 Three readings each time, because single readings on Type B scattered almost as much as the 20 % limit.
@@ -152,6 +211,8 @@ Three readings each time, because single readings on Type B scattered almost as 
 
 ## 7. Where the numbers come from
 
+* The 90° contact: overlap check of the two CAD phalanges. They are clear at 90.0° and overlap at 90.5°, on the palm side. A printed pair can
+  differ by a degree or two.
 * Diagrams: the bones, rings and guide are the CAD parts, to scale. The bent 6S leaf is the shape the elastica model
   gives at that angle. Stick, clamp, cup and phone are schematic, and 8S is not drawn bent.
 * 6S torque: the frictionless planar elastica model of the sweep, re-run at 21 MPa. 8S torque: the contact FEA run at
@@ -161,3 +222,15 @@ Three readings each time, because single readings on Type B scattered almost as 
   because the leaf slides.
 * Regenerate with `scripts/type_a_spring_predictions.py`, `scripts/make_rig_workbook_typeA.py` and
   `scripts/render_type_a_tests.py`.
+
+## 8. When the tendon-channel design is ready
+
+| Part of this procedure | What the channel changes |
+|---|---|
+| Stick mount (4.1) | The glue and stick must leave the channel's openings clear |
+| Middle phalanx mass, centre of mass, the 90° contact | Measured again from the new CAD |
+| Spring rings | Checked against the channel. The rings are open on the palm side by 12.8 mm |
+| Tests 1 to 4 | Same steps, with **no line threaded**, so channel friction does not mix with the spring |
+| One new test | Pull the tendon with weights and read the angle, with and without the spring. It gives the channel friction and the real tendon lever, which no other test here measures |
+
+The new test is not written yet. It depends on where the line enters, where it is anchored, and the line's diameter.

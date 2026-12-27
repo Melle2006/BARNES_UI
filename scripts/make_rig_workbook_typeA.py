@@ -33,9 +33,9 @@ BOX = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 #: (8S distal collar 0.32 g at 11.8 mm; 6S ring and part of the leaf, about 0.68 g at 11.5 mm).
 SPRINGS = [
     ("6S-1", "6S", "A6 sliding leaf, R60, 3.2 × 6 mm", "leaf thickness", 3.2, "leaf width", 6.0,
-     (0, 10, 20, 30, 40, 50, 60, 70, 80), 7.9),
+     (0, 10, 20, 30, 40, 50, 60, 70), 7.9),
     ("8S-1", "8S", "A8 meander strip, 1.2 × 1.8 mm", "strip height (away from the finger)", 1.8, "strip width", 1.2,
-     (0, 1, 2, 3, 4, 6, 8, 10, 13), 3.8),
+     (0, 1, 2, 3, 4, 6, 8, 10), 3.8),
 ]
 SPRINGS += [(s[0][:-1] + "2",) + s[1:] for s in SPRINGS]
 
@@ -124,13 +124,14 @@ def setup(wb):
          "Placeholder: no fingertip CAD exists for iteration 3. Weigh yours"),
         (10, "Its centre of mass from the PIP pin, finger straight (mm)", 28, "place", "0.0", "Placeholder: middle of a 13.6 mm fingertip"),
         (11, "Dummy fingertip: mass to hang at the DIP hole in Test 3 (g)", "=B9*B10/B8", "res", "0.0",
-         "Same moment about the PIP as the real fingertip"),
+         "Total on the DIP hole: skewer, pointer, thread, cup and water together"),
+        (12, "Skewer + pointer (g)", 0.3, "place", "0.00", "Placeholder. Weigh them together; they stay on in every test"),
         (13, "TEST 1: pin friction", None, "title", None, ""),
-        (14, "Resting angle after release from about 30°, try 1 (° from plumb)", None, "in", "0.0", "No spring, proximal phalanx pointing straight down"),
+        (14, "Resting angle after release from 30°, try 1 (°, from the angle card)", None, "in", "0.0", "No spring, proximal phalanx pointing straight down"),
         (15, "Try 2", None, "in", "0.0", ""),
         (16, "Try 3", None, "in", "0.0", ""),
         (17, "Average (°)", '=IF(COUNT(B14:B16)=0,"",AVERAGE(B14:B16))', "res", "0.0", ""),
-        (18, "Pin friction torque (N·mm)", '=IF(B17="","",B6*B7*0.00981*SIN(RADIANS(B17)))', "res", "0.000", "Middle phalanx weight × lever × sin(angle)"),
+        (18, "Pin friction torque (N·mm)", '=IF(B17="","",(B6*B7+B12*B8)*0.00981*SIN(RADIANS(B17)))', "res", "0.000", "Weight × lever of the middle phalanx, skewer and pointer × sin(angle)"),
         (19, "Friction low enough to test springs?", '=IF(B17="","",IF(B17<=B23,"yes","no: ease the pin first"))', "res", None, ""),
         (21, "LIMITS (project choices; change them here if the hand needs something else)", None, "title", None, ""),
         (23, "Test 1: largest resting angle (°)", 10, "in", "0", "Keeps pin friction near 10 % of the A8's torque at 30°"),
@@ -185,8 +186,8 @@ def spring_sheet(wb, s):
     pc = {"6S": "B", "8S": "C"}[key]
     ws = wb.create_sheet(label)
     text(ws, "A1", f"{label}: {title}", True, 12)
-    text(ws, "A2", "Fill Setup first. Flexion is 0° when straight. Never bend past 95°"
-         + (": the slider meets its stop at about 98°." if key == "6S" else "."))
+    text(ws, "A2", "Fill Setup first. Angles are read off the angle card, 0° when straight. The bones touch at about 90°: "
+         "leave out any reading taken while they touch.")
     text(ws, "A4", "SIZE AND FIT CHECK", True)
     head(ws, 5, ["", "Point 1", "Point 2", "Point 3", "Average", "Design", "Within 10 %?"], 20)
     for r, d, n in ((6, dim1, nom1), (7, dim2, nom2)):
@@ -211,7 +212,7 @@ def spring_sheet(wb, s):
     text(ws, "A12", "TEST 2: TORQUE AGAINST ANGLE (finger pointing 45° up, palm down, mass on the DIP hole)", True)
     c(ws, "A13", "Proximal phalanx angle above horizontal (°)", bold=True)
     c(ws, "B13", 45, inp=True, fmt="0.0")
-    c(ws, "A14", "Cup + thread + rod (g)", bold=True)
+    c(ws, "A14", "Skewer + pointer + thread + empty cup (g)", bold=True)
     c(ws, "B14", None, inp=True, fmt="0.0")
     head(ws, 15, ["Mass added (g)", "Angle, loading (°)", "Angle, unloading (°)", "Mean angle (°)", "Spring torque (N·mm)",
                   "Predicted at that angle (N·mm)", "Measured ÷ predicted", "Gap, unloading − loading (°)", "Notes"], 46)
@@ -231,8 +232,8 @@ def spring_sheet(wb, s):
     r = r1 + 2
     a = {}
     lines = [
-        ("ratio", "Measured ÷ predicted, average from 25° to 92°",
-         f'=IF(COUNTIFS(D{r0}:D{r1},">=25",D{r0}:D{r1},"<=92",G{r0}:G{r1},">0")=0,"",AVERAGEIFS(G{r0}:G{r1},D{r0}:D{r1},">=25",D{r0}:D{r1},"<=92"))', "0.00"),
+        ("ratio", "Measured ÷ predicted, average from 25° to 87°",
+         f'=IF(COUNTIFS(D{r0}:D{r1},">=25",D{r0}:D{r1},"<=87",G{r0}:G{r1},">0")=0,"",AVERAGEIFS(G{r0}:G{r1},D{r0}:D{r1},">=25",D{r0}:D{r1},"<=87"))', "0.00"),
         ("gap", "Largest loading / unloading gap (°)", f'=IF(COUNT(H{r0}:H{r1})=0,"",MAX(H{r0}:H{r1}))', "0.0"),
         ("max", "Largest angle reached (°)", f'=IF(COUNT(B{r0}:C{r1})=0,"",MAX(B{r0}:C{r1}))', "0.0"),
         ("cost", "Tendon pull used up by the spring at the largest torque (N)",
@@ -247,23 +248,23 @@ def spring_sheet(wb, s):
     c(ws, f"A{r}", "Crack, rubbing or ring slip seen? (yes / no)", bold=True)
     c(ws, f"B{r}", None, inp=True)
     a["dmg"] = f"B{r}"
-    c(ws, f"A{r + 1}", "Reached 90° undamaged?", bold=True)
-    c(ws, f"B{r + 1}", f'=IF(OR({a["max"]}="",{a["dmg"]}=""),"",IF(AND({a["max"]}>=88,{a["dmg"]}="no"),"yes","no"))', fill=RES)
-    text(ws, f"C{r + 1}", "88° counts as 90° (angle reading is good to about ±2°)")
+    c(ws, f"A{r + 1}", "Closed fully (85° or more) undamaged?", bold=True)
+    c(ws, f"B{r + 1}", f'=IF(OR({a["max"]}="",{a["dmg"]}=""),"",IF(AND({a["max"]}>=85,{a["dmg"]}="no"),"yes","no"))', fill=RES)
+    text(ws, f"C{r + 1}", "Then push it by hand until the bones touch and look for cracks")
     a["reach"] = f"B{r + 1}"
     r += 3
 
     text(ws, f"A{r}", "TEST 3: OPENING AND SPRING-BACK (finger horizontal, palm down, dummy fingertip on the DIP hole)", True)
     r += 1
-    c(ws, f"A{r}", "Dummy fingertip to hang (g, cup included)", bold=True)
+    c(ws, f"A{r}", "Total to hang on the DIP hole (g): skewer, pointer, thread, cup, water", bold=True)
     c(ws, f"B{r}", "=Setup!B11", fmt="0.0", fill=RES)
     c(ws, f"A{r + 1}", "Predicted opening angle (°)", bold=True)
     c(ws, f"B{r + 1}", f"=Predictions!{'J' if key == '6S' else 'K'}5", fmt="0", fill=RES)
-    c(ws, f"A{r + 2}", "Opening angle: flex to 90°, let go, read after 10 s (°)", bold=True, wrap=True)
+    c(ws, f"A{r + 2}", "Opening angle: bones touching, let go, read after 10 s; middle of 3 tries (°)", bold=True, wrap=True)
     c(ws, f"B{r + 2}", None, inp=True, fmt="0.0")
     a["open"] = f"B{r + 2}"
     ws.row_dimensions[r + 2].height = 30
-    for k, lab in enumerate(("Then hold at 90° for 60 s, let go: 1 s after (°)", "10 s after (°)", "10 min after (°)")):
+    for k, lab in enumerate(("Then hold with the bones touching for 60 s, let go: 1 s after (°)", "10 s after (°)", "10 min after (°)")):
         c(ws, f"A{r + 3 + k}", lab, bold=True)
         c(ws, f"B{r + 3 + k}", None, inp=True, fmt="0.0")
     c(ws, f"A{r + 6}", "Set: 10 min angle − opening angle (°)", bold=True)
@@ -280,7 +281,7 @@ def spring_sheet(wb, s):
     text(ws, f"A{r}", "TEST 4: 1,000 CYCLES, 0 → 90° (copy 1 only, and only if it opened the finger in Test 3)", True)
     r += 1
     head(ws, r, ["Cycles done", "Mass added to reach 60°, try 1 (g)", "Try 2 (g)", "Try 3 (g)", "Torque at 60° (N·mm)", "Change (%)",
-                 "Opening angle, as Test 3 (°)", "Ring moved from its mark (mm)", "Crack? (yes / no)"], 46)
+                 "Opening angle, as Test 3, middle of 3 (°)", "Ring moved from its mark (mm)", "Crack? (yes / no)"], 46)
     s = r + 1
     for i, n in enumerate((0, 100, 1000)):
         q = s + i
@@ -298,7 +299,7 @@ def spring_sheet(wb, s):
       f'IF(AND(ABS(F{e})<=Setup!$B$26,ABS(G{e}-G{s})<=Setup!$B$27),"yes","no")))', fill=RES)
     a["life"] = f"B{e + 2}"
     a["drift"] = f"F{e}"
-    ws.conditional_formatting.add(f"B{r0}:C{r1}", CellIsRule(operator="greaterThan", formula=["95"], fill=BAD))
+    ws.conditional_formatting.add(f"B{r0}:C{r1}", CellIsRule(operator="greaterThan", formula=["88"], fill=BAD))
     ws.column_dimensions["A"].width = 56
     for col in "BCDEFGH":
         ws.column_dimensions[col].width = 14
@@ -320,7 +321,7 @@ def interp(col, ref):
 def summary(wb, refs):
     ws = wb.create_sheet("Summary", 1)
     text(ws, "A1", "Summary: fills itself from the spring sheets", True, 12)
-    head(ws, 3, ["Spring", "Design", "Reached 90° undamaged?", "Measured ÷ predicted torque", "Largest gap, loading / unloading (°)",
+    head(ws, 3, ["Spring", "Design", "Closed fully undamaged?", "Measured ÷ predicted torque", "Largest gap, loading / unloading (°)",
                  "Opening angle with fingertip weight (°)", "Opens the finger?", "Set after 60 s hold (°)", "Springs back?",
                  "Torque change after 1,000 cycles (%)", "Survived 1,000?", "Cost to the tendon (N)", "What next"], 62)
     for i, s in enumerate(SPRINGS):

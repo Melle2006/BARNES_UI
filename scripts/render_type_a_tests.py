@@ -3,10 +3,11 @@
     python3 scripts/render_type_a_tests.py       # needs cadquery, numba, matplotlib
 
 Writes docs/figures/type_a_tests/:
-  1_size_and_fit.png, 2_mounting.png, 3_test1_pin_friction.png, 4_test2_torque_angle.png,
+  1_size_and_fit.png, 2_mounting.png, 2b_reading_the_angle.png, 3_test1_pin_friction.png, 4_test2_torque_angle.png,
   5_test3_opening.png, 6_test4_cycles.png
 The bones, rings and guide are the CAD parts, to scale. The bent 6S leaf is the shape from the
 elastica model at that angle (iteration3_a6.py). Stick, clamp, cup and phone are schematic.
+Also writes docs/type_a_angle_card.pdf: the angle card and pointer, A4, print at 100 %.
 """
 
 from __future__ import annotations
@@ -106,7 +107,7 @@ def side(ax, t, colour, elev, flex, at, z):
     solid(ax, t, colour, lambda q: place(q[..., 1:], elev, flex, at), (0, 1), z)
 
 
-def finger(ax, elev, flex, spring="6S", at=(0, 0), stick=True, stick_len=62, pins=True, block=False, tie=True):
+def finger(ax, elev, flex, spring="6S", at=(0, 0), stick=True, stick_len=62, pins=True, tie=True):
     """The mounted finger in side view. Returns the pin and DIP hole positions on the page."""
     P = parts()
     if stick:
@@ -122,9 +123,6 @@ def finger(ax, elev, flex, spring="6S", at=(0, 0), stick=True, stick_len=62, pin
         side(ax, P["lid"], LID, elev, 0, at, 8)
     if tie and stick:
         ax.add_patch(mp.Polygon(place([(8.2, -18.2), (10.4, -18.2), (10.4, 5.6), (8.2, 5.6)], elev, 0, at), fc="#333333", ec="none", zorder=6.5))
-    if block:
-        ax.add_patch(mp.Polygon(place([(24, -7.5), (24, -17.4), (31.78, -17.4), (31.78, -7.5)], elev, 0, at),
-                                fc="#e07a6b", ec=INK, lw=0.9, zorder=2))
     pin, dip = place((PIN_Y, 0), elev, 0, at), place((PIN_Y + DIP, 0), elev, flex, at)
     if pins:
         for p, r in ((pin, 1.6), (dip, 1.3)):
@@ -292,7 +290,7 @@ def fig_mount():
     panel(a, "2. Pin the middle phalanx on", *lim)
     pin, dip = finger(a, 0, 0, None)
     label(a, "PIP: M3 bolt or\n3 mm steel rod", pin, (-18, 20))
-    label(a, "DIP hole: thin rod,\nabout 25 mm long", dip, (21, 20))
+    label(a, "DIP hole: 3 mm\nbamboo skewer", dip, (21, 20))
     dim(a, (pin[0], -12), (dip[0], -12), "21.3 mm", (0, -4))
     a.plot([pin[0]] * 2, [0, -13.5], ":", color=NOTE, lw=1.2, zorder=20)
     a.plot([dip[0]] * 2, [0, -13.5], ":", color=NOTE, lw=1.2, zorder=20)
@@ -312,16 +310,143 @@ def fig_mount():
 
     a = ax[1, 1]
     panel(a, "4. Hang the cup from the DIP rod (end view)", (-34, 34), (-36, 16))
-    a.add_patch(mp.Circle((0, 0), 7.4, fc=PLA_M, ec=INK, lw=0.9, zorder=3))
-    a.add_patch(mp.Rectangle((-12.5, -1.2), 25, 2.4, fc=STEEL, ec=INK, lw=0.8, zorder=4))
-    for s in (-1, 1):
-        a.plot([10.5 * s, 10.5 * s, 0], [1.4, -10, -18], color=INK, lw=1.2, zorder=5)
-    cup(a, (0, -16), 2)
-    label(a, "thread looped over\nboth ends", (10.5, -8), (24, -14))
-    label(a, "thin rod", (-11, 0), (-23, 7))
-    label(a, "light cup: foil,\nunder 1 g for 8S", (-5, -28), (-23, -24))
-    under(a, "One loop each side keeps the pull straight. Weigh cup + thread + rod together.\nAdd water with a syringe: 1 mL = 1 g.")
+    for sgn in (-1, 1):
+        a.add_patch(mp.Rectangle((3.1 if sgn > 0 else -7.4, -6), 4.3, 12, fc=PLA_M, ec=INK, lw=0.9, zorder=3))
+    a.add_patch(mp.Rectangle((-9, -1.5), 24, 3, fc="#e3c48f", ec=INK, lw=0.8, zorder=4))
+    a.plot([-0.5, 0.5], [0, 0], color=INK, lw=7, zorder=6)
+    cup(a, (0, 0), 14)
+    label(a, "thread tied in the\nmiddle of the skewer", (0.8, -9), (20, -13))
+    label(a, "3 mm skewer,\nabout 25 mm", (-8, 0), (-23, 7))
+    label(a, "cup: foil for 8S,\nplastic for 6S", (-5, -25), (-23, -21))
+    under(a, "One thread in the middle does not twist the joint. Make it 100 mm long (drawn\nshort here) so the cup hangs below the angle card. Water: 1 mL = 1 g.")
     save(fig, "2_mounting.png")
+
+
+# ---- the angle card. Page frame: PIP pin at (0, 0), finger along +x, palm down (-y), mm.
+R_IN, R_OUT, POINTER = 42.0, 62.0, 60.0
+
+
+def card_outline():
+    """Closed outline of the card, with the window cut in from the 0° side."""
+    p = lambda r, a: np.c_[r * np.cos(np.radians(a)), r * np.sin(np.radians(a))]
+    return np.r_[p(R_OUT, np.linspace(8, -176, 185)), p(9, np.linspace(-176, -455, 100)),
+                 p(R_IN, np.linspace(-95, 8, 104))]
+
+
+def draw_card(ax, elev=0.0, z=14, fs=7.5, alpha=0.94):
+    a = np.radians(elev)
+    M = np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])
+    ax.add_patch(mp.Polygon(card_outline() @ M, fc="#fffdf3", ec=INK, lw=0.8, zorder=z, alpha=alpha))
+    for d in range(-5, 96):
+        t = np.radians(-d)
+        u = np.array([np.cos(t), np.sin(t)])
+        L = 8 if d % 10 == 0 else 5.5 if d % 5 == 0 else 3.5
+        ax.plot(*(np.array([(R_OUT - 1) * u, (R_OUT - 1 - L) * u]) @ M).T, color=INK, lw=0.9 if d % 5 == 0 else 0.45, zorder=z + 1)
+        if d % 10 == 0:
+            ax.text(*((R_OUT - 13.5) * u @ M), str(d), fontsize=fs, ha="center", va="center", rotation=elev - d, color=INK, zorder=z + 1)
+
+
+def draw_pointer(ax, ang, z=17, at=(0, 0)):
+    a = np.radians(ang)
+    M = np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])
+    ax.add_patch(mp.Polygon(np.array([(-5, -4), (28, -4), (POINTER, 0), (28, 4), (-5, 4)]) @ M + at, fc="#f7d9d2", ec=NOTE, lw=1.0, zorder=z, alpha=0.95))
+    ax.plot(*(np.array([(0, 0), (POINTER, 0)]) @ M + at).T, color=NOTE, lw=0.9, zorder=z + 1)
+    for d, r in ((0, 1.6), (DIP, 1.5)):
+        ax.add_patch(mp.Circle(np.array([d, 0]) @ M + at, r, fc="white", ec=INK, lw=0.9, zorder=z + 2))
+
+
+def fig_angle():
+    fig, ax = plt.subplots(2, 2, figsize=(12, 10.2), gridspec_kw=dict(hspace=0.3, wspace=0.08))
+    a = ax[0, 0]
+    panel(a, "1. Read the pointer line on the card: 35° here", (-68, 68), (-68, 30))
+    finger(a, 0, 35, "6S")
+    draw_card(a)
+    draw_pointer(a, -35)
+    a.add_patch(mp.Rectangle((-44, -16.4), 24, 8, fc="none", ec=GOOD, lw=1.8, ls="--", zorder=20))
+    label(a, "card, taped to the stick:\ndoes not move", (-32, -16), (-42, 18))
+    label(a, "pointer, on both pins:\nmoves with the finger", (30, -21), (38, 20))
+    under(a, "Look square on, with one eye in line with the PIP pin. Read to 1°\n(1° is about 1 mm on the scale). Take a photo as a record.")
+
+    a = ax[0, 1]
+    panel(a, "2. Order on the pins (from above)", (-34, 44), (-36, 14))
+    P = parts()
+    tp = lambda q: np.stack([q[..., 1] - PIN_Y, -q[..., 0]], -1)
+    solid(a, P["mp"], PLA_M, tp, (2, 1), 3)
+    solid(a, P["pp"], PLA_P, tp, (2, 1), 4)
+    a.add_patch(mp.Rectangle((-1.5, -21), 3, 30, fc=STEEL, ec=INK, lw=0.8, zorder=5))
+    a.add_patch(mp.Rectangle((DIP - 1.5, -16), 3, 24, fc="#e3c48f", ec=INK, lw=0.8, zorder=5))
+    a.add_patch(mp.Rectangle((-3.2, -10), 6.4, 2.5, fc="#777777", ec=INK, lw=0.8, zorder=6))
+    a.add_patch(mp.Rectangle((-34, -10.9), 43, 0.9, fc="#fffdf3", ec=INK, lw=0.9, zorder=7))
+    a.add_patch(mp.Rectangle((-3.2, -11.9), 6.4, 1.0, fc="#777777", ec=INK, lw=0.8, zorder=6))
+    a.add_patch(mp.Rectangle((-5, -12.8), 42, 0.9, fc="#f7d9d2", ec=NOTE, lw=0.9, zorder=7))
+    a.add_patch(mp.Rectangle((-3.4, -16.5), 6.8, 2.4, fc="#444444", ec=INK, lw=0.8, zorder=6))
+    a.add_patch(mp.Rectangle((-34, -5), 19, 10, fc=WOOD, ec=INK, lw=0.8, zorder=2))
+    a.add_patch(mp.Rectangle((-30, -10), 12, 5, fc="#9fc79f", ec=INK, lw=0.8, zorder=7))
+    label(a, "2.5 mm of washers\n(5 × M3)", (-3, -8.7), (-22, -20))
+    label(a, "card", (8, -10.4), (13, -24))
+    label(a, "pointer", (33, -12.4), (34, -21))
+    label(a, "nut, left loose", (-3, -15.3), (-20, -30))
+    label(a, "washer", (3, -11.4), (12, -32))
+    label(a, "5 mm packing\non the stick", (-26, -6), (-24, 10))
+    label(a, "skewer: tape the\npointer to it", (DIP, -15.5), (32, -31))
+    under(a, "Bottom of the picture is the side you look from. M3 bolt, 35 mm, head at the back.\nNothing may squeeze the joint: it must still swing freely.")
+
+    a = ax[1, 0]
+    panel(a, "3. Set the zero, once, before clipping a spring on", (-68, 68), (-66, 30))
+    finger(a, 0, 0, None)
+    draw_card(a)
+    draw_pointer(a, 0)
+    a.add_patch(mp.Rectangle((-24, 7.6), 52, 5, fc="#f3e6a0", ec=INK, lw=0.9, zorder=18))
+    for x in range(-22, 28, 2):
+        a.plot([x, x], [7.6, 9.2], color=INK, lw=0.5, zorder=19)
+    label(a, "steel ruler, flat on the\nback of both phalanges", (-10, 11), (-38, 23))
+    label(a, "pointer on 0", (57, 0), (50, 16), NOTE)
+    under(a, "The joint has no stop at 0° and can bend backwards, so do not judge\nstraight by eye. Turn the card until the pointer reads 0, then tape it down.")
+
+    a = ax[1, 1]
+    panel(a, "4. Set the pose with the phone's level on the stick", (-66, 66), (-52, 40))
+    for cx, e, t in ((-44, -90, "Test 1\n90° (plumb)"), (-4, 45, "Test 2\n45° up"), (44, 0, "Test 3\n0° (level)")):
+        t0 = np.radians(e)
+        M = np.array([[np.cos(t0), np.sin(t0)], [-np.sin(t0), np.cos(t0)]])
+        q = lambda b: np.array(b) @ M + (cx, 0)
+        a.add_patch(mp.Polygon(q([(-20, -5), (20, -5), (20, 5), (-20, 5)]), fc=WOOD, ec=INK, lw=0.9))
+        a.add_patch(mp.Polygon(q([(-14, -5), (12, -5), (12, -9), (-14, -9)]), fc="#2b2b2b", ec=INK, lw=0.9))
+        a.text(cx, -30, t, ha="center", va="top", fontsize=FS, color=NOTE, fontweight="bold", linespacing=1.3)
+    label(a, "phone edge\non the stick", q([(0, -9)])[0], (44, -20))
+    under(a, "Use the Measure or a level app, to within 1°. Take the phone off again\nbefore reading. Check the pose again after moving the clamp.")
+    save(fig, "2b_reading_the_angle.png")
+
+
+def card_pdf():
+    """A4 sheet at true scale: card, two pointers and a 100 mm check bar."""
+    fig = plt.figure(figsize=(210 / 25.4, 297 / 25.4))
+    a = fig.add_axes([0, 0, 1, 1])
+    a.axis("off")
+    a.set_xlim(-105, 105)
+    a.set_ylim(-205, 92)
+    a.text(-90, 78, "Type A angle card", fontsize=16, fontweight="bold")
+    a.text(-90, 72, "Print at 100 % (no 'fit to page'). The bar below must measure exactly 100 mm.\n"
+           "Glue the sheet to thin card, then cut along the outlines. Make the holes at the crosses.", fontsize=10, va="top", linespacing=1.4)
+    a.plot([-50, 50], [54, 54], color=INK, lw=1.2)
+    for x in range(-50, 51, 10):
+        a.plot([x, x], [54, 56.5 if x % 50 else 58], color=INK, lw=1)
+    a.text(0, 50, "100 mm", ha="center", va="top", fontsize=9)
+    draw_card(a, fs=9, alpha=1)
+    a.add_patch(mp.Circle((0, 0), 1.6, fc="none", ec=INK, lw=0.7, zorder=20))
+    a.plot([-3, 3], [0, 0], color=INK, lw=0.5, zorder=20)
+    a.plot([0, 0], [-3, 3], color=INK, lw=0.5, zorder=20)
+    a.text(-33, -13, "tape to the stick here", fontsize=8, ha="center", va="center", zorder=20, color=GOOD)
+    a.text(13, 4, "cut out this window", fontsize=8, color="#777777")
+    a.text(0, -73, "Card: Ø3.2 mm hole for the PIP bolt. Finger points right, palm down.", ha="center", fontsize=9)
+    for y, t in ((-95, "Pointer"), (-118, "Spare pointer")):
+        draw_pointer(a, 0, at=(-28, y))
+        a.text(-90, y, t, fontsize=10, va="center")
+    a.text(-90, -132, "Left hole Ø3.2 mm (PIP bolt, turns freely). Right hole Ø3 mm (skewer, tight). Holes 21.3 mm apart.\n"
+           "If your PIP-to-DIP distance differs, move the right hole along the line.", fontsize=9, va="top", linespacing=1.4)
+    out = REPO / "docs" / "type_a_angle_card.pdf"
+    fig.savefig(out)
+    plt.close(fig)
+    print("wrote", out)
 
 
 def fig_t1():
@@ -334,10 +459,10 @@ def fig_t1():
         if flex:
             ray(a, pin, -90, 8, 42)
     label(ax[0], "stick on the\npalm side", (-14, 24), (-26, 8))
-    label(ax[0], "nothing hung\nfrom the DIP hole", (0, -21.3), (20, -38))
+    label(ax[0], "no cup: only the\nskewer and pointer", (0, -21.3), (20, -38))
     arc(ax[1], (0, 0), 34, -90, -120, "30°", 41)
-    push(ax[1], (9, -22), (25, -22))
-    ax[1].text(25, -28, "your finger", ha="center", fontsize=FS)
+    push(ax[1], (4, -22), (20, -22))
+    ax[1].text(22, -28, "your finger", ha="center", fontsize=FS)
     arc(ax[2], (0, 0), 36, -90, -98)
     label(ax[2], "resting angle:\nenter this", (-2.5, -36), (-22, -38), NOTE)
     ax[2].text(20, -34, "dashed line:\nplumb (0°)", ha="center", va="center", fontsize=FS, color=NOTE)
@@ -385,14 +510,14 @@ def fig_t2():
     label(a, "PIP pin", (0, -7), (-26, -20))
     low = g[1].subgridspec(1, 4, wspace=0.04)
     data = ((2, "Empty cup", "6S: near 0°\n8S: already about 20°"), (30, "30°", "6S: about 29 g\n8S: about 1 g"),
-            (60, "60°", "6S: about 45 g\n8S: about 5 g"), (90, "90°: stop adding", "6S: about 79 g\n8S: about 13 g"))
+            (60, "60°", "6S: about 45 g\n8S: about 5 g"), (85, "85°: last reading", "6S: about 71 g\n8S: about 11 g"))
     for i, (f, title, txt) in enumerate(data):
         a = fig.add_subplot(low[i])
         panel(a, title, (-46, 38), (-62, 30))
         pin, dip = finger(a, 45, f, "6S", stick_len=40)
         cup(a, dip, 18 if f < 80 else 14)
         under(a, txt)
-    fig.text(0.125, 0.045, "Masses are predictions. After 90°, take them off in the same steps and read again. Never bend past 95°.",
+    fig.text(0.125, 0.045, "Masses are predictions. Then take them off in the same steps and read again. At 90° the bones touch: a reading there does not count.",
              fontsize=FS, color=NOTE)
     save(fig, "4_test2_torque_angle.png")
 
@@ -400,7 +525,7 @@ def fig_t2():
 def fig_t3():
     fig, ax = plt.subplots(2, 3, figsize=(12, 8.4), gridspec_kw=dict(hspace=0.2, wspace=0.08))
     lim = ((-77, 44), (-62, 28))
-    steps = ((90, "1. Bend to 90°"), (6, "2. Let go, wait 10 s, read"), (90, "3. Hold at 90° for 60 s"), (8, "4. Let go, read three times"))
+    steps = ((90, "1. Push until the bones touch"), (6, "2. Let go, wait 10 s, read"), (90, "3. Hold it there for 60 s"), (8, "4. Let go, read three times"))
     for a, (f, title) in zip((*ax[0], ax[1, 0]), steps):
         panel(a, title, *lim)
         pin, dip = finger(a, 0, f, "6S")
@@ -419,8 +544,8 @@ def fig_t3():
     clock(ax[0, 2], (-28, -38), "60 s")
     for x, t in ((-46, "1 s"), (-26, "10 s"), (-6, "10 min")):
         clock(ax[1, 0], (x, -38), t)
-    under(ax[0, 0], "Push by hand until the two phalanges\nare square.")
-    under(ax[0, 1], "This is the reading that matters most.\nPass: 10° or less.")
+    under(ax[0, 0], "One fingertip on the back of the middle\nphalanx. The bones stop it at 90°.")
+    under(ax[0, 1], "Slide your finger away; do not flick. Three\ntries, use the middle one. Pass: 10° or less.")
     under(ax[0, 2], "Keep it still. The spring creeps while\nit is held bent.")
     under(ax[1, 0], "Film it; take 1 s and 10 s from the video.\nPass: the 10 min angle is within 5° of step 2.")
     for a, f, title, col, txt in ((ax[1, 1], 6, "Expected: 6S, about 6° (passes)", GOOD, "Close to straight."),
@@ -441,18 +566,17 @@ def fig_t4():
     fig = plt.figure(figsize=(12, 10.6))
     g = fig.add_gridspec(3, 1, height_ratios=(1.1, 0.42, 0.85), hspace=0.36)
     row = g[0].subgridspec(1, 3, wspace=0.05)
-    for i, (f, title) in enumerate(((0, "1. Start straight"), (90, "2. Push until it meets the stop"), (6, "3. Let the spring bring it back"))):
+    for i, (f, title) in enumerate(((0, "1. Start straight"), (90, "2. Push until the bones touch"), (6, "3. Let the spring bring it back"))):
         a = fig.add_subplot(row[i])
         panel(a, title, (-77, 44), (-46, 28))
-        pin, dip = finger(a, 0, f, "6S", block=True)
+        pin, dip = finger(a, 0, f, "6S")
         clamp(a, 0, s=-28)
         if i == 0:
-            label(a, "7.8 mm spacer on the stick's\nend: stops the joint at 90°", place((28, -15), 0), (6, -38))
-            under(a, "No cup. Tape the spacer on for\nthis test only.")
+            under(a, "No cup, no thread. The skewer and\npointer can stay on.")
         if i == 1:
             push(a, (dip[0] + 9, dip[1] + 3), (dip[0] + 25, dip[1] + 3))
             arc(a, pin, 31, 0, -80, arrow=True)
-            under(a, "One cycle about every 2 s.")
+            under(a, "The bones are the 90° stop. Touch, do not\npress. One cycle about every 2 s.")
         if i == 2:
             arc(a, pin, 31, -88, -14, arrow=True)
             under(a, "Do not pull it back by hand.\nIf it stops coming back, note the count.")
@@ -484,5 +608,5 @@ def fig_t4():
 
 
 if __name__ == "__main__":
-    for f in (fig_size, fig_mount, fig_t1, fig_t2, fig_t3, fig_t4):
+    for f in (fig_size, fig_mount, fig_angle, card_pdf, fig_t1, fig_t2, fig_t3, fig_t4):
         f()
