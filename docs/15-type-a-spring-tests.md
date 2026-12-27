@@ -55,12 +55,12 @@ strips and Type B. Assemble 6S by laying the T-head in the channel and pressing 
 3.2 × 6.0 mm), or strip height and width (8S, 1.8 × 1.2 mm). Reprint if either is more than 10 % out.
 Both rings must clip on and not turn by hand. The 6S slider must run its full 19 mm.
 
+![Where to measure each spring, and how the rings fit](figures/type_a_tests/1_size_and_fit.png)
+
 ## 4. Setup
 
 The Type B rig base does not fit: its post takes a Type B tab, and these bones end in a ball.
 The iteration 3 middle phalanx also has no tendon hole in the CAD. So the mass hangs from the DIP pin hole.
-
-![The three poses](figures/test_rig/type_a_setup.png)
 
 **You need:**
 
@@ -77,7 +77,9 @@ The iteration 3 middle phalanx also has no tendon hole in the CAD. So the mass h
    pin), or the finger cannot close to 90°. Keep the glue under the stick, clear of the rings.
 2. Pin the middle phalanx on. Put the thin rod through the DIP hole and loop the thread over both ends.
 3. Weigh the middle phalanx and your fingertip (sensor included). Enter them in **Setup**.
-4. Draw a pen line across each ring onto the bone. It shows if a ring slips.
+4. After Test 1, clip the spring on and draw a pen line across each ring onto the bone. It shows if a ring slips.
+
+![Mounting the finger in four steps](figures/type_a_tests/2_mounting.png)
 
 **Reading the angle.** Flexion is the angle between the two phalanges, 0° when straight. Take a
 side photo and measure it there (about ±2°). **Never go past 95°**: the 6S slider hits its stop at about 98°.
@@ -86,12 +88,16 @@ side photo and measure it there (about ±2°). **Never go past 95°**: the 6S sl
 
 ### Test 1: pin friction (bones only, once)
 
+![Test 1: finger hanging straight down, bent to 30° and released](figures/type_a_tests/3_test1_pin_friction.png)
+
 1. No spring, no cup. Clamp the stick so the finger points **straight down**.
 2. Bend the joint to about 30°, let go gently, and read the angle where it stops. Do it three times.
 
 **Pass:** average of 10° or less. If not, ease the hole or change the pin, then repeat.
 
 ### Test 2: torque against angle
+
+![Test 2: the 45° setup, the phone position and the joint at 0, 30, 60 and 90°](figures/type_a_tests/4_test2_torque_angle.png)
 
 1. Clip the spring on. Bend it to 90° and back **10 times**, then wait 5 minutes. TPU softens most in
    its first few cycles; this gets that out of the way.
@@ -113,6 +119,8 @@ unloading on 6S means the slider is dragging.
 
 ### Test 3: opening and spring-back
 
+![Test 3: the four steps, and the results expected for 6S and 8S](figures/type_a_tests/5_test3_opening.png)
+
 1. Clamp the stick **horizontal, palm down**. This is the worst case: all the weight pulls the finger closed.
 2. Hang the dummy fingertip. The Setup sheet gives its mass, cup included (5.2 g for the placeholders).
 3. Bend to 90°, let go, and read after 10 s. This is the **opening angle**.
@@ -123,7 +131,9 @@ The 10° is a new limit that I chose: Type B never had one. Change it in Setup i
 
 ### Test 4: 1,000 cycles (copy 1, only after passing Test 3)
 
-1. Clamp a stop so the joint cannot pass 90°.
+![Test 4: one cycle, when to check, and where cracks would start](figures/type_a_tests/6_test4_cycles.png)
+
+1. Tape a **7.8 mm spacer** to the end of the stick. The middle phalanx meets it at 90°. Take it off for the Test 2 checks.
 2. In the Test 2 pose, find the mass that brings the joint to 60°, three times. Read the opening angle as in Test 3.
 3. Bend by hand from 0 to 90° and let the spring return it, about one cycle every 2 s (about 35 minutes in all).
 4. Stop at 100 and 1,000 cycles. Wait 5 minutes, then repeat step 2 and check for cracks and ring slip.
@@ -142,10 +152,12 @@ Three readings each time, because single readings on Type B scattered almost as 
 
 ## 7. Where the numbers come from
 
+* Diagrams: the bones, rings and guide are the CAD parts, to scale. The bent 6S leaf is the shape the elastica model
+  gives at that angle. Stick, clamp, cup and phone are schematic, and 8S is not drawn bent.
 * 6S torque: the frictionless planar elastica model of the sweep, re-run at 21 MPa. 8S torque: the contact FEA run at
   19.3 MPa, scaled to 21. Both are in `results/iteration3/type_a_predictions.csv`. The spread in measured E gives ±14 %.
 * Bone sizes, hole positions and centre of mass: `results/iteration3/Index_PP_study.step` and `Index_MP_study.step`.
 * The spring's own weight on the middle phalanx is included from CAD volumes; for 6S that share is an estimate,
   because the leaf slides.
 * Regenerate with `scripts/type_a_spring_predictions.py`, `scripts/make_rig_workbook_typeA.py` and
-  `scripts/draw_type_a_setup.py`.
+  `scripts/render_type_a_tests.py`.
