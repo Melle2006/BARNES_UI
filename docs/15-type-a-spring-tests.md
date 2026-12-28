@@ -47,12 +47,20 @@ the squeeze and the TPU only has to open the finger. The tests follow from that.
 
 | Part | File (`print_ready/type_a/`) | Orientation | Supports |
 |---|---|---|---|
-| 6S-1 (three pieces) | `6S-1_A6_it3_R60_t3.2_w6_tr19.stl` | Leaf body and guide body on their side, thumb side down; lid flat, top down | Under the leaf's arch and the guide's free end; none in the channel |
-| 8S-1 | `8S-1_A8_it3_2turn_w1.2_h1.8_s0.75_a5.5_collared.stl` | On its back: strip down, ring openings up | A little under the ring feet; none inside the rings |
+| 6S-1 (three pieces) | `6S-1_A6_it3_R60_t3.2_w6_tr19.stl` | Leaf body and guide body on their side, engraved side up; lid flat, top down | Leaf and guide: under the part, inside the ring and inside the guide's channel. Lid: none |
+| 8S-1 | `8S-1_A8_it3_2turn_w1.2_h1.8_s0.75_a5.5_collared.stl` | On its back: strip down, ring openings up | Under the strip's raised ends and the backs of the rings; none inside the rings |
 | Index proximal and middle phalanx, one spare set | your iteration 3 CAD | as you print them now | PLA. The proximal one gets glued to a stick |
 
 TPU: SUNLU 90A, dried, 100 % infill, 0.4 mm lines, 0.2 mm layers: the same settings as the test
 strips and Type B. Assemble 6S by laying the T-head in the channel and pressing the lid on.
+
+**Ready to print:** `print_ready/plates/TypeA_6S-1_8S-1_A1.3mf` is a Bambu Studio project with 6S-1 and 8S-1 already turned,
+placed and set up (`..._A1mini.3mf` for the A1 mini). Do not auto-arrange or auto-orient it. Supports are Normal (auto), snug, and
+**"On build plate only" must be off**: laid on its side, the channel's upper wall and the tops of the rings would otherwise
+print in mid-air. An earlier version of this table said no support in the channel; that was wrong. Pull the channel support out through the
+open side and trim any strings before fitting the leaf.
+
+![The plate](../print_ready/plates/TypeA_6S-1_8S-1_plate.png)
 
 **Size and fit check (every spring).** Measure at three points: leaf thickness and width (6S,
 3.2 × 6.0 mm), or strip height and width (8S, 1.8 × 1.2 mm). Reprint if either is more than 10 % out.
